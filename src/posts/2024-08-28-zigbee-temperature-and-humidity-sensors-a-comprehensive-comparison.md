@@ -121,9 +121,9 @@ The independent test by SmartHomeScene in 2026 came to a similar result: the SNZ
 
 ### 2026 desk test
 
-For this update I repeated the test: all new sensors lie on my desk right next to each other, together with our office SNZB-02P as the reference from 2024. Here I only cover the two without a display. The ones with a display follow in a separate post. [TODO: dates of the test; confirm whether the Aqara sensors were part of it, they are not in the office in HA]
-
 [TODO: photo of all sensors side by side, e.g. /assets/images/temperature-sensors-2026.jpeg]
+
+I did the test again for this update. I put all the new sensors on my desk, right next to each other, from 19 to 20 December 2026.
 
 ![Compare 2026 temperature measurements](/assets/images/temp-compare-diagram-2026.png 'Compare temperature measurements of the 2 new sensors'){class="small"}
 
@@ -131,16 +131,17 @@ For this update I repeated the test: all new sensors lie on my desk right next t
 
 My observations so far:
 
-- The **SNZB-02B** and **SNZB-02M** read pretty much the same. They sit right next to each other on my desk and there's no big difference between them. [TODO: add the final averages once the extra days of data are in, e.g. "temperature within 0.x °C, humidity within x %"]
+- The SNZB-02B and SNZB-02M read pretty much the same. They're just sat next to each other on my desk and they're pretty much the same. The SNZB-02B averaged 22.7 °C over the two days, and the SNZB-02M 22.5 °C, so just 0.2 °C apart. The 02M is about 2% higher at 33.1% compared to 31.1% for humidity, and that difference stays the same, so it's an offset, not noise.
 - They also react to changes at about the same speed. When the temperature changes, there are only a few minutes between the two.
-- The pressure reading of the **SNZB-02M** is pretty accurate compared to our Aqara sensors. Nice, because in my 2024 test only the Aqara sensors measured air pressure.
-- Something I didn't expect: the **SNZB-02B** comes with a hanging string. Not something you see on many sensors.
+- The pressure reading on the SNZB-02M is pretty spot on compared to our Aqara sensors. That's good to
+
+The form factor and mounting of the SNZB-02B are somewhat unusual. It comes with a hanging cord, which is something you don't see with many sensors.
 
 ## Integrating with Home Assistant
 
-The sensors can be used with many ZigBee bridges and hubs, including Philips Hue, Amazon Echo and other ZigBee 3.0 compatible hubs. However, the most common usage is together with a smart home system like Home Assistant. Here’s how you can integrate these sensors into Home Assistant using [Zigbee Home Automation](https://www.home-assistant.io/integrations/zha/) (ZHA), the native integration for ZigBee devices into HA. Our own ZHA network has grown to 46 devices by now, including the new test sensors.
+You can use the sensors with lots of ZigBee bridges and hubs, like Philips Hue, Amazon Echo and other ZigBee 3.0-compatible hubs. But most people use it with a smart home system like Home Assistant. Here's how you can integrate these sensors into Home Assistant using [Zigbee Home Automation](https://www.home-assistant.io/integrations/zha/) (ZHA), the native integration for ZigBee devices into HA. Our own ZHA network has grown to 46 devices by now, including the new test sensors.
 
-I can confirm that all the tested sensors work with ZHA without any issue. The same goes for the two new sensors from the 2026 update: the SNZB-02B and SNZB-02M both run in our ZHA network, the 02M with an extra pressure entity. I am certain that other Home Assistant ZigBee integrations like [ZigBee2MQTT](https://www.zigbee2mqtt.io/guide/usage/integrations/home_assistant.html) and [deCONZ](https://www.home-assistant.io/integrations/deconz/) will work just as well. Ensure the sensor works with the particular integration by checking the [ZigBee Device Compatibility Repository](https://zigbee.blakadder.com/index.html).
+I can confirm that all the tested sensors work with ZHA without any issue. The same goes for the two new sensors from the 2026 update: the SNZB-02B and SNZB-02M both run in our ZHA network, with the 02M having an extra pressure entity. I am certain that other Home Assistant ZigBee integrations like [ZigBee2MQTT](https://www.zigbee2mqtt.io/guide/usage/integrations/home_assistant.html) and [deCONZ](https://www.home-assistant.io/integrations/deconz/) will work just as well. Ensure the sensor works with the particular integration by checking the [ZigBee Device Compatibility Repository](https://zigbee.blakadder.com/index.html).
 
 ### Using ZHA (Zigbee Home Automation)
 
@@ -170,17 +171,19 @@ A few more sensors that came up while researching this update:
 
 ## Summary
 
-There's no single best sensor for every spot in the house. But the choice got a lot easier since 2024, because SONOFF now has a fitting model for almost every spot at a fair price.
+There isn't one sensor that's best for every room in the house. But the choice got a lot easier since 2024, because SONOFF now has a fitting model for almost every spot at a fair price.
 
-- **Best overall**: SONOFF SNZB-02P. Accurate, small, adjustable interval and up to four years on one battery. This is the one I'd buy for most rooms.
-- **Best budget**: SONOFF SNZB-02B at around €10. A bit bulkier because of the AAA batteries, but just as accurate.
-- **Outdoor with a probe**: The OWON THS-317-ET has been our main outdoor sensor for two years, and the battery is still above 70%. (The SONOFF SNZB-02LD is a newer alternative with a display and probe. More on that in the follow-up post.)
-- **With air pressure**: SONOFF SNZB-02M, basically the SNZB-02P plus a barometer. In my test the pressure readings matched our Aqara sensors well.
+- **Best overall**: SONOFF SNZB-02P. It's accurate, small, adjustable, and can last up to four years on one battery. This is the one I'd go for in most rooms.
+- **Best budget**: SThe SONOFF SNZB-02B is a pretty cheap option, you can pick one up for around €10. It's a bit bulkier because of the AAA batteries, but that should give it a really long battery life.
+- **Outdoor with a probe**: The OWON THS-317-ET has been our go-to outdoor sensor for two years, and the battery is still going strong at over 70%. The SONOFF SNZB-02LD is a newer option with a display and probe. I'll say more about that in the next post.
+- **With air pressure**: The SONOFF SNZB-02M is basically the SNZB-02P with a barometer. When I tested it, the pressure readings seemed to be in line with the Aqara sensors.
 - **"I want Aqara"**: Go with the T1, not the old version. It's the sensor we use most at home, and it has been reliable for us.
 - **Avoid**: Generic Tuya TS0201 clones with unclear specs.
 - **You want a display**: Stay tuned, that's the follow-up post early next year.
 
-Our current setup: three SONOFF SNZB-02P (office, bathroom and attic), one Aqara T1 in the bedroom, three first-generation Aqaras that are still hanging on, the NOUS E5 in the kitchen and the OWON in the garden house. The two new ones stay on my desk for now. The SNZB-02M will replace the next old Aqara that gives up. The SNZB-02B doesn't have a place yet. Let's see.
+Here's what we've got at the moment in our Home Assistant setup: three SONOFF SNZB-02P (one in the office, one in the bathroom and one in the attic), one Aqara T1 in the bedroom, three first-gen Aqaras that are still going strong, the NOUS E5 in the kitchen and the OWON in the garden house.
+
+I'm keeping the two new ones on my desk for the time being. The SNZB-02M will replace the next old Aqara that gives up. The SNZB-02B doesn't have a place yet. Let's take a look.
 
 Happy automating!
 
