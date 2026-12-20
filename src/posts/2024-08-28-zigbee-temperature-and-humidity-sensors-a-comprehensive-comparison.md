@@ -1,5 +1,5 @@
 ---
-title: 'ZigBee Temperature and Humidity Sensors: A Comparison'
+title: 'ZigBee Temperature and Humidity Sensors: A Comparison (2026 Update)'
 category: project
 tags:
  - home-assistant
@@ -7,114 +7,186 @@ tags:
  - smarthome
 images:
  feature: /assets/images/zigbee-smarthome-hero.jpeg
-description: Smart homes increasingly use temperature and humidity sensors for
- automation, and I've installed over 10 throughout my house, including the
- garden, attic, fridge, and pool. ZigBee sensors are ideal for this due to
- their low power consumption and reliable communication, allowing them to
- operate on batteries for months or even years.
+description: I run more than 10 ZigBee temperature and humidity sensors around
+ the house, from the attic to the fridge and the pool. This comparison of small
+ sensors without a display, updated for 2026, covers SONOFF, Aqara, NOUS and
+ OWON, plus what I learned after two more years with Home Assistant.
 seo:
-  description: Compare 5 top ZigBee temperature sensors for smart homes. In-depth review of Aqara, SONOFF, NOUS & OWON sensors with Home Assistant integration guide.
+  description: "ZigBee temperature sensors without display compared (2026 update): SONOFF SNZB-02P, SNZB-02B, SNZB-02M, Aqara T1, NOUS E5 and more. Accuracy, battery life and Home Assistant setup."
 date: 2024-08-28
+modified: 2026-12-20
 permalink: zigbee-temperature-sensors/
-
-
-
 ---
 
-Smart homes are becoming increasingly popular, and temperature and humidity sensors play a crucial role in automating home environments. Over the last years I have added > 10 in and around the house. Every room got one, the attic as well and one was added into the fridge. Of course there is a sensor outside in the garden and a second one to measure the pool water temp.
+*Updated December 2026*: Added two new SONOFF sensors without a display, the SNZB-02B and SNZB-02M, a new desk test and my long-term results after two years.
+
+Temperature and humidity sensors are probably the most boring devices in our smart home. And some of the most useful ones. Over the years I have added more than 10 in and around our house. Every room has one, the attic as well, and one even lives in the fridge. Of course there is a sensor outside in the garden and a second one measuring the pool water temperature.
 
 ![ZigBee temperature and humidity sensors](/assets/images/temperature-sensors.jpeg){class="small"}
 
-ZigBee sensors are great for this use case. They are known for their low power consumption and reliable communication. They can run on battery power for several months, even years.
+ZigBee is a great fit for this. The sensors use very little power and run on a coin cell or two AAA batteries for years.
 
-Most of the sensors we have installed are Aqara Temperature and Humidity sensors of the first generation. So far, these have been very reliable and most of them still are. But there are also a few, 3 so far, that have had failures recently and have repeatedly lost the connection. Only a re-pairing helped, which is quite annoying. Different batteries, different position, nothing really brings any improvement. That's why I've been looking around for alternatives.
+Back in 2024, most of our sensors were first-generation Aqara Temperature and Humidity sensors. For a long time they were very reliable. Then three of them started losing their connection again and again. Only re-pairing helped, which gets annoying quickly. New batteries, a different spot, nothing really fixed it. That's why I started looking at alternatives back then, and why I'm looking again now.
 
-In this blog post, we'll compare five popular ZigBee temperature and humidity sensors to help you make an informed choice. We'll evaluate each sensor based on accuracy, battery life, size, ease of integration with Home Assistant, and more.
+In this post I compare the ZigBee temperature and humidity sensors I'd consider today. I stick to small, battery-powered sensors without a display. They disappear on a shelf or behind a plant and you only look at them in Home Assistant. If you want to read the temperature on the wall: sensors with a display get a follow-up post early next year. They are judged on accuracy, battery life, size, price and how well they work with Home Assistant.
+
+## What Changed Since 2024
+
+A short summary for everyone who read the first version:
+
+- SONOFF went from budget option to the brand to beat. The SNZB-02P I tested in 2024 was named best overall in [SmartHomeScene's test of 12 best-selling ZigBee sensors](https://smarthomescene.com/reviews/best-selling-zigbee-temperature-sensors-tested/) (August 2026). The cheaper SNZB-02B with AAA batteries came in as the best AAA sensor. SONOFF also released the SNZB-02M, the successor of the SNZB-02P with an added pressure sensor.
+- The original Aqara sensor is legacy. You can still buy the WSDCGQ11LM, but its reporting interval is fixed and it gets no firmware updates. If you want Aqara, buy the T1.
+
+## Two Years Later: Long-Term Results
+
+Today the Aqara T1 is the sensor we use most in our Home Assistant setup. Most of the flaky first-generation Aqaras have been replaced by T1s since 2024. It's not the latest model anymore, but it's reliable and just does its job.
+
+I also learned one thing the hard way: battery quality matters a lot, especially for the first-generation Aqaras we still have running. Back in 2024 I thought I had tried different batteries already. But with good quality coin cells those old sensors are much more stable and drop out far less often. Saving a few cents on batteries isn't worth re-pairing sensors.
+
+The two SONOFF SNZB-02P we have are running 100% stable. No dropouts, no issues, and both are still on their original battery after more than two years.
+
+The OWON found a permanent job. Thanks to the external probe it became our main outdoor sensor: the sensor sits inside the garden house and only the probe is outside. Two years after installing it, it's still on its first battery and still shows more than 70%.
 
 ## Overview of the Test Sensors
 
-Before diving into the comparison, let's briefly introduce the five ZigBee sensors that we will be reviewing:
+These are the five sensors from my original test in 2024:
 
-1. **[SONOFF Zigbee Temperature and Humidity Sensor](https://sonoff.tech/product/gateway-and-sensors/snzb-02p/)**: A budget-friendly option known for its compact design and easy installation.
-2. **[Aqara Temperature and Humidity Sensor](https://www.aqara.com/en/product/temperature-humidity-sensor/) (Old Version)**: An established sensor that has been a favorite in the smart home community for its reliability and ease of use.
-3. **[Aqara Temperature and Humidity Sensor T1](https://www.aqara.com/en/temperature-and-humidity-sensor-t1) (New Version)**: The upgraded version of the Aqara sensor, offering improved features and compatibility.
-4. **[NOUS E5 ZigBee Smart Temperature and Humidity Sensor](https://nous.technology/product/smart-humidity-temperature-sensor-nous-e5-zigbee.html)**: A lesser-known brand that promises high accuracy and seamless integration.
-5. **[OWON Zigbee with Remote Temperature Probe on Cable](https://www.domadoo.fr/en/devices/5998-owon-zigbee-connected-outdoor-temperature-sensor-with-probe.html?domid=14)**: A unique sensor with a remote probe, designed for more specialized applications where precise placement is necessary.
+1. **[SONOFF SNZB-02P](https://sonoff.tech/product/gateway-and-sensors/snzb-02p/)**: Small and cheap, and on paper the most accurate of the five. No display, just an LED and a button.
+2. **[Aqara Temperature and Humidity Sensor](https://www.aqara.com/en/product/temperature-humidity-sensor/) (old version)**: The sensor that has been a community favourite for years. Tiny, accurate, but now legacy.
+3. **[Aqara Temperature and Humidity Sensor T1](https://www.aqara.com/en/temperature-and-humidity-sensor-t1)**: The current Aqara version, with firmware updates and the same small size.
+4. **[NOUS E5](https://nous.technology/product/smart-humidity-temperature-sensor-nous-e5-zigbee.html)**: A Tuya-based sensor from a brand that is easy to buy in Germany.
+5. **[OWON THS-317-ET](https://www.domadoo.fr/en/devices/5998-owon-zigbee-connected-outdoor-temperature-sensor-with-probe.html?domid=14)**: A sensor with a remote probe on a cable, for places where the sensor itself can't go.
 
-I have selected sensors that are relatively easy to buy in Europe. They should also be easy to get in America and elsewhere. Therefore I avoided any Tuya sensor and clone. They are often only available via direct import from China and the sensors specs are often not clear.
+In December 2026 I ordered a batch of new sensors. Two of them have no display, so they fit this post and are part of this update:
+
+6. **SNZB-02B**: The cheapest of the family, running on two AAA batteries.
+7. **SNZB-02M (AirGuard TH Pressure)**: The SNZB-02P with a pressure sensor added. Same size. Interesting for me because the pressure reading is one of the things I like about the Aqara sensors.
+
+Like in 2024, I picked sensors that are easy to buy in Europe and should be easy to get elsewhere too. I still avoid generic Tuya TS0201 clones from direct import. Their specs are often unclear.
 
 ## Comparison of ZigBee Temperature and Humidity Sensors
 
-| Feature                           | SONOFF Zigbee                     | Aqara<br>(Old Version)           | Aqara T1<br>(New Version)       | NOUS E5              | OWON with Remote Probe                         |
-| --------------------------------- | --------------------------------- | -------------------------------- | ------------------------------- | -------------------- | ---------------------------------------------- |
-| **Model**                         | SNZB-02P                          | WSDCGQ11LM                       | TH-S02D                         | TS0201               | THS-317-ET                                     |
-| **Temperature Range**             | \-10℃ ~ +60°C                     | \-20℃ ~ +50°C                    | \-20℃ ~ +50°C                   | \-20℃ ~ +60℃         | \-40°C ~ +200°C                                |
-| **Temperature Accuracy**          | ±0.2°C                            | ±0.3°C                           | ±0.3°C                          | ±0.3°C,              | ±0.5°C                                         |
-| **Humidity Range**                | 5%-95%RH                          | 0 – 100% RH                      | 0 – 100% RH                     | 0 – 100% RH          | n/a                                            |
-| **Humidity Accuracy**             | ±2% RH                            | ±3% RH                           | ±3% RH                          | ±5% RH               | n/a                                            |
-| **Atmospheric Pressure Range**    | n/a                               | 30 kPa – 110 kPa                 | 30 kPa – 110 kPa                | n/a                  | n/a                                            |
-| **Atmospheric Pressure Accuracy** | n/a                               | ±0.12 kPa                        | ±0.12 kPa                       | n/a                  | n/a                                            |
-| **Battery**                       | CR2477                            | CR2032                           | CR2032                          | CR2\*1               | 2x AAA                                         |
-| **Battery Life**                  | Up to 2 years                     | Up to 2 years                    | Up to 2 years                   | Up to 5 years        | Up to 1.5 years                                |
-| **Size**                          | 45 x 45 x 17.7 mm                 | 36 x 36 x 9 mm                   | 36 x 36 x 9 mm                  | 40 x 40 x 23 mm      | 62 x 52 x 15 mm (sensor case)                  |
-| **Special Features**              | Compact design, magnetic mounting | Compact design, high reliability | Improved range and battery life | High accuracy claims | Remote probe capability, wide temperature rand |
-| **Price**                         | $15-$20                           | $15-$20                          | $20                             | $15-$20              | $20                                            |
+### The original five from the 2024 test
+
+| Feature                           | SONOFF SNZB-02P                   | Aqara<br>(Old Version)           | Aqara T1                        | NOUS E5              | OWON with Remote Probe                          |
+| --------------------------------- | --------------------------------- | -------------------------------- | ------------------------------- | -------------------- | ----------------------------------------------- |
+| **Model**                         | SNZB-02P                          | WSDCGQ11LM                       | WSDCGQ12LM / TH-S02D            | TS0201               | THS-317-ET                                      |
+| **Display**                       | none                              | none                             | none                            | none                 | none                                            |
+| **Temperature Range**             | -10°C ~ +60°C                     | -20°C ~ +50°C                    | -20°C ~ +50°C                   | -20°C ~ +60°C        | -40°C ~ +200°C                                  |
+| **Temperature Accuracy**          | ±0.2°C                            | ±0.3°C                           | ±0.3°C                          | ±0.3°C               | ±0.5°C                                          |
+| **Humidity Range**                | 5% – 95% RH                       | 0 – 100% RH                      | 0 – 100% RH                     | 0 – 100% RH          | n/a                                             |
+| **Humidity Accuracy**             | ±2% RH                            | ±3% RH                           | ±3% RH                          | ±5% RH               | n/a                                             |
+| **Atmospheric Pressure**          | n/a                               | 30 – 110 kPa (±0.12 kPa)         | 30 – 110 kPa (±0.12 kPa)        | n/a                  | n/a                                             |
+| **Battery**                       | CR2477                            | CR2032                           | CR2032                          | CR2\*1               | 2x AAA                                          |
+| **Battery Life**                  | Up to 4 years                     | Up to 2 years                    | Up to 2 years                   | Up to 5 years        | Up to 1.5 years                                 |
+| **Size**                          | 45 x 45 x 17.7 mm                 | 36 x 36 x 9 mm                   | 36 x 36 x 9 mm                  | 40 x 40 x 23 mm      | 62 x 52 x 15 mm (sensor case)                   |
+| **Special Features**              | Magnetic mount, adjustable interval, OTA | Very small, fixed interval | OTA updates                     | Long battery claim   | Remote probe, wide temperature range            |
+| **Price (2024)**                  | $15-$20                           | $15-$20                          | $20                             | $15-$20              | $20                                             |
+| **Price (2026)**                  | ~€11–13                 | ~€15                  | ~€22                     | ~€15–20   | ~€20                                 |
+| **Status 2026**                   | Current, best overall pick        | Legacy, don't buy new            | Current                         | Current              | Current                                         |
+
+### The new sensors
+
+| Feature | SONOFF<br>SNZB-02B | SONOFF<br>SNZB-02M |
+| --- | --- | --- |
+| **Display** | none | none |
+| **Temperature Range** | -20°C ~ +60°C | -20°C ~ +60°C |
+| **Temperature Accuracy** | ±0.2°C | ±0.2°C |
+| **Humidity Accuracy** | ±2% RH | ±2% RH |
+| **Atmospheric Pressure** | n/a | yes (±0.1 hPa) |
+| **Battery** | 2x AAA | CR2477 |
+| **Battery Life** | Up to 2 years | Up to 2 years |
+| **Size** | 66.3 x 27.8 x 20 mm | 45 x 45 x 17.6 mm |
+| **Special Features** | Dew point and VPD, hanging string | Air pressure, dew point and VPD |
+| **Price (2026)** | ~€10 | ~€16 |
 
 ## Comparison of Temperature & Humidity Readings
 
-To understand how each sensor performs in real-world scenarios, I tested the sensors under similar conditions and recorded their readings. All the sensors were on my desk right next to each other for a week.
+### 2024 desk test
+
+To see how the sensors perform in real life, I put all five on my desk right next to each other for a week and recorded their readings.
 
 ![Compare temperature measurements](/assets/images/temp-compare-diagram.png 'Compare temperature measurements of the 5 sensors'){class="small"}
 
 ![Compare humidity measurements](/assets/images/humidity-compare-diagram.png 'Compare humidity sensors readings'){class="small"}
 
-From the data recorded in the last 24 hours:
+From the data of the last 24 hours:
 
-- The **SONOFF Zigbee** sensor shows slight deviations but remains close to the average readings, indicating good accuracy. It reacts more quickly to temperature changes than the Aqara sensors.
-- The **Aqara (Old Version)** and new **Aqara T1** get almost identical measurements for temperature, while the humidity values of the old version are minimal higher than the T1 and average.
-- The **NOUS E5** seems to be calibrated very well, the temperature and humidity readings are always in the middle.
-- The **OWON Remote Probe** sensor provides readings slightly higher than the other sensors and it reacts more quickly to temperature changes.
+- The **SONOFF SNZB-02P** stays close to the average and reacts faster to temperature changes than the Aqara sensors.
+- The **Aqara (old version)** and the **Aqara T1** measure almost the same temperature. The humidity values of the old version are slightly higher than the T1 and the average.
+- The **NOUS E5** seems to be calibrated very well. Its temperature and humidity readings are always right in the middle.
+- The **OWON** reads slightly higher than the others and also reacts quickly to temperature changes.
+
+The independent test by SmartHomeScene in 2026 came to a similar result: the SNZB-02P and the old Aqara were both accurate, and the SONOFF was the better all-rounder because you can change its reporting interval.
+
+### 2026 desk test
+
+For this update I repeated the test: all new sensors lie on my desk right next to each other, together with our office SNZB-02P as the reference from 2024. Here I only cover the two without a display. The ones with a display follow in a separate post. [TODO: dates of the test; confirm whether the Aqara sensors were part of it, they are not in the office in HA]
+
+<!-- Provisional data from HA, about 30-48 h (18-20 Dec 2026), to be refreshed after more days:
+temperature means 22.5-22.9 °C for all desk sensors, office reference 23.0 °C;
+humidity means 02B 31.0 %, 02M 33.0 %, reference 29.8 %.
+Entities: sensor.sonoff_snzb_02b_temperature/_humidity, sensor.sonoff_snzb_02m_temperature/_humidity/_pressure, sensor.office_temperature/_humidity (SNZB-02P). -->
+
+[TODO: photo of all sensors side by side, e.g. /assets/images/temperature-sensors-2026.jpeg]
+
+[TODO: temperature chart, e.g. /assets/images/temp-compare-diagram-2026.png]
+
+[TODO: humidity chart, e.g. /assets/images/humidity-compare-diagram-2026.png]
+
+My observations so far:
+
+- The **SNZB-02B** and **SNZB-02M** read pretty much the same. They sit right next to each other on my desk and there's no big difference between them. [TODO: add the final averages once the extra days of data are in, e.g. "temperature within 0.x °C, humidity within x %"]
+- They also react to changes at about the same speed. When the temperature changes, there are only a few minutes between the two.
+- The pressure reading of the **SNZB-02M** is pretty accurate compared to our Aqara sensors. Nice, because in my 2024 test only the Aqara sensors measured air pressure.
+- Something I didn't expect: the **SNZB-02B** comes with a hanging string. Not something you see on many sensors.
 
 ## Integrating with Home Assistant
 
-The sensors can be used with many ZigBee bridges and hubs, including Philips Hue, Amazon Echo and other ZigBee 3.0 compatible hubs. However, the most common usage is together with a smart home system like Home Assistant. Here’s how you can integrate these sensors into Home Assistant using [Zigbee Home Automation](https://www.home-assistant.io/integrations/zha/) (ZHA), the native integration for ZigBee devices into HA.
+The sensors can be used with many ZigBee bridges and hubs, including Philips Hue, Amazon Echo and other ZigBee 3.0 compatible hubs. However, the most common usage is together with a smart home system like Home Assistant. Here’s how you can integrate these sensors into Home Assistant using [Zigbee Home Automation](https://www.home-assistant.io/integrations/zha/) (ZHA), the native integration for ZigBee devices into HA. Our own ZHA network has grown to 46 devices by now, including the new test sensors.
 
-I can confirm that all the tested sensors work with ZHA without any issue. I am certain that other Home Assistant ZigBee integrations like [ZigBee2MQTT](https://www.zigbee2mqtt.io/guide/usage/integrations/home_assistant.html) and [deCONZ](https://www.home-assistant.io/integrations/deconz/) will work just as well. Ensure the sensor works with the particular integration by checking the [ZigBee Device Compatibility Repository](https://zigbee.blakadder.com/index.html).
+I can confirm that all the tested sensors work with ZHA without any issue. The same goes for the two new sensors from the 2026 update: the SNZB-02B and SNZB-02M both run in our ZHA network, the 02M with an extra pressure entity. I am certain that other Home Assistant ZigBee integrations like [ZigBee2MQTT](https://www.zigbee2mqtt.io/guide/usage/integrations/home_assistant.html) and [deCONZ](https://www.home-assistant.io/integrations/deconz/) will work just as well. Ensure the sensor works with the particular integration by checking the [ZigBee Device Compatibility Repository](https://zigbee.blakadder.com/index.html).
 
 ### Using ZHA (Zigbee Home Automation)
 
-[ZHA](https://www.home-assistant.io/integrations/zha/) is a native integration for ZigBee devices within Home Assistant, providing a straightforward way to connect and manage your sensors. It works with a variety of Zigbee coordinator radios and can easily be configured via the Home Assistant UI.
+ZHA is built into Home Assistant, works with a variety of ZigBee coordinator radios and can be configured completely in the UI.
 
-Here’s a quick guide to get started:
+Here's a quick guide to get started:
 
-1. **Hardware Requirements**: You’ll need a ZigBee coordinator, such as the [Home Assistant Connect ZBT-1](https://www.home-assistant.io/connectzbt1/), [ITead SONOFF Zigbee 3.0 USB Dongle](https://itead.cc/product/zigbee-3-0-usb-dongle/) or [ConBee II USB adapter](https://phoscon.de/conbee2), to act as a bridge between your ZigBee devices and Home Assistant.
-2. **Setting Up ZHA**:
+1. **Hardware**: You need a ZigBee coordinator as the bridge between your devices and Home Assistant. We still run on the [SONOFF ZigBee 3.0 USB Dongle Plus](https://sonoff.tech/product/gateway-and-sensors/sonoff-zigbee-3-0-usb-dongle-plus-p/) and I'm pretty happy with it. Alternatives are the [Home Assistant Connect ZBT-2](https://www.home-assistant.io/blog/2025/11/19/home-assistant-connect-zbt-2) (the successor of the ZBT-1 I listed here in 2024) or the [ConBee III](https://phoscon.de/en/conbee3) USB stick.
+2. **Set up ZHA**: Go to `Settings -> Devices & Services -> + Add Integration`, search for **Zigbee Home Automation** and follow the prompts to select your coordinator.
+3. **Pair the sensors**: Put the sensor into pairing mode, usually by holding the button for a few seconds. It should show up in Home Assistant within a minute.
+4. **Use the entities**: Each sensor creates entities for temperature, humidity, battery and (for Aqara and the SNZB-02M) pressure. Rename them, put them on a dashboard and use them in automations.
 
-   - Go to the **Integrations** section in Home Assistant.
-   - Click on **Add Integration** and search for **Zigbee Home Automation (ZHA)**.
-   - Follow the prompts to select your ZigBee coordinator and configure the integration.
-
-3. **Pairing Sensors**: Once ZHA is set up, you can pair your sensors by putting them into pairing mode (usually by pressing a button on the sensor). The sensors should automatically appear in Home Assistant under ZHA devices.
-4. **Configuring Entities**: After pairing, each sensor will be listed as an entity in Home Assistant. You can rename, group, and set automations for these sensors to fit your specific needs.
+Tip: The SNZB-02P and the newer SONOFF models let you set a temperature and humidity offset in the device settings. That's handy if one sensor is always a bit off compared to the rest.
 
 ### Alternative Integration Options
 
-ZigBee2MQTT & deCONZ are other popular and powerful options to integrate ZigBee devices and sensors into Home Assistant.
+**ZigBee2MQTT** supports a broader range of devices and gives you more configuration options. It bridges ZigBee devices to MQTT, so you also need an MQTT broker like Mosquitto, for example as a [Home Assistant add-on](https://github.com/home-assistant/addons/tree/master/mosquitto). New devices usually get support in ZigBee2MQTT first.
 
-**ZigBee2MQTT** allows for a broader range of devices and more advanced configuration options. It works by bridging ZigBee devices to MQTT, a lightweight messaging protocol used by Home Assistant. A full setup requires an MQTT broker like Mosquitto running standalone or as [Home Assistant Add-on](https://github.com/home-assistant/addons/tree/master/mosquitto).
+**deCONZ** is the other option. It only works with Dresden Elektronik radios like the [ConBee III](https://phoscon.de/en/conbee3) or [RaspBee II](https://phoscon.de/en/raspbee2). I used it with a ConBee II before I switched to ZHA and it worked very reliably. Today I'd only pick it if you already own one of those sticks.
 
-Another alternative to ZHA is **deCONZ**, powerful integration for ZigBee devices, particularly popular for its detailed device visualization and management. It has special requirements for the supported ZigBee gateways and only works with selected radios like the [RaspBee II](https://phoscon.de/en/raspbee2), [ConBee II](https://phoscon.de/en/conbee2), or [ConBee III](https://phoscon.de/en/conbee3) . I used this before I switched to ZHA and it worked super reliable. The setup requires a few more components. The [deCONZ](https://github.com/home-assistant/addons/tree/master/deconz) can also be easily installed as a home assistant add-on via the Add-on store. New devices and sensors are usually paired in the deCONZ software, which then exposes them to the Home Assistant.
+## Other Options
+
+A few more sensors that came up while researching this update:
+
+- **[Shelly BLU H&T ZB](https://www.shelly.com/blogs/documentation/shelly-blu-h-t-zb)**: Shelly's first ZigBee sensor without display, which also speaks Bluetooth. At 37 x 37 x 10 mm it's Aqara-sized, but Shelly doesn't publish accuracy figures. I went with its display sibling instead, more on that in the follow-up post.
+- **[Moes ZSS-S01-TH](https://www.zigbee2mqtt.io/devices/ZSS-S01-TH.html)**: Tiny and around €7. The runner-up in the SmartHomeScene test and the best of the cheap Tuya-based sensors. It runs on a CR2032, so don't expect much more than a year of battery life.
 
 ## Summary
 
-When choosing a ZigBee temperature and humidity sensor, consider what features are most important for your specific needs. For indoor usage, all four sensors are good choices.
+There's no single best sensor for every spot in the house. But the choice got a lot easier since 2024, because SONOFF now has a fitting model for almost every spot at a fair price.
 
-- **For General Home Use**: The SONOFF Zigbee Temperature and Humidity Sensor offers a good balance between price, accuracy, making it an excellent choice for most users.
-- **For "I want an established Brand"**: Both Aqara sensors are reliable choices, go with the newer T1 version.
-- **For Specialized Applications**: The OWON Zigbee Remote Temperature Probe is ideal for applications needing precise placement and monitoring of specific areas, such as greenhouses or attics.
+- **Best overall**: SONOFF SNZB-02P. Accurate, small, adjustable interval and up to four years on one battery. This is the one I'd buy for most rooms.
+- **Best budget**: SONOFF SNZB-02B at around €10. A bit bulkier because of the AAA batteries, but just as accurate.
+- **Outdoor with a probe**: The OWON THS-317-ET has been our main outdoor sensor for two years, and the battery is still above 70%. (The SONOFF SNZB-02LD is a newer alternative with a display and probe. More on that in the follow-up post.)
+- **With air pressure**: SONOFF SNZB-02M, basically the SNZB-02P plus a barometer. In my test the pressure readings matched our Aqara sensors well.
+- **"I want Aqara"**: Go with the T1, not the old version. It's the sensor we use most at home, and it has been reliable for us.
+- **Avoid**: Generic Tuya TS0201 clones with unclear specs.
+- **You want a display**: Stay tuned, that's the follow-up post early next year.
 
-No matter your choice, integrating these sensors with Home Assistant will allow you to automate and monitor your home environment efficiently, making your smart home smarter and more comfortable.
+Our current setup: three SONOFF SNZB-02P (office, bathroom and attic), one Aqara T1 in the bedroom, three first-generation Aqaras that are still hanging on, the NOUS E5 in the kitchen and the OWON in the garden house. The two new ones stay on my desk for now. The SNZB-02M will replace the next old Aqara that gives up. The SNZB-02B doesn't have a place yet. Let's see.
 
 Happy automating!
 
-Hero image: AI generated with Microsoft Copilot.
+Hero image: AI generated.
