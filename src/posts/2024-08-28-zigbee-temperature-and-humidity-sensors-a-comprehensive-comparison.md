@@ -39,13 +39,13 @@ A short summary for everyone who read the first version:
 
 ## Two Years Later: Long-Term Results
 
-Today the Aqara T1 is the sensor we use most in our Home Assistant setup. Most of the flaky first-generation Aqaras have been replaced by T1s since 2024. It's not the latest model anymore, but it's reliable and just does its job.
+These days, the Aqara T1 is the sensor we use most in our Home Assistant setup. Since 2024, most of the unreliable first-generation Aqaras have been replaced by T1s. It's not the latest model anymore, but it's still reliable and does the job.
 
-I also learned one thing the hard way: battery quality matters a lot, especially for the first-generation Aqaras we still have running. Back in 2024 I thought I had tried different batteries already. But with good quality coin cells those old sensors are much more stable and drop out far less often. Saving a few cents on batteries isn't worth re-pairing sensors.
+I also learned the hard way that battery quality is really important, especially for the first-generation Aqaras we're still using. I thought I'd already tried different batteries back in 2024. But if you use good quality coin cells, you'll find those old sensors are way more stable and drop out way less often. I don't think it's worth spending a few cents on batteries when you could be repairing sensors.
 
-The two SONOFF SNZB-02P we have are running 100% stable. No dropouts, no issues, and both are still on their original battery after more than two years.
+The two SONOFF SNZB-02P we have are running perfectly smoothly. No dropouts, no issues, and both are still on their original battery after more than two years.
 
-The OWON found a permanent job. Thanks to the external probe it became our main outdoor sensor: the sensor sits inside the garden house and only the probe is outside. Two years after installing it, it's still on its first battery and still shows more than 70%.
+The OWON found a permanent job. So, thanks to the external probe, it's now our main outdoor sensor. The sensor's inside the garden house, and the probe's outside. I installed it two years ago and it's still on its first battery and shows more than 70%.
 
 ## Overview of the Test Sensors
 
@@ -59,8 +59,8 @@ These are the five sensors from my original test in 2024:
 
 In December 2026 I ordered a batch of new sensors. Two of them have no display, so they fit this post and are part of this update:
 
-6. **SNZB-02B**: The cheapest of the family, running on two AAA batteries.
-7. **SNZB-02M (AirGuard TH Pressure)**: The SNZB-02P with a pressure sensor added. Same size. Interesting for me because the pressure reading is one of the things I like about the Aqara sensors.
+6. **[SNZB-02B](https://sonoff.tech/en-us/products/sonoff-airguard-th-lite-zigbee-temperature-humidity-sensor-snzb-02b)**: The cheapest of the family, running on two AAA batteries.
+7. **[SNZB-02M (AirGuard TH Pressure)](https://sonoff.tech/en-us/products/sonoff-airguard-th-pressure-zigbee-temperature-humidity-air-pressure-sensor-snzb-02m)**: The SNZB-02P with a pressure sensor added. Same size. Interesting for me because the pressure reading is one of the things I like about the Aqara sensors.
 
 Like in 2024, I picked sensors that are easy to buy in Europe and should be easy to get elsewhere too. I still avoid generic Tuya TS0201 clones from direct import. Their specs are often unclear.
 
@@ -85,7 +85,7 @@ Like in 2024, I picked sensors that are easy to buy in Europe and should be easy
 | **Price (2026)**                  | ~€11–13                 | ~€15                  | ~€22                     | ~€15–20   | ~€20                                 |
 | **Status 2026**                   | Current, best overall pick        | Legacy, don't buy new            | Current                         | Current              | Current                                         |
 
-### The new sensors
+### The new 2026 sensors
 
 | Feature | SONOFF<br>SNZB-02B | SONOFF<br>SNZB-02M |
 | --- | --- | --- |
@@ -123,16 +123,11 @@ The independent test by SmartHomeScene in 2026 came to a similar result: the SNZ
 
 For this update I repeated the test: all new sensors lie on my desk right next to each other, together with our office SNZB-02P as the reference from 2024. Here I only cover the two without a display. The ones with a display follow in a separate post. [TODO: dates of the test; confirm whether the Aqara sensors were part of it, they are not in the office in HA]
 
-<!-- Provisional data from HA, about 30-48 h (18-20 Dec 2026), to be refreshed after more days:
-temperature means 22.5-22.9 °C for all desk sensors, office reference 23.0 °C;
-humidity means 02B 31.0 %, 02M 33.0 %, reference 29.8 %.
-Entities: sensor.sonoff_snzb_02b_temperature/_humidity, sensor.sonoff_snzb_02m_temperature/_humidity/_pressure, sensor.office_temperature/_humidity (SNZB-02P). -->
-
 [TODO: photo of all sensors side by side, e.g. /assets/images/temperature-sensors-2026.jpeg]
 
-[TODO: temperature chart, e.g. /assets/images/temp-compare-diagram-2026.png]
+![Compare 2026 temperature measurements](/assets/images/temp-compare-diagram-2026.png 'Compare temperature measurements of the 2 new sensors'){class="small"}
 
-[TODO: humidity chart, e.g. /assets/images/humidity-compare-diagram-2026.png]
+![Compare 2026 humidity measurements](/assets/images/humidity-compare-diagram-2026.png 'Compare humidity measurements of the 2026 sensors'){class="small"}
 
 My observations so far:
 
