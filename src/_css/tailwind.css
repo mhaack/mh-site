@@ -169,9 +169,9 @@
   }
 
   /* A heading directly after another heading's anchor must start a new line */
-  a.heading-anchor + h2,
-  a.heading-anchor + h3 {
-    @apply block;
+  a.heading-anchor + h2::before,
+  a.heading-anchor + h3::before {
+    @apply block h-3 content-[''];
   }
 
   a.heading-anchor {
