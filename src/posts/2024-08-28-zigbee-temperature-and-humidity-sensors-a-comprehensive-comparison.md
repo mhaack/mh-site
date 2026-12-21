@@ -26,7 +26,7 @@ Temperature and humidity sensors are probably the most boring devices in our sma
 
 ZigBee is a great fit for this. The sensors use very little power and run on a coin cell or two AAA batteries for years.
 
-Back in 2024, most of our sensors were first-generation Aqara Temperature and Humidity sensors. For a long time they were very reliable. Then three of them started losing their connection again and again. Only re-pairing helped, which gets annoying quickly. New batteries, a different spot, nothing really fixed it. That's why I started looking at alternatives back then, and why I'm looking again now.
+Back in 2024, most of our sensors were first-generation Aqara Temperature and Humidity sensors. For a long time they were very reliable. Then three of them started losing their connection again and again. The only thing that helped was re-pairing, which quickly became annoying. New batteries and a different spot didn't really fix it. That's why I started looking at alternatives back then and why I'm doing so again now.
 
 In this post I compare the ZigBee temperature and humidity sensors I'd consider today. I stick to small, battery-powered sensors without a display. They disappear on a shelf or behind a plant and you only look at them in Home Assistant. If you want to read the temperature on the wall: sensors with a display get a follow-up post early next year. They are judged on accuracy, battery life, size, price and how well they work with Home Assistant.
 
@@ -117,7 +117,7 @@ From the data of the last 24 hours:
 - The **NOUS E5** seems to be calibrated very well. Its temperature and humidity readings are always right in the middle.
 - The **OWON** reads slightly higher than the others and also reacts quickly to temperature changes.
 
-The independent test by SmartHomeScene in 2026 came to a similar result: the SNZB-02P and the old Aqara were both accurate, and the SONOFF was the better all-rounder because you can change its reporting interval.
+A similar result was found in an independent test by SmartHomeScene in 2026: the SNZB-02P and the old Aqara were both accurate, but the SONOFF was the better all-rounder as its reporting interval can be changed.
 
 ### 2026 desk test
 
@@ -132,7 +132,7 @@ I did the test again for this update. I put all the new sensors on my desk, righ
 My observations so far:
 
 - The SNZB-02B and SNZB-02M read pretty much the same. They're just sat next to each other on my desk and they're pretty much the same. The SNZB-02B averaged 22.7 °C over the two days, and the SNZB-02M 22.5 °C, so just 0.2 °C apart. The 02M is about 2% higher at 33.1% compared to 31.1% for humidity, and that difference stays the same, so it's an offset, not noise.
-- They also react to changes at about the same speed. When the temperature changes, there are only a few minutes between the two.
+- They also respond to changes at roughly the same speed. When the temperature changes, only a few minutes elapse between the two.
 - The pressure reading on the SNZB-02M is pretty spot on compared to our Aqara sensors. That's good to
 
 The form factor and mounting of the SNZB-02B are somewhat unusual. It comes with a hanging cord, which is something you don't see with many sensors.
