@@ -121,7 +121,7 @@ The independent test by SmartHomeScene in 2026 came to a similar result: the SNZ
 
 ### 2026 desk test
 
-[TODO: photo of all sensors side by side, e.g. /assets/images/temperature-sensors-2026.jpeg]
+![2026 sensors side by side](/assets/images/temperature-sensors-2026.jpeg '2026 sensors side by side'){class="small"}
 
 I did the test again for this update. I put all the new sensors on my desk, right next to each other, from 19 to 20 December 2026.
 
