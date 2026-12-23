@@ -7,8 +7,8 @@ if (button) {
     '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />';
 
   button.onclick = function () {
-    menuMobile.classList.toggle('hidden');
-    menuMobile.classList.toggle('transform');
-    menuMobile.classList.contains('hidden') ? (svgContent.innerHTML = iconOpen) : (svgContent.innerHTML = iconClose);
+    const isOpen = !menuMobile.classList.toggle('hidden');
+    button.setAttribute('aria-expanded', String(isOpen));
+    svgContent.innerHTML = isOpen ? iconClose : iconOpen;
   };
 }

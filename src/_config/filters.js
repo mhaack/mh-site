@@ -7,6 +7,11 @@ import { readingTime } from './filters/readingTime.js';
 import { popularPosts } from './filters/popularPosts.js';
 import { pageStats } from './filters/pageStats.js';
 import { currentPage } from './filters/currentPage.js';
+import { toc } from './filters/toc.js';
+import { relatedPosts } from './filters/relatedPosts.js';
+import { searchWords } from './filters/searchWords.js';
+import { jsonScript } from './filters/json.js';
+import { formatNumber } from './filters/formatNumber.js';
 
 const sortByLastModified = (collection) =>
   [...collection].sort((a, b) => {
@@ -30,4 +35,9 @@ export default {
   pageStats,
   currentPage,
   sortByLastModified,
+  toc,
+  relatedPosts,
+  searchWords,
+  jsonScript,
+  formatNumber,
 };

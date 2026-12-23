@@ -68,6 +68,12 @@ export default async function (eleventyConfig) {
   eleventyConfig.addFilter('currentPage', filters.currentPage);
   eleventyConfig.addFilter('sortByLastModified', filters.sortByLastModified);
 
+  eleventyConfig.addFilter('toc', filters.toc);
+  eleventyConfig.addFilter('relatedPosts', filters.relatedPosts);
+  eleventyConfig.addFilter('searchWords', filters.searchWords);
+  eleventyConfig.addFilter('jsonScript', filters.jsonScript);
+  eleventyConfig.addFilter('formatNumber', filters.formatNumber);
+
   // setup shortcodes
   eleventyConfig.addShortcode('image', shortcodes.imageShortcode);
   eleventyConfig.addShortcode('ogImageUrl', shortcodes.ogImageUrl);

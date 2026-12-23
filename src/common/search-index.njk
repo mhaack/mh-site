@@ -1,0 +1,17 @@
+---
+permalink: /search.json
+eleventyExcludeFromCollections: true
+---
+[
+{%- for post in collections.posts | reverse %}
+{{ {
+  url: post.url,
+  title: post.data.title,
+  description: post.data.description,
+  date: (post.data.modified or post.date) | readableDate,
+  tags: post.data.tags | pageTags,
+  headings: post.templateContent | toc,
+  words: post.templateContent | searchWords
+} | dump | safe }}{{ "," if not loop.last }}
+{%- endfor %}
+]

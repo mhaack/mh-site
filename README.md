@@ -20,3 +20,10 @@ This repository contains the code for my personal site at [www.markus-haack.com]
 * HTML minified in production
 * CSS minified in production
 * Minimal JS
+
+## Development
+* `yarn dev` starts the local dev server, `yarn build` creates the production build in `dist`
+* `yarn test` runs the unit tests
+* The search on `/search/` runs in the browser and uses `/search.json`, which is generated at build time
+* Dark mode follows the system setting (`dark:` variants)
+* The contact form uses [Netlify Forms](https://docs.netlify.com/manage/forms/setup/), form detection has to be enabled for the site

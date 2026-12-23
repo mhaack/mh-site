@@ -7,8 +7,8 @@ seo:
   title: Projects & topics I worked on in my professional life.
   description: Some of my professional projects, talks and publications, plus links to the archive with all of my posts.
 theme:
-  background: bg-amber-300
-  text: text-gray-900
+  background: bg-amber-300 dark:bg-jungle-green-900
+  text: text-gray-900 dark:text-gray-100
 eleventyNavigation:
   key: main
   title: Work
@@ -17,9 +17,10 @@ eleventyNavigation:
 
 {% set postslist = collections.posts | category("work") | reverse %}
 {% set postteaser = true %}
+{% set cardheading = "h2" %}
 {% set showstats = true %}
 {% include "partials/postslist.njk" %}
 
-<h3 class="mt-16 mb-4 text-2xl font-medium">All Tags...</h3>
+<h2 class="mt-16 mb-4 text-2xl font-medium">All Tags...</h2>
 {% set tags = collections.tagList %}
 {% include "partials/taglist.njk" %}

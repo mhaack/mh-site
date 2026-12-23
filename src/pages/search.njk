@@ -1,0 +1,24 @@
+---
+permalink: /search/
+layout: posts
+title: Search
+description: Search all of my posts. Or browse the <a href="/archive/">archive</a> and <a href="/tags/">all tags</a>.
+seo:
+  title: Search posts on markus-haack.com
+  description: Search all posts about home automation, DIY projects and Adobe work on markus-haack.com.
+theme:
+  background: bg-mountain-300 dark:bg-mountain-900
+  text: text-gray-900 dark:text-gray-100
+eleventyNavigation:
+  key: search
+  title: Search
+  order: 20
+---
+
+<form id="search-form" role="search" class="text-xl">
+  <input type="search" id="search-input" name="q" aria-label="Search posts" placeholder="e.g. zigbee, solar, edge delivery" autocomplete="off" class="contact">
+</form>
+<p id="search-status" role="status" class="my-6 text-xl"></p>
+<ul id="search-results" class="grid gap-4"></ul>
+<noscript><p class="text-xl">Search needs JavaScript. You can browse the <a href="/archive/">archive</a> instead.</p></noscript>
+<script type="module" src="/assets/js/search.js"></script>

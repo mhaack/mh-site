@@ -7,10 +7,11 @@ seo:
   title: The most popular projects & articles of the last 12 months.
   description: This page is a collection of the most popular projects and articles from markus-haack.com of the last 12 months.
 theme:
-  background: bg-sandy-brown-300
-  text: text-gray-900
+  background: bg-sandy-brown-300 dark:bg-blue-dianne-900
+  text: text-gray-900 dark:text-gray-100
 ---
 
 {% set postslist = collections.posts | popularPosts(analytics, 'last12Months') %}
+{% set cardheading = "h2" %}
 {% set showstats = 'last12Months' %}
 {% include "partials/postslist.njk" %}

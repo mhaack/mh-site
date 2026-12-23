@@ -1,5 +1,5 @@
 <header class="px-8 lg:px-32 md:px-16 pb-8 md:pb-16">
-  <nav>
+  <nav aria-label="Main">
     <div class="max-w-6xl flex flex-wrap justify-between items-center mx-auto">
       <a
         href="/"
@@ -10,23 +10,21 @@
           {% include 'icons/mh.svg' %}
         </div>
       </a>
-      {% if page.url != "/" %}
       <hamburger-menu></hamburger-menu>
       {% set navPages = collections.pages | eleventyNavigation %}
       <div id="menu-mobile" class="hidden w-full md:block md:w-auto">
-        <ul class="flex flex-row space-x-8 p-4">
+        <ul class="flex flex-row justify-between md:justify-end md:gap-6 lg:gap-8 py-4 text-base">
           {% for entry in navPages %}
             {% set currentAttribute = '' %}
             {%- if page.url == entry.url -%}
               {%- set currentAttribute = 'aria-current="page"' -%}
             {%- endif -%}
-            <li class="flex my-1 basis-1/3 justify-center">
-              <a href="{{ entry.url | url }}" {{- currentAttribute | safe -}} class="{% if page.url == entry.url %}border-blue-dianne-900{% else %}border-slate-100{% endif %} no-underline my-4 p-4 border-b-2 hover:bg-sandy-brown-300 hover:text-blue-dianne-900 hover:no-underline hover:border-blue-dianne-900">{{ entry.title }}</a>
+            <li class="flex my-1">
+              <a href="{{ entry.url | url }}"  {{ currentAttribute | safe }} class="{% if page.url == entry.url %}border-blue-dianne-900 dark:border-mountain-300{% else %}border-slate-100 dark:border-gray-700{% endif %} no-underline my-4 px-2 py-4 md:px-4 border-b-2 hover:bg-sandy-brown-300 hover:text-blue-dianne-900 hover:no-underline hover:border-blue-dianne-900">{{ entry.title }}</a>
             </li>
           {% endfor %}
         </ul>
       </div>
-      {% endif %} 
     </div>
   </nav>
 </header>

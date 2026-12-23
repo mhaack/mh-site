@@ -6,8 +6,8 @@ description: Projects I worked on recently - check them out. Also see the <a hre
 seo:
   description: This page contains the latest projects and articles of markus-haack.com of the last 12 months.
 theme:
-  background: bg-sandy-brown-300
-  text: text-gray-900
+  background: bg-sandy-brown-300 dark:bg-blue-dianne-900
+  text: text-gray-900 dark:text-gray-100
 eleventyNavigation:
   key: main
   title: Projects
@@ -16,9 +16,10 @@ eleventyNavigation:
 
 {% set postslist = collections.posts | category("project") | reverse %}
 {% set postteaser = true %}
+{% set cardheading = "h2" %}
 {% set showstats = true %}
 {% include "partials/postslist.njk" %}
 
-<h3 class="mt-16 mb-4 text-2xl font-medium">All Tags...</h3>
+<h2 class="mt-16 mb-4 text-2xl font-medium">All Tags...</h2>
 {% set tags = collections.tagList %}
 {% include "partials/taglist.njk" %}

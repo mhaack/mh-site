@@ -1,19 +1,22 @@
 ---
 title: Oops! Not Found
-layout: base
+layout: page
 permalink: /404.html
 ignore: true
 eleventyExcludeFromCollections: true
 ---
 
-<div class="grid place-items-center mt-8">
-  <h1 class="text-8xl mt-6 before:content-[''] before:mr-0">404</h1>
-  <p class="text-4xl mt-6">Oops. Page not Found,  <a href="{{ '/' | url }}">Go home</a>.</p>
-</div>
+<p>This page does not exist, or it has moved. Try the search, or start from one of these:</p>
+<form action="/search/" role="search" class="not-prose flex gap-2 my-8">
+  <input type="search" name="q" aria-label="Search posts" placeholder="Search posts" class="contact">
+  <button type="submit" class="px-6 text-white bg-jungle-green-800 hover:bg-jungle-green-700">Search</button>
+</form>
+<ul>
+  <li><a href="/projects/">Projects</a></li>
+  <li><a href="/work/">Work</a></li>
+  <li><a href="/archive/">All posts</a></li>
+  <li><a href="/">Home</a></li>
+</ul>
 <script>
-    document.addEventListener("readystatechange", () => {
-        if (document.readyState === "complete") {
-            pirschNotFound();
-        }
-    });
+  addEventListener('load', () => window.pirschNotFound?.());
 </script>

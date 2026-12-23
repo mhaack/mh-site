@@ -1,4 +1,4 @@
-<footer class="px-8 lg:px-32 md:px-16 bg-blue-dianne-900">
+<footer class="px-8 lg:px-32 md:px-16 bg-blue-dianne-900 dark:bg-gray-950">
   <div class="max-w-6xl mx-auto sm:py-6 md:flex md:items-center md:justify-between">
     <div class="flex justify-center md:order-3 text-slate-100">
       <ul class="flex mt-8">
@@ -13,10 +13,9 @@
               {% set relAttribute = 'rel="' + item.rel + ' noopener noreferrer"' %}
             {%- endif -%}
             <li class="mr-4 last:mr-0">
-              <a href="{{ item.url | url }}" {{ externalAttribute | safe }} {{ relAttribute | safe }} data-a11y="false" aria-label="Links to {{ item.url | url }}" class="text-slate-100 hover:text-mountain-600">
+              <a href="{{ item.url | url }}" {{ externalAttribute | safe }} {{ relAttribute | safe }} data-a11y="false" aria-label="{{ item.text }}" class="text-slate-100 hover:text-mountain-300">
                 {% if item.icon -%}
                   {% include item.icon %}
-                  <span class="w-0 h-0 invisible opacity-0 overflow-hidden inline-block">Link to {{ item.text }}</span>
                 {%- else -%}
                   Link to {{ item.text }}
                 {%- endif %}
@@ -35,10 +34,9 @@
               {% set relAttribute = 'rel="' + item.rel + ' noopener noreferrer"' %}
             {%- endif -%}
             <li class="mr-4 last:mr-0">
-              <a href="{{ item.url | url }}" {{ externalAttribute | safe }} {{ relAttribute | safe }} data-a11y="false" aria-label="Links to {{ item.url | url }}" class="text-slate-100 hover:text-mountain-600">
+              <a href="{{ item.url | url }}" {{ externalAttribute | safe }} {{ relAttribute | safe }} data-a11y="false" aria-label="{{ item.text }}" class="text-slate-100 hover:text-mountain-300">
                 {% if item.icon -%}
                   {% include item.icon %}
-                  <span class="w-0 h-0 invisible opacity-0 overflow-hidden inline-block">Link to {{ item.text }}</span>
                 {%- else -%}
                   Link to {{ item.text }}
                 {%- endif %}
@@ -60,6 +58,8 @@
       <p class="footer">
         <span>&copy; 2018 - {% year %}</span>
         <a href="https://markus-haack.com/" class="h-card" rel="me noopener">{{ site.author.name }}</a>
+        |
+        <a href="/archive/">Archive</a>
         |
         <a href="/impressum/" aria-label="Impressum">Impressum</a>
         |
