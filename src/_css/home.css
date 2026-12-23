@@ -9,9 +9,6 @@
   gap: 0.25rem 2rem;
   margin-bottom: 2rem;
 }
-.amber {
-  background: var(--amber);
-}
 .deep {
   --soft: #cfe5e1;
   background: var(--deep);
@@ -20,8 +17,8 @@
 .sienna {
   background: var(--sienna);
 }
-:is(.amber, .sienna),
-:is(.amber, .sienna) a:not(.button) {
+.sienna,
+.sienna a:not(.button) {
   color: var(--on);
 }
 .deep a {
@@ -243,11 +240,23 @@ body:has(.hero.is-dark) .site-head {
 [data-season='halloween'] .halloween {
   display: block;
 }
-.car {
+.car,
+.roofcat > :not(.eyes) {
   filter: brightness(calc(1 - var(--n) * 0.35));
 }
 .panels {
   filter: brightness(calc(1 - var(--n) * 0.35));
+}
+.roofcat .eyes {
+  fill: color-mix(in srgb, #ffe45c calc(var(--n) * 100%), #2b2b2b);
+}
+.tail {
+  fill: none;
+  stroke: #f18746;
+  stroke-width: 5;
+  stroke-linecap: round;
+  transform-box: fill-box;
+  transform-origin: 0 0;
 }
 .glint {
   opacity: calc(var(--fill, 0.5) * 0.55);
@@ -324,6 +333,9 @@ body:has(.hero.is-dark) .site-head {
   .water {
     animation: wave 6s ease-in-out infinite;
   }
+  .tail {
+    animation: tail 3.5s ease-in-out infinite alternate;
+  }
   .ping {
     animation: ping 2.4s ease-in infinite;
   }
@@ -339,6 +351,14 @@ body:has(.hero.is-dark) .site-head {
 @keyframes wave {
   50% {
     transform: translateX(-20px);
+  }
+}
+@keyframes tail {
+  50% {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-14deg);
   }
 }
 @keyframes ping {
@@ -576,93 +596,6 @@ body:has(.hero.is-dark) .site-head {
   }
   .house::before {
     inset-inline: 0;
-  }
-}
-
-/* --- Solar ------------------------------------------------------------------------ */
-.energy {
-  display: grid;
-  gap: 2.5rem 5rem;
-}
-.energy p {
-  max-width: 34rem;
-  font-size: 1.125rem;
-}
-.energy figure {
-  margin: 0;
-}
-.energy figcaption {
-  margin: 0 0 1rem;
-  color: inherit;
-  font-weight: 600;
-}
-.keys {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.25rem;
-  margin-top: 0.35rem;
-  font-weight: 400;
-}
-.keys i {
-  display: inline-block;
-  width: 0.85rem;
-  height: 0.85rem;
-  margin-right: 0.45rem;
-  border-radius: 2px;
-}
-i.own,
-.bars .own::before {
-  background: var(--on);
-}
-i.grid,
-.bars .grid::before {
-  background: color-mix(in srgb, var(--on) 28%, transparent);
-}
-.bars,
-.bars tbody {
-  display: block;
-}
-.bars tr {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  height: 2.5rem;
-}
-.bars th {
-  flex: none;
-  width: 3.5rem;
-  font-weight: 600;
-  text-align: left;
-}
-.bars td {
-  position: relative;
-  flex: 0 1 calc(var(--v) * 1%);
-  height: 1.5rem;
-  padding: 0;
-}
-.bars td::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-}
-.bars .grid::before {
-  border-radius: 0 4px 4px 0;
-}
-.bars span {
-  position: relative;
-  display: block;
-  padding: 0 0.6rem;
-  font-size: 0.9375rem;
-  line-height: 1.5rem;
-  font-variant-numeric: tabular-nums;
-}
-.bars .own span {
-  color: var(--amber);
-}
-@media (min-width: 56rem) {
-  .energy {
-    grid-template-columns: 5fr 6fr;
-    align-items: center;
   }
 }
 

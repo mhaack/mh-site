@@ -113,7 +113,10 @@
   <!-- carport -->
   <path class="wood" d="M680 396h224v144H680z"/>
   <path class="wood-d" d="M680 412h224v3H680zM680 430h224v3H680zM680 448h224v3H680zM680 466h224v3H680zM680 484h224v3H680zM680 502h224v3H680zM680 520h224v3H680z"/>
+  <!-- the other cat, on the carport roof; the snow covers its paws, the tail hangs over the edge -->
+  <g class="roofcat"><path fill="#f18746" d="M770 385q-3-24 18-26 28-2 32 26z"/><path fill="none" stroke="#c9602a" stroke-width="2.5" stroke-linecap="round" d="M792 360v7M800 361v8M808 365l-1 7"/><path fill="#f18746" d="M760 361l1-13 8 5h7l8-5 1 13q0 12-12.5 12T760 361z"/><path fill="#fbd9bd" d="M767 367q5.5-5 11 0-1 5-5.5 5t-5.5-5zM772 385q-1-9 5-9t6 9z"/><path fill="#7a3422" d="M771 365h3l-1.5 2z"/><path class="eyes" d="M766.5 358.5a2 2 0 1 0 .1 0zM778.5 358.5a2 2 0 1 0 .1 0z"/></g>
   <path class="wall-d" d="M664 384h256v12H664z"/><path class="post" d="M900 396h10v144h-10z"/><path class="snow" d="M664 377h256v8H664zM216 226h30l10 7h-46z"/>
+  <g class="roofcat"><path class="tail" d="M815 380q9 4 8 14t-4 14q-2 5 4 7"/></g>
   <path fill="#22333a" d="M712 446h22v32h-22z"/><path class="led" fill="#75e0aa" d="M717 451h12v3h-12z"/>
   <path class="cable" fill="none" stroke="#22333a" stroke-width="4" d="M723 476c0 40 20 38 34 16"/>
   <path fill="#f2f5f5" d="M876 398h12v6h-12zM878 404h14l5 8-15 5z"/><circle cx="893" cy="411" r="3" fill="#22333a"/>

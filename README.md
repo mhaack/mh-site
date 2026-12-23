@@ -33,7 +33,6 @@ The first build encodes every image as AVIF, WebP and JPEG and takes a minute or
 | The house on the homepage | `src/_includes/partials/house.svg`, `src/_js/house.js`, `src/_css/home.css` |
 | Dots in the house: position and link | `src/_data/house.json` (`x` and `y` in percent of the drawing) |
 | Sun position and solar estimate | `src/_js/sun.js` |
-| Yearly solar numbers for the chart | `src/_data/solar.json` |
 | Styles | `src/_css`: `core.css` on every page, plus `home.css` or `post.css`, inlined into the page |
 
 The house follows the sun over Leipzig. In December it gets snow and lights, in the second half of October a pumpkin and a spider.
