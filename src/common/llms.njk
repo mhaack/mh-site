@@ -21,8 +21,10 @@ eleventyExcludeFromCollections: true
 {%- endfor %}
 
 ## Posts
+
+Each link is the markdown source of a post. Drop `index.md` for the web page.
 {% for post in collections.posts | reverse %}
-- [{{ post.data.title | safe }}]({{ site.url }}{{ post.url }}){% if post.data.description %}: {{ post.data.description | striptags(true) | safe }}{% endif %}
+- [{{ post.data.title | safe }}]({{ site.url }}{{ post.url }}index.md){% if post.data.description %}: {{ post.data.description | striptags(true) | safe }}{% endif %}
 {%- endfor %}
 
 ## Optional

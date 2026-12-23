@@ -1,0 +1,140 @@
+<svg class="house-art" viewBox="0 0 960 640" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-roof" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4b5a63"/><stop offset="1" stop-color="#27333a"/></linearGradient>
+    <linearGradient id="g-panel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d7f9c"/><stop offset=".55" stop-color="#1f4a68"/><stop offset="1" stop-color="#16354f"/></linearGradient>
+    <radialGradient id="g-lamp" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#ffd27a" stop-opacity=".55"/><stop offset="1" stop-color="#f4a261" stop-opacity=".15"/></radialGradient>
+    <linearGradient id="g-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4cb2c4"/><stop offset="1" stop-color="#2b798f"/></linearGradient>
+    <linearGradient id="g-car" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7faf9"/><stop offset="1" stop-color="#b9c9cd"/></linearGradient>
+    <path id="panel" d="M0 0h42v28H0z"/>
+    <clipPath id="c-tank"><path d="M118 580h92v48a8 8 0 0 1-8 8h-76a8 8 0 0 1-8-8z"/></clipPath>
+  </defs>
+
+  <!-- earth, cut open -->
+  <path class="earth" d="M0 540h960v100H0z"/>
+  <path class="grass" d="M0 540h252v11H0zM904 540h56v11h-56z"/>
+  <path class="stone" d="M252 540h652v13H252z"/>
+
+  <!-- tree -->
+  <g class="tree">
+    <path class="trunk" d="M88 540c4-40 2-76-2-112h14c-2 40 0 74 8 112z"/>
+    <path class="leaf-b" d="M48 420c-22-10-26-44-4-58-4-30 28-52 52-38 22-20 60-6 60 24 24 12 22 50-2 60-10 26-46 28-58 12-16 12-42 12-48 0z"/>
+    <path class="leaf-a" d="M44 386c-6-26 18-44 34-36 8-18 38-20 46-2 14-2 24 10 20 22-16-8-28-2-34 8-14-8-30-4-34 8-12-6-24-6-32 0z"/>
+    <path class="snow" d="M44 362c-2-28 28-50 52-36 20-18 54-10 59 14-14-9-26-5-33 4-12-8-26-6-32 6-16-7-34-3-46 12z"/>
+  </g>
+
+  <!-- mailbox -->
+  <path class="post" d="M37 484h6v56h-6z"/>
+  <path fill="#d3502f" d="M22 484v-16a12 12 0 0 1 12-12h24v28z"/><path fill="#b14024" d="M58 456a12 12 0 0 1 12 12v16H46v-16a12 12 0 0 1 12-12z"/>
+  <path fill="#fff" d="M28 468h12v2H28z"/><path fill="#ffd230" d="M64 446h3v18h-3zM64 446h12v8H64z"/>
+
+  <!-- sprinkler -->
+  <g class="spray" fill="none" stroke="#8fd4e0" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 7">
+    <path d="M206 526c-10-34-34-40-52-8"/><path d="M206 526c-6-46-40-60-72-12"/><path d="M206 526c8-30 22-34 32-10"/>
+  </g>
+  <path class="post" d="M202 526h8v14h-8zM198 523h16v4h-16z"/>
+
+  <!-- cistern with ultrasonic sensor -->
+  <path class="concrete" d="M140 548h48v14l30 14v54a10 10 0 0 1-10 10h-88a10 10 0 0 1-10-10v-54l30-14z"/>
+  <path fill="#13262d" d="M150 556h28v12l32 14v46a6 6 0 0 1-6 6h-80a6 6 0 0 1-6-6v-46l32-14z"/>
+  <g clip-path="url(#c-tank)"><path class="water" fill="url(#g-water)" d="M90 600q12-5 24 0t24 0 24 0 24 0 24 0 24 0 24 0v40H90z"/></g>
+  <path class="stone" d="M134 541h60v9h-60z"/>
+  <path fill="#75e0aa" d="M159 556h10v7h-10z"/><path class="ping" fill="none" stroke="#75e0aa" stroke-width="1.6" d="M158 570q6 4 12 0M155 577q9 6 18 0M152 584q12 8 24 0"/>
+  <path fill="none" stroke="#4cb2c4" stroke-width="3" d="M196 620V566q0-12 8-12h2V540"/>
+
+  <!-- chimney & dish -->
+  <path fill="#7a3422" d="M352 84h28v60h-28z"/><path fill="#a3472f" d="M352 84h12v60h-12z"/><path class="wall-d" d="M347 78h38v8h-38z"/>
+  <path class="snow" d="M347 72h38v7h-38z"/>
+
+  <!-- roof -->
+  <path fill="url(#g-roof)" d="M216 236 356 108h188l140 128z"/>
+  <path fill="#fff" opacity=".1" d="M356 108h188l5 5H351z"/>
+  <g class="panels" fill="url(#g-panel)" stroke="#c4d3d8" stroke-width="1.3">
+    <use href="#panel" x="358" y="122"/><use href="#panel" x="404" y="122"/><use href="#panel" x="450" y="122"/><use href="#panel" x="496" y="122"/>
+    <use href="#panel" x="335" y="156"/><use href="#panel" x="381" y="156"/><use href="#panel" x="427" y="156"/><use href="#panel" x="473" y="156"/><use href="#panel" x="519" y="156"/>
+    <use href="#panel" x="289" y="190"/><use href="#panel" x="335" y="190"/><use href="#panel" x="381" y="190"/><use href="#panel" x="427" y="190"/><use href="#panel" x="473" y="190"/><use href="#panel" x="519" y="190"/><use href="#panel" x="565" y="190"/>
+  </g>
+  <path class="glint" fill="#fff" d="m358 122 30 0-46 62h-7v-28h23zM450 122h30l-68 96h-31v-28z"/>
+  <path class="snow" d="M356 104h188l14 13q-20-5-34 1-20-6-42 0-24-6-46 0-22-7-44 1-22-7-50-1z"/>
+
+  <!-- walls -->
+  <path class="wall" d="M250 236h400v304H250z"/>
+  <path class="wall-d" d="M216 232h468v10H216zM638 242h12v298h-12z"/>
+
+  <!-- office -->
+  <g class="room" data-room="office">
+    <path class="r-office" d="M262 250h188v128H262z"/>
+    <path class="r-office-d" d="M262 362h188v16H262z"/>
+    <!-- clock -->
+    <path fill="#22272b" d="M280 262h42v42h-42z"/><path fill="#2f49c9" d="M284 266h34v34h-34z"/><path fill="#c9803c" d="M289 271h11v10h-11zM302 271h11v10h-11z"/><path fill="#3ec987" d="M284 294h10v6h-10zM308 290h10v10h-10z"/><path fill="#e0442b" d="M298 285h7v5h-7z"/><path fill="#fbd0a5" d="M298 290h7v3h-7z"/><path fill="#e0442b" d="M297 293h9v7h-9z"/>
+    <!-- desk -->
+    <path fill="#7a4a2b" d="M322 343h114v7H322z"/><path fill="#5d3720" d="M328 350h6v28h-6zM424 350h6v28h-6z"/>
+    <path fill="#4b2a1b" d="M330 343v-17l5-5v9q6 8 14 0v-9l5 5v17z"/><path fill="#f3f6f4" d="M337 321h10v11h-10z"/><path fill="#d9e2dc" d="M334 334h16v7h-16z"/>
+    <path fill="#22333a" d="M370 298h52v34h-52z"/><path class="screen" fill="#8fd4e0" d="M373 301h46v28h-46z"/><path fill="#264653" d="M377 305h20v3h-20zM377 311h30v2h-30zM377 316h24v2h-24zM377 321h28v2h-28z"/><path fill="#22333a" d="M392 332h8v8h-8zM384 340h24v3h-24z"/>
+    <path fill="#264653" d="M404 356h20q4-20-2-26l5-1q8 10 4 30h-6v12h8v3h-22v-3h8v-12h-15z"/>
+    <path class="glow" fill="url(#g-lamp)" d="M262 250h188v128H262z"/><path fill="#264653" d="M355 250h2v10h-2zM346 268q10-16 20 0z"/>
+  </g>
+
+  <!-- kid's room -->
+  <g class="room" data-room="kids">
+    <path class="r-kids" d="M462 250h176v128H462z"/><path class="r-kids-d" d="M462 362h176v16H462z"/>
+    <g fill="#f19078" opacity=".55"><circle cx="545" cy="266" r="4"/><circle cx="570" cy="282" r="4"/><circle cx="598" cy="264" r="4"/><circle cx="622" cy="284" r="4"/><circle cx="545" cy="300" r="4"/></g>
+    <!-- dino poster -->
+    <path fill="#fff" d="M474 262h46v40h-46z"/><path fill="#3ec987" d="M480 296q2-14 13-15l2-10q1-6 8-6h9q4 0 4 5v3h-9l6 2v2h-9q2 9-2 13l1 6h-5l-1-5h-6l-1 5h-5l-1-6q-2 3-4 6z"/><circle cx="508" cy="269" r="1.4" fill="#0b5a3c"/>
+    <!-- bed -->
+    <path fill="#e9d3a6" d="M470 336h5v42h-5zM528 350h4v28h-4z"/><path fill="#fff" d="M475 346h16v9h-16z"/><path fill="#e76f51" d="M475 354h55v14h-55z"/>
+    <!-- dollhouse with mini tv -->
+    <path fill="#b14024" d="m546 322 40-28 40 28z"/><path fill="#fde8e3" d="M552 322h68v56h-68z"/><path fill="#e8b9a9" d="M552 347h68v4h-68zM584 322h4v25h-4z"/>
+    <path fill="#6b4226" d="M593 327h20v15h-20zM601 342h4v5h-4z"/><path class="screen" fill="#c7f2ff" d="M596 330h12v9h-12z"/><path fill="#8fd4e0" d="M558 328h16v12h-16z"/><path fill="#f4a261" d="M560 362h18v16h-18z"/><path fill="#8fd4e0" d="M592 358h18v12h-18z"/>
+    <path class="glow" fill="url(#g-lamp)" d="M462 250h176v128H462z"/><path fill="#264653" d="M549 250h2v8h-2z"/><circle cx="550" cy="263" r="6" fill="#ffd230"/>
+  </g>
+
+  <!-- living room -->
+  <g class="room" data-room="living">
+    <path class="r-living" d="M262 390h194v138H262z"/><path class="r-living-d" d="M262 512h194v16H262z"/>
+    <path fill="#22333a" d="M280 420h34v24h-34z"/><path class="screen" fill="#dff3ef" d="M282 422h30v20h-30z"/><path fill="#ffb000" d="M285 425h7v6h-7z"/><path fill="#2a9d8f" d="M294 425h15v6h-15z"/><path fill="#e76f51" d="M285 433h15v6h-15z"/><path fill="#264653" d="M302 433h7v6h-7z"/>
+    <path fill="#fff" d="M350 410h40v26h-40z"/><path fill="#4cb2c4" d="M353 413h34v20h-34z"/><path fill="#2a9d8f" d="m353 433 12-12 8 7 6-5 8 10z"/>
+    <path fill="#1d6861" d="M328 476q0-8 8-8h86q8 0 8 8v22H328z"/><path fill="#2a9d8f" d="M320 490q0-7 8-7t8 7v6h86v-6q0-7 8-7t8 7v26H320z"/><path fill="#1c534f" d="M326 516h6v7h-6zM426 516h6v7h-6z"/>
+    <path fill="#f4a261" d="M342 478h20v18h-20z"/>
+    <g class="cat" fill="#2b2b2b"><path d="M374 496q-2-16 12-18l3-10 5 5h5l5-5 2 12q6 6 4 16z"/><path fill="none" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round" d="M376 494q-14 2-10-12"/><circle cx="394" cy="478" r="1.3" fill="#ffd230"/><circle cx="401" cy="478" r="1.3" fill="#ffd230"/></g>
+    <path fill="#b14024" d="M274 500h16l-3 23h-10z"/><path fill="#1aaf6d" d="M282 502q-18-14-12-34 14 10 13 30 2-26 16-32 2 24-14 36z"/>
+    <path class="glow" fill="url(#g-lamp)" d="M262 390h194v138H262z"/><path fill="#264653" d="M408 390h2v14h-2zM398 414q11-20 22 0z"/>
+  </g>
+
+  <!-- kitchen & utility -->
+  <g class="room" data-room="kitchen">
+    <path class="r-kitchen" d="M468 390h170v138H468z"/><path class="r-kitchen-d" d="M468 512h170v16H468z"/>
+    <path fill="#7a4a2b" d="M478 462h52v5h-52z"/><path fill="#22333a" d="M482 440h20v22h-20z"/><path class="led" fill="#75e0aa" d="M485 443h3v3h-3zM485 449h3v3h-3z"/><path fill="#4b5a63" d="M491 443h8v16h-8z"/><path fill="#3a4a52" d="M508 450h18v12h-18z"/><path class="led" fill="#4cb2c4" d="M511 454h3v3h-3z"/><path fill="#22333a" d="M522 436h2v14h-2z"/>
+    <path fill="#f2f5f5" d="M482 476h42v47h-42z"/><path fill="#d5dfe1" d="M516 476h8v47h-8z"/><g class="battery" fill="#1aaf6d"><path d="M488 512h22v6h-22z"/><path d="M488 503h22v6h-22z"/><path d="M488 494h22v6h-22z"/><path d="M488 485h22v6h-22z"/></g>
+    <path fill="#e8b45a" d="M540 478h40v45h-40z"/><path fill="#fff" d="M537 473h46v6h-46z"/><path fill="#c98f36" d="M546 486h28v2h-28zM546 502h28v2h-28z"/><path fill="#e76f51" d="M548 461h14v12h-14z"/>
+    <path fill="#e9f1f1" d="M588 424h38v99h-38z"/><path fill="#c9d7da" d="M618 424h8v99h-8zM588 458h38v2h-38z"/><path fill="#6f868e" d="M592 442h3v12h-3zM592 464h3v18h-3z"/><circle cx="607" cy="440" r="6" fill="#fff" stroke="#6f868e"/>
+    <path class="glow" fill="url(#g-lamp)" d="M468 390h170v138H468z"/><path fill="#264653" d="M560 390h2v14h-2zM550 412q11-16 22 0z"/>
+  </g>
+
+  <!-- carport -->
+  <path class="wood" d="M680 396h224v144H680z"/>
+  <path class="wood-d" d="M680 412h224v3H680zM680 430h224v3H680zM680 448h224v3H680zM680 466h224v3H680zM680 484h224v3H680zM680 502h224v3H680zM680 520h224v3H680z"/>
+  <path class="wall-d" d="M664 384h256v12H664z"/><path class="post" d="M900 396h10v144h-10z"/><path class="snow" d="M664 377h256v8H664zM216 226h30l10 7h-46z"/>
+  <path fill="#22333a" d="M712 446h22v32h-22z"/><path class="led" fill="#75e0aa" d="M717 451h12v3h-12z"/>
+  <path class="cable" fill="none" stroke="#22333a" stroke-width="4" d="M723 476c0 40 20 38 34 16"/>
+  <path fill="#f2f5f5" d="M876 398h12v6h-12zM878 404h14l5 8-15 5z"/><circle cx="893" cy="411" r="3" fill="#22333a"/>
+  <g class="car">
+    <path fill="url(#g-car)" d="M742 516q-6-26 8-32 20-8 34-22 12-9 40-9 32 0 52 26 20 4 24 14 2 10-2 23z"/>
+    <path fill="#22333a" d="M778 480q14-18 28-19h10v19zM822 461q22 1 38 20h-38z"/><path fill="#93a7ad" d="M744 508h154v8H744z"/>
+    <path class="beam" fill="#fff3c4" d="M888 490h10v5h-10z"/><path fill="#d3502f" d="M743 490h8v5h-8z"/>
+    <g fill="#1b272c"><circle cx="776" cy="522" r="18"/><circle cx="868" cy="522" r="18"/></g><g fill="#c4d3d8"><circle cx="776" cy="522" r="9"/><circle cx="868" cy="522" r="9"/></g>
+  </g>
+
+  <!-- energy flow -->
+  <g fill="none" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="2 10">
+    <path class="flow flow-sun" d="M456 218v262h26"/>
+    <path class="flow flow-car" d="M524 532H700v-60h12"/>
+  </g>
+
+  <!-- seasonal: advent -->
+  <g class="xmas"><path fill="none" stroke="#264653" stroke-width="1.5" d="M216 243q39 18 78 0t78 0 78 0 78 0 78 0 78 0"/>
+    <g fill="#ffd230"><circle cx="235" cy="250" r="3.6"/><circle cx="313" cy="250" r="3.6"/><circle cx="391" cy="250" r="3.6"/><circle cx="469" cy="250" r="3.6"/><circle cx="547" cy="250" r="3.6"/><circle cx="625" cy="250" r="3.6"/></g>
+    <g fill="#e76f51"><circle cx="274" cy="250" r="3.6"/><circle cx="352" cy="250" r="3.6"/><circle cx="430" cy="250" r="3.6"/><circle cx="508" cy="250" r="3.6"/><circle cx="586" cy="250" r="3.6"/><circle cx="664" cy="250" r="3.6"/></g></g>
+  <!-- seasonal: halloween -->
+  <g class="halloween"><path fill="#ed6722" d="M222 540q-10-32 12-34 20 2 12 34z"/><path fill="#de4e18" d="M232 506q-10 16-4 34h10q6-18-6-34z"/><path fill="#0b5a3c" d="M231 498h5v9h-5z"/><path class="eyes" fill="#ffd230" d="m223 520 7-4v6zM245 520l-7-4v6zM224 528h20l-4 5h-12z"/>
+    <path stroke="#1b272c" stroke-width="1.2" d="M664 242v64"/><circle cx="664" cy="312" r="8" fill="#1b272c"/><path fill="none" stroke="#1b272c" stroke-width="2" d="m658 308-12-8M657 312h-13M658 316l-10 9M670 308l12-8M671 312h13M670 316l10 9"/></g>
+</svg>

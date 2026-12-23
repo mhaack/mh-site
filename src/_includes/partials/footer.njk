@@ -1,54 +1,11 @@
-<footer class="px-8 lg:px-32 md:px-16 bg-blue-dianne-900">
-  <div class="max-w-6xl mx-auto sm:py-6 md:flex md:items-center md:justify-between">
-    <div class="flex justify-center md:order-3 text-slate-100">
-      <ul class="flex mt-8">
-        {%- if site.socialLinks %}
-          {%- for item in site.socialLinks -%}
-            {% set externalAttribute = '' %}
-            {% if item.external -%}
-              {% set externalAttribute = 'target="_blank"' %}
-            {%- endif -%}
-            {% set relAttribute = 'rel="noopener noreferrer"' %}
-            {% if item.rel -%}
-              {% set relAttribute = 'rel="' + item.rel + ' noopener noreferrer"' %}
-            {%- endif -%}
-            <li class="mr-4 last:mr-0">
-              <a href="{{ item.url | url }}" {{ externalAttribute | safe }} {{ relAttribute | safe }} data-a11y="false" aria-label="Links to {{ item.url | url }}" class="text-slate-100 hover:text-mountain-600">
-                {% if item.icon -%}
-                  {% include item.icon %}
-                  <span class="w-0 h-0 invisible opacity-0 overflow-hidden inline-block">Link to {{ item.text }}</span>
-                {%- else -%}
-                  Link to {{ item.text }}
-                {%- endif %}
-              </a>
-            </li>
-          {%- endfor -%}
-        {%- endif %}
-        {%- if site.footerLinks %}
-          {%- for item in site.footerLinks -%}
-            {% set externalAttribute = '' %}
-            {% if item.external -%}
-              {% set externalAttribute = 'target="_blank"' %}
-            {%- endif -%}
-            {% set relAttribute = 'rel="noopener noreferrer"' %}
-            {% if item.rel -%}
-              {% set relAttribute = 'rel="' + item.rel + ' noopener noreferrer"' %}
-            {%- endif -%}
-            <li class="mr-4 last:mr-0">
-              <a href="{{ item.url | url }}" {{ externalAttribute | safe }} {{ relAttribute | safe }} data-a11y="false" aria-label="Links to {{ item.url | url }}" class="text-slate-100 hover:text-mountain-600">
-                {% if item.icon -%}
-                  {% include item.icon %}
-                  <span class="w-0 h-0 invisible opacity-0 overflow-hidden inline-block">Link to {{ item.text }}</span>
-                {%- else -%}
-                  Link to {{ item.text }}
-                {%- endif %}
-              </a>
-            </li>
-          {%- endfor %}
-        {%- endif %}
-      </ul>
-    </div>
-    <div class="hidden lg:inline mt-2 md:order-2">      
+<footer class="site-foot">
+  <div class="wrap">
+    <p>
+      &copy; 2018 - {% year %} <a href="{{ site.url }}/" class="h-card" rel="me noopener">{{ site.author.name }}</a>
+      <br><a href="/impressum/">Impressum</a> <a href="/datenschutz/">Datenschutz</a> <a href="/archive/">Archive</a> <a href="/tags/">Topics</a>
+      <br>Built with <a href="https://www.11ty.dev" target="_blank" rel="noopener">Eleventy</a>, <a href="https://github.com/mhaack/mh-site" target="_blank" rel="noopener">source on GitHub</a>
+    </p>
+    <div class="score">
       <is-land on:visible on:media="(min-width: 1024px)">
         <speedlify2-score speedlify-url="https://www.speedlify.dev/" url="{{ site.url }}/" theme="dark"></speedlify2-score>
         <template data-island="once">
@@ -56,19 +13,10 @@
         </template>
       </is-land>
     </div>
-    <div class="mt-2 md:mt-0 md:order-1 pb-4 md:pb-0">
-      <p class="footer">
-        <span>&copy; 2018 - {% year %}</span>
-        <a href="https://markus-haack.com/" class="h-card" rel="me noopener">{{ site.author.name }}</a>
-        |
-        <a href="/impressum/" aria-label="Impressum">Impressum</a>
-        |
-        <a href="/datenschutz/" aria-label="Datenschutz">Datenschutz</a>
-      </p>
-      <p class="footer">
-        Built with:
-        <a href="https://www.11ty.dev" target="_blank" rel="noopener">Eleventy</a>
-      </p>
-    </div>
+    <ul>
+      {%- for item in site.socialLinks.concat(site.footerLinks) %}
+      <li><a href="{{ item.url }}" target="_blank" rel="{% if item.rel %}{{ item.rel }} {% endif %}noopener noreferrer" aria-label="{{ item.text }}">{% include item.icon %}</a></li>
+      {%- endfor %}
+    </ul>
   </div>
 </footer>

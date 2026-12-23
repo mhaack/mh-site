@@ -1,12 +1,47 @@
 ---
-theme:
- background: bg-burnt-sienna-500
- text: text-gray-900
 order: 1
+band: hero
 sitemap:
  ignore: true
 ---
-
-<h2>I’m a developer,
-<a href="/tags/home-automation/">home automation enthusiast</a>, married with <a href="https://www.instagram.com/seljaland/" target="_blank" rel="noopener noreferrer">my wonderful wife</a>, proud dad and a software engineer at Adobe from Leipzig, Germany.
-</h2>
+<div class="sky" aria-hidden="true">
+  <div class="stars"></div>
+  <div class="sun"></div>
+  <svg class="skyline" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice">
+    <path class="hill-c" d="M0 210q200-70 420-30t430-20 400 10 350-40v170H0z"/>
+    {#- Leipzig: Völkerschlachtdenkmal, New Town Hall, City-Hochhaus -#}
+    <path class="town" d="M96 220v-46h8v-22q0-6 6-8v-14q18-20 36 0v14q6 2 6 8v22h8v46zM214 220v-40h16v-66h5l5-22 5 22h5v66h22v-10l12-10 12 10v50zM330 220v-128q30 10 40-14v142zM400 220v-26h34v-10h30v36z"/>
+    <path class="hill-b" d="M0 236q160-46 340-16t380-6 420-4 460-16v106H0z"/>
+    <path class="hill-a" d="M0 268q240-34 520-10t560-8 520-6v56H0z"/>
+  </svg>
+</div>
+<div class="wrap hero-text">
+  <h1>Hi, my name is Markus 👋</h1>
+  <p>Welcome to my virtual home, <a href="/about/">my little corner</a> on the internet. I’m a Principal at Adobe, a <a href="/tags/home-automation/">home automation enthusiast</a>, married with <a href="https://www.instagram.com/seljaland/" target="_blank" rel="noopener noreferrer">my wonderful wife</a> and a proud dad from Leipzig, Germany.</p>
+  <p>Every dot is something in our house I built or wired up. Pick one to read how.</p>
+</div>
+<div class="house-pan">
+  <div class="house">
+    {% include "partials/house.svg" %}
+    <ul class="spots">
+      {%- for spot in house %}
+      {%- set post = collections.posts | byUrl(spot.url) %}
+      {%- set label = post.data.title or spot.text %}
+      <li style="left:{{ spot.x }}%;top:{{ spot.y }}%"{% if spot.x > 78 %} class="to-left"{% elif spot.x < 18 %} class="to-right"{% endif %}><a href="{{ spot.url }}" aria-label="{{ spot.name }}: {{ label }}"><span aria-hidden="true"><b>{{ spot.name }}</b> {{ label }}</span></a></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</div>
+<div class="earth-bar">
+  <div class="wrap">
+    <p id="house-caption" class="caption" aria-live="polite">Tap a dot, swipe to look around.</p>
+    <div class="dial">
+      <label for="time"><output id="time-out" for="time">12:00</output> in Leipzig</label>
+      <input type="range" id="time" min="0" max="1439" step="5" value="720">
+      <button type="button" id="live" hidden>Back to now</button>
+    </div>
+    <p class="house-note"><span id="house-status">The house follows the real sun over Leipzig.</span> <small>Calculated from the sun’s position, not a live feed.</small></p>
+  </div>
+</div>
+<noscript><style>.dial{display:none!important}</style></noscript>
+<script>{{ assets.js.houseInline | safe }}</script>

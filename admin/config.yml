@@ -62,14 +62,6 @@ collections:
             name: video
             widget: file
             required: false
-          - label: Feature Height
-            name: height
-            widget: select
-            required: false
-            options:
-              - h-64
-              - h-96
-              - h-128
       - label: SEO (optional)
         name: seo
         widget: object

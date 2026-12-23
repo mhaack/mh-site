@@ -1,0 +1,24 @@
+---
+order: 5
+band: plain
+sitemap:
+ ignore: true
+---
+{%- set popular = collections.posts | popularPosts(analytics) | head(5) %}
+<div class="wrap split">
+  {%- if popular.length %}
+  <div>
+    <header class="band-head"><h2>What others read</h2><a href="/popular/all/">All-time favorites</a></header>
+    <ol class="chart">
+      {%- for post in popular %}
+      <li><a href="{{ post.url }}">{{ post.data.title }}</a></li>
+      {%- endfor %}
+    </ol>
+  </div>
+  {%- endif %}
+  <div>
+    <header class="band-head"><h2>Browse by topic</h2><a href="/archive/">Full archive</a></header>
+    {% set tags = collections.tagList %}
+    {% include "partials/taglist.njk" %}
+  </div>
+</div>

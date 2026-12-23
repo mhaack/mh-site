@@ -12,11 +12,31 @@
 This repository contains the code for my personal site at [www.markus-haack.com](https://www.markus-haack.com).
 
 ## Built with
-* [Eleventy](https://11ty.dev) as a static site generator
-* [WebC](https://github.com/11ty/webc) Single File Web Components
-* [is-land](https://github.com/11ty/is-land)
-* Default templating is [Nunjucks](https://mozilla.github.io/nunjucks/)
-* TailwindCSS with PostCSS
-* HTML minified in production
-* CSS minified in production
-* Minimal JS
+* [Eleventy](https://11ty.dev) as a static site generator, [Nunjucks](https://mozilla.github.io/nunjucks/) for templates
+* Plain CSS and a few small ES modules, bundled by [esbuild](https://esbuild.github.io)
+* No framework, everything important works without JavaScript
+
+## Commands
+```shell
+yarn dev     # local server with live reload
+yarn build   # production build into dist/
+yarn test    # unit tests
+```
+
+The first build encodes every image as AVIF, WebP and JPEG and takes a minute or more. After that `dist/img` works as a cache, so do not delete it without need.
+
+## Where things are
+| What | Where |
+| ---- | ----- |
+| Posts | `src/posts` |
+| Homepage sections, in `order` | `src/home` |
+| The house on the homepage | `src/_includes/partials/house.svg`, `src/_js/house.js`, `src/_css/home.css` |
+| Dots in the house: position and link | `src/_data/house.json` (`x` and `y` in percent of the drawing) |
+| Sun position and solar estimate | `src/_js/sun.js` |
+| Yearly solar numbers for the chart | `src/_data/solar.json` |
+| Styles | `src/_css`: `core.css` on every page, plus `home.css` or `post.css`, inlined into the page |
+
+The house follows the sun over Leipzig. In December it gets snow and lights, in the second half of October a pumpkin and a spider.
+
+## Files for machines
+`/search.json` feeds the search, `/llms.txt` lists all posts, and every post is also available as markdown at `/<post>/index.md`.

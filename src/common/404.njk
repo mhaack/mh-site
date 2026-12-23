@@ -1,19 +1,16 @@
 ---
-title: Oops! Not Found
-layout: base
+title: Page not found
+layout: default
 permalink: /404.html
 ignore: true
 eleventyExcludeFromCollections: true
 ---
-
-<div class="grid place-items-center mt-8">
-  <h1 class="text-8xl mt-6 before:content-[''] before:mr-0">404</h1>
-  <p class="text-4xl mt-6">Oops. Page not Found,  <a href="{{ '/' | url }}">Go home</a>.</p>
+<div class="wrap page-head">
+  <h1>Nobody lives at this address</h1>
+  <p class="lede">The page you are looking for does not exist (404). <a href="/archive/" data-search>Search the posts</a>, browse the <a href="/archive/">archive</a> or <a href="/">go home</a>.</p>
 </div>
 <script>
-    document.addEventListener("readystatechange", () => {
-        if (document.readyState === "complete") {
-            pirschNotFound();
-        }
-    });
+  document.addEventListener('readystatechange', () => {
+    if (document.readyState === 'complete' && window.pirschNotFound) pirschNotFound();
+  });
 </script>

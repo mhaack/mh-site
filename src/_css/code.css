@@ -1,0 +1,70 @@
+code {
+  font-family: var(--mono);
+  font-size: 0.875em;
+}
+:not(pre) > code {
+  padding: 0.15em 0.35em;
+  border-radius: 3px;
+  background: var(--tint);
+  overflow-wrap: anywhere;
+}
+pre {
+  margin: 1.5rem 0;
+  padding: 1.25rem 1.5rem;
+  overflow-x: auto;
+  border-radius: 6px;
+  background: #16262d;
+  color: #e6efef;
+  font: 0.9375rem/1.6 var(--mono);
+  tab-size: 2;
+}
+pre code {
+  font-size: inherit;
+}
+.code {
+  position: relative;
+}
+.copy {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid #4a626b;
+  border-radius: 4px;
+  background: #16262d;
+  color: #dbe6e8;
+  font-size: 0.875rem;
+}
+.copy:hover {
+  background: #264653;
+}
+.token:is(.comment, .prolog, .doctype, .cdata) {
+  color: #8fa6ad;
+}
+.token.punctuation {
+  color: #b7c8cd;
+}
+.token:is(.property, .tag, .key, .atrule, .constant, .symbol) {
+  color: #72d6c6;
+}
+.token:is(.boolean, .number, .important) {
+  color: #ffd230;
+}
+.token:is(.selector, .attr-name, .string, .char, .builtin, .inserted) {
+  color: #f4b886;
+}
+.token:is(.operator, .entity, .url, .variable) {
+  color: #e6efef;
+}
+.token:is(.attr-value, .function, .class-name) {
+  color: #aceec9;
+}
+.token:is(.keyword, .regex, .deleted) {
+  color: #f19078;
+}
+.token.bold {
+  font-weight: 700;
+}
+.token.italic {
+  font-style: italic;
+}

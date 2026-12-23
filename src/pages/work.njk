@@ -6,9 +6,6 @@ description: Some of my professional projects, talks and publications. Also see 
 seo:
   title: Projects & topics I worked on in my professional life.
   description: Some of my professional projects, talks and publications, plus links to the archive with all of my posts.
-theme:
-  background: bg-amber-300
-  text: text-gray-900
 eleventyNavigation:
   key: main
   title: Work
@@ -20,6 +17,6 @@ eleventyNavigation:
 {% set showstats = true %}
 {% include "partials/postslist.njk" %}
 
-<h3 class="mt-16 mb-4 text-2xl font-medium">All Tags...</h3>
+<h2 class="topics">All topics</h2>
 {% set tags = collections.tagList %}
 {% include "partials/taglist.njk" %}

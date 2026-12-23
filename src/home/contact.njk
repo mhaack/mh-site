@@ -1,51 +1,27 @@
 ---
-theme:
- background: bg-jungle-green-500
- text: text-slate-100
 order: 6
+band: sienna
 sitemap:
  ignore: true
 ---
-
-<h2 class="mb-8">Get In Touch</h2>
-
-<div class="relative flex flex-col bg-white shadow-lg mt-4 p-8">
-  <div class="w-full max-w-(--breakpoint-md) mx-auto text-xl">
-    <p class="text-gray-900">Want to have a chat? Send me a message.</p>
-    <form name="contact" method="post" action="/success">
-      <input type="hidden" name="form-name" value="contact"/>
-      <div class="grid grid-cols-1 md:grid-cols-2 md:gap-4 mt-2">
-        <div class="mt-4">
-        <input
-            type="text"
-            name="name"
-            id="name"
-            placeholder="Name"
-            aria-label="Name"
-            class="contact"
-            spellcheck="false"
-            data-ms-editor="true"/> </div>
-        <div class="mt-4">
-        <input type="email" name="email" id="email" placeholder="Email" aria-label="Email" class="contact"/> </div>
-      </div>
-      <div class="mt-4">
-        <textarea
-          name="message"
-          id="message"
-          placeholder="Message"
-          aria-label="Message"
-          rows="4"
-          class="contact"
-          spellcheck="false"
-          data-ms-editor="true"></textarea>
-      </div>
-      <div class="mt-4">
-        <button
-          type="submit"
-          value="Send Message"
-          class="h-8 px-4 text-white bg-jungle-green-800 leading-tight shadow-md transform hover:bg-jungle-green-600 hover:shadow-lg hover:scale-110 focus:bg-jungle-green-600 focus:shadow-lg focus:outline-hidden focus:ring-0 focus:scale-110 active:bg-jungle-green-600 active:shadow-lg transition  duration-500 ease-in-out">
-          Send Message</button>
-      </div>
-    </form>
+<div class="wrap split">
+  <div>
+    <h2>Get in touch</h2>
+    <p>Want to have a chat? Send me a message.</p>
+    <p>You can also find me on
+      <a href="https://github.com/mhaack" target="_blank" rel="me noopener noreferrer">GitHub</a>,
+      <a href="https://mastodon.social/@mhaack" rel="me" title="mhaack@mastodon.social on Mastodon">Mastodon</a>,
+      <a href="https://twitter.com/mhaack" target="_blank" rel="me noopener noreferrer">X</a>,
+      <a href="https://instagram.com/mhaack" target="_blank" rel="noopener noreferrer">Instagram</a> and
+      <a href="https://de.linkedin.com/in/markushaack" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p>
+    <img class="face" src="/assets/images/markus.jpeg" alt="Markus" sizes="8rem">
   </div>
+  <form name="contact" method="post" action="/success/" data-netlify="true" netlify-honeypot="website">
+    <input type="hidden" name="form-name" value="contact">
+    <p hidden><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
+    <p><label for="name">Name</label><input type="text" name="name" id="name" autocomplete="name" required></p>
+    <p><label for="email">Email</label><input type="email" name="email" id="email" autocomplete="email" required></p>
+    <p class="full"><label for="message">Message</label><textarea name="message" id="message" rows="5" required></textarea></p>
+    <p class="full"><button type="submit" class="button">Send message</button></p>
+  </form>
 </div>

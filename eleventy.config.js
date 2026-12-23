@@ -1,100 +1,87 @@
 import dotenv from 'dotenv';
 dotenv.config({ quiet: true });
 
+import { EleventyRenderPlugin } from '@11ty/eleventy';
+import { eleventyImageTransformPlugin } from '@11ty/eleventy-img';
+import pluginNavigation from '@11ty/eleventy-navigation';
+import pluginRSS from '@11ty/eleventy-plugin-rss';
+import pluginSyntaxHighlight from '@11ty/eleventy-plugin-syntaxhighlight';
 
+import { buildAssets } from './src/_config/assets.js';
 import { getAllPosts, tagList } from './src/_config/collections.js';
 import filters from './src/_config/filters.js';
-import plugins from './src/_config/plugins.js';
-import shortcodes from './src/_config/shortcodes.js';
+import { htmlConfig } from './src/_config/plugins/compress-html.js';
+import { githubBadge, videoFacade } from './src/_config/plugins/embeds.js';
+import { markdownLib } from './src/_config/plugins/markdown.js';
 import { imageFilename } from './src/_config/shortcodes/image.js';
+import { ogImageUrl } from './src/_config/shortcodes/ogImageUrl.js';
 
 export default async function (eleventyConfig) {
-  eleventyConfig.addWatchTarget('./src/assets/**/*.{css,js,svg,png,jpeg}');
-  eleventyConfig.addWatchTarget('./src/_includes/**/*.{webc}');
+  // CSS and JS: bundled by esbuild, CSS is inlined per page type, JS gets hashed filenames
+  eleventyConfig.addWatchTarget('./src/_css/');
+  eleventyConfig.addWatchTarget('./src/_js/');
+  eleventyConfig.addGlobalData('assets', () => buildAssets());
 
   // layout aliases
   eleventyConfig.addLayoutAlias('base', 'base.njk');
   eleventyConfig.addLayoutAlias('page', 'page.njk');
   eleventyConfig.addLayoutAlias('post', 'post.njk');
-  eleventyConfig.addLayoutAlias('tags', 'tags.njk');
 
-  // setup collections
+  // collections
   eleventyConfig.addCollection('posts', getAllPosts);
   eleventyConfig.addCollection('tagList', tagList);
 
-  // setup plugins
-  eleventyConfig.addPlugin(plugins.htmlConfig);
-  eleventyConfig.addPlugin(plugins.EleventyRenderPlugin);
-  eleventyConfig.addPlugin(plugins.pluginRSS);
-  eleventyConfig.addPlugin(plugins.pluginSyntaxHighlight);
-  eleventyConfig.addPlugin(plugins.pluginNavigation);
-  eleventyConfig.addPlugin(plugins.pluginYouTube);
-
-  eleventyConfig.addPlugin(plugins.webc, {
-    components: ['./src/_includes/components/*.webc'],
-    useTransform: true
-  });
-
-  eleventyConfig.addPlugin(plugins.eleventyImageTransformPlugin, {
-    formats: ['webp', 'jpeg'],
-    widths: ['650', '960', '1400'],
+  // plugins
+  eleventyConfig.addPlugin(EleventyRenderPlugin);
+  eleventyConfig.addPlugin(pluginRSS);
+  eleventyConfig.addPlugin(pluginSyntaxHighlight);
+  eleventyConfig.addPlugin(pluginNavigation);
+  eleventyConfig.addPlugin(videoFacade);
+  eleventyConfig.addPlugin(eleventyImageTransformPlugin, {
+    formats: ['avif', 'webp', 'jpeg'],
+    // Effort 2 instead of 4: a cold build takes a third of the time for slightly larger files
+    sharpAvifOptions: { effort: 2 },
+    widths: ['400', '650', '960', '1400'],
     htmlOptions: {
       imgAttributes: {
         loading: 'lazy',
         decoding: 'async',
-        sizes: 'auto'
+        // "auto" for browsers that support it on lazy images, the rest is the fallback
+        sizes: 'auto, (min-width: 48rem) 44rem, 100vw',
       },
-      pictureAttributes: {}
+      pictureAttributes: {},
     },
     filenameFormat: imageFilename,
   });
+  eleventyConfig.addPlugin(htmlConfig);
 
-  // setup markdown library
-  eleventyConfig.setLibrary('md', plugins.markdownLib);
+  // markdown
+  eleventyConfig.setLibrary('md', markdownLib);
+  eleventyConfig.addPreprocessor('github-badge', 'md', (data, content) => githubBadge(content));
 
-  // setup filters
-  eleventyConfig.addFilter('toIsoString', filters.toISOString);
-  eleventyConfig.addFilter('formatDate', filters.formatDate);
-  eleventyConfig.addFilter('readableDate', filters.readableDate);
-  eleventyConfig.addFilter('year', filters.year);
-  eleventyConfig.addFilter('head', filters.head);
-  eleventyConfig.addFilter('category', filters.category);
-  eleventyConfig.addFilter('pageTags', filters.pageTags);
-  eleventyConfig.addFilter('postCountForYear', filters.postCountForYear);
-  eleventyConfig.addFilter('postCountForMonth', filters.postCountForMonth);
-  eleventyConfig.addFilter('readingTime', filters.readingTime);
-  eleventyConfig.addFilter('popularPosts', filters.popularPosts);
-  eleventyConfig.addFilter('pageStats', filters.pageStats);
-  eleventyConfig.addFilter('currentPage', filters.currentPage);
-  eleventyConfig.addFilter('sortByLastModified', filters.sortByLastModified);
-
-  // setup shortcodes
-  eleventyConfig.addShortcode('image', shortcodes.imageShortcode);
-  eleventyConfig.addShortcode('ogImageUrl', shortcodes.ogImageUrl);
+  // filters & shortcodes
+  Object.entries(filters).forEach(([name, filter]) => eleventyConfig.addFilter(name, filter));
+  eleventyConfig.addShortcode('ogImageUrl', ogImageUrl);
   eleventyConfig.addShortcode('year', () => `${new Date().getFullYear()}`);
 
-
-  ['src/assets/fonts/', 'src/assets/icons/', 'src/assets/video/', 'admin', 'netlify/edge-functions'].forEach(path =>
-    eleventyConfig.addPassthroughCopy(path)
+  // static files
+  ['src/assets/fonts/', 'src/assets/icons/', 'src/assets/video/', 'admin'].forEach((path) =>
+    eleventyConfig.addPassthroughCopy(path),
   );
-
   eleventyConfig.addPassthroughCopy({
     'node_modules/speedlify2-score/speedlify2-score.js': 'assets/js/speedlify2-score.js',
     'node_modules/@11ty/is-land/is-land.js': 'assets/js/is-land.js',
-    'src/_includes/components/*.js': 'assets/js/',
     'src/_config/_redirects': '_redirects',
-    'src/_config/_headers': '_headers'
+    'src/_config/_headers': '_headers',
   });
 
-  // general config
   return {
     markdownTemplateEngine: 'njk',
-
     dir: {
       output: 'dist',
       input: 'src',
       includes: '_includes',
-      layouts: '_layouts'
-    }
+      layouts: '_layouts',
+    },
   };
-};
+}

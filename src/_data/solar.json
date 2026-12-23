@@ -1,0 +1,10 @@
+{
+  "source": "/our-2025-solar-power-performance/",
+  "years": [
+    { "year": 2021, "produced": 8065, "consumed": 9926, "grid": 4549, "self": 5378 },
+    { "year": 2022, "produced": 9320, "consumed": 10322, "grid": 4482, "self": 5840 },
+    { "year": 2023, "produced": 8459, "consumed": 10143, "grid": 4827, "self": 5317 },
+    { "year": 2024, "produced": 8706, "consumed": 10078, "grid": 4661, "self": 5418 },
+    { "year": 2025, "produced": 8624, "consumed": 10714, "grid": 4953, "self": 5761 }
+  ]
+}
