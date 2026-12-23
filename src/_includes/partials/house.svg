@@ -83,9 +83,17 @@
     <g transform="translate(131.5 81.5) scale(.74)"><path fill="#3ec987" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" d="M480 296q2-14 13-15l2-10q1-6 8-6h9q4 0 4 5v3h-9l6 2v2h-9q2 9-2 13l1 6h-5l-1-5h-6l-1 5h-5l-1-6q-2 3-4 6z"/><circle cx="508" cy="269" r="1.6" fill="#0b5a3c"/></g>
     <!-- bed -->
     <path fill="#e9d3a6" d="M470 336h5v42h-5zM528 350h4v28h-4z"/><path fill="#fff" d="M475 346h16v9h-16z"/><path fill="#e76f51" d="M475 354h55v14h-55z"/>
+    <!-- student desk, bessere.schule on the laptop -->
+    <path fill="#c98f36" d="M538 351h42v4h-42z"/><path fill="#a87426" d="M541 355h3v23h-3zM574 355h3v23h-3z"/>
+    <path fill="#22333a" d="M544 332h26v17h-26zM541 349h32v2h-32z"/><path class="screen" fill="#fdf8f2" d="M546 334h22v13h-22z"/>
+    <g class="screen" fill="none" stroke-width="1.7"><path stroke="#f08ca5" d="M549 346a8 8 0 0 1 16 0"/><path stroke="#f3c944" d="M551 346a6 6 0 0 1 12 0"/><path stroke="#7cc4f0" d="M553 346a4 4 0 0 1 8 0"/></g>
+    <path fill="#2a9d8f" d="M553 362h13v3h-13z"/><path fill="#1d6861" d="M555 365h2v13h-2zM562 365h2v13h-2z"/>
     <!-- dollhouse with mini tv -->
+    <g transform="translate(222.6 128.5) scale(.66)">
     <path fill="#b14024" d="m546 322 40-28 40 28z"/><path fill="#fde8e3" d="M552 322h68v56h-68z"/><path fill="#e8b9a9" d="M552 347h68v4h-68zM584 322h4v25h-4z"/>
-    <path fill="#6b4226" d="M593 327h20v15h-20zM601 342h4v5h-4z"/><path class="screen" fill="#c7f2ff" d="M596 330h12v9h-12z"/><path fill="#8fd4e0" d="M558 328h16v12h-16z"/><path fill="#f4a261" d="M560 362h18v16h-18z"/><path fill="#8fd4e0" d="M592 358h18v12h-18z"/>
+    <path fill="#6b4226" d="M593 327h20v15h-20zM601 342h4v5h-4z"/><path fill="#8fd4e0" d="M558 328h16v12h-16z"/><path fill="#f4a261" d="M560 362h18v16h-18z"/><path fill="#8fd4e0" d="M592 358h18v12h-18z"/>
+    </g>
+    <path class="screen" fill="#c7f2ff" d="M616 346.3h7.9v5.9H616z"/>
     <path class="glow" fill="url(#g-lamp)" d="M462 250h176v128H462z"/><path fill="#264653" d="M549 250h2v8h-2z"/><circle cx="550" cy="263" r="6" fill="#ffd230"/>
   </g>
 
