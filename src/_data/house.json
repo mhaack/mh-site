@@ -12,6 +12,6 @@
   { "id": "charger", "x": 73.6, "y": 69.8, "name": "Charger", "url": "/evcc-setup-guide/" },
   { "id": "camera", "x": 89.8, "y": 65.6, "name": "Camera", "url": "/reolink-cameras-in-home-assistant/" },
   { "id": "tank", "x": 17, "y": 92.5, "name": "Water tank", "url": "/watertank-esphome/" },
-  { "id": "sprinkler", "x": 24.4, "y": 80.6, "name": "Sprinkler", "url": "/green-grass-with-home-assistant/" },
+  { "id": "sprinkler", "x": 19.4, "y": 80.2, "name": "Sprinkler", "url": "/green-grass-with-home-assistant/" },
   { "id": "mailbox", "x": 2.6, "y": 71.2, "name": "Mailbox", "url": "/you-have-got-mail/" }
 ]
