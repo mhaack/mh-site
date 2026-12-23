@@ -1,6 +1,8 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {#- Theme before first paint; names the picture that morphs between a card and its post -#}
+    <script>{% include "partials/head.js" %}</script>
     {% if ignore -%}
     <meta name="robots" content="noindex">
     {% endif -%}
@@ -16,7 +18,6 @@
       {%- set ogImgSrv = site.url + '/opengraph/?page=' + page.url -%}
       {%- set ogKey = site.ogImageVersion ~ '|' ~ title ~ '|' ~ (date | toIsoString) -%}
       {%- set ogAlt = title -%}
-      {%- set keywords = tags -%}
     {%- endif %}
     {%- set ogImage -%}{% ogImageUrl ogImgSrv, ogKey %}{%- endset %}
 
@@ -30,22 +31,29 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16x16.png">
     <link rel="manifest" href="/assets/manifest.webmanifest">
-    <link href="{{ '/assets/css/theme.css' | url }}" rel="stylesheet">
+    {{ '/assets/css/theme.css' | stylesheet | safe }}
     <link rel="alternate" href="/feed/feed.xml" type="application/atom+xml" title="{{ site.name }}">
     <link rel="alternate" href="/feed/feed.json" type="application/json" title="{{ site.name }}">
+    {%- if layout == 'post' %}
+    <link rel="alternate" href="{{ page.url }}index.md" type="text/markdown" title="{{ title | escape }} (Markdown)">
+    {%- endif %}
     <link rel="webmention" href="https://webmention.io/markus-haack.com/webmention" />
     <link rel="author" href="/humans.txt">
 
     <meta name="msapplication-TileColor" content="#da532c">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#14202a" media="(prefers-color-scheme: dark)">
     <meta name="description" content="{{ seo.description or description or desc or site.description }}">
-    <meta name="keywords" content="{{ keywords or site.keywords }}">
     <meta name="author" content="{{ site.author.name }}">
     <meta name="generator" content="{{ eleventy.generator }}">
 
     <meta property="og:title" content="{{ seo.title or title or site.name | escape }}">
     <meta property="og:site_name" content="{{ site.name }}">
-    <meta property="og:type" content="website">
+    <meta property="og:type" content="{{ 'article' if layout == 'post' else 'website' }}">
+    {%- if layout == 'post' %}
+    <meta property="article:published_time" content="{{ date | dateToRfc3339 }}">
+    <meta property="article:modified_time" content="{{ (modified or date) | dateToRfc3339 }}">
+    {%- endif %}
     <meta property="og:url" content="{{ site.url + page.url }}">
     <meta property="og:description" content="{{ seo.description or description or desc or site.description }}">
     <meta property="og:image" content="{{ ogImage | safe }}">
@@ -61,10 +69,8 @@
     {% if env.isProd -%}
     <script defer src="/p/pa.js" id="pianjs" data-hit-endpoint="/p/pv" data-event-endpoint="/p/e" data-session-endpoint="/p/s"></script>
     {%- endif %}
-    {%- if layout == 'home' -%}
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","url":"https://markus-haack.com/","name":"{{ site.name }}","description":"{{site.description }}"}</script>
-    {%- endif %}
-    {%- if layout == 'post' -%}
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"{{ page.url | url | absoluteUrl(site.url) }}","headline":"{{ title | escape }}","image":"{{ ogImage | safe }}","datePublished":"{{ date | dateToRfc3339 }}","description":"{{ description or desc or site.description }}","keywords":"{{ keywords }}","author":{"@type":"Person","name":"{{ site.author.name }}", "url":"https://markus-haack.com/about/"}}</script>
-    {%- endif %}
+    <script type="module" src="/assets/js/site.js"></script>
+    {#- Fetch a page when a link is hovered or touched. Prefetch, not prerender: that would count as a view. -#}
+    <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/p/*","/feed/*","/admin/*","/*.*"]}}]},"eagerness":"moderate"}]}</script>
+    {{ page | structuredData({ site: site, layout: layout, title: title, description: description or desc or site.description, image: ogImage, date: date, modified: modified, tags: tags }) | safe }}
   </head>

@@ -39,7 +39,7 @@
         "dev": "npm-run-all clean --parallel 'dev:*' --print-label",
         "build:twnd": "env ELEVENTY_ENV=production postcss src/_css/tailwind.css -o dist/assets/css/theme.css",
         "build:11ty": "env ELEVENTY_ENV=production eleventy",
-        "build": "npm-run-all 'build:*' --print-label",
+        "build": "npm-run-all build:twnd build:11ty --print-label",
         "format": "prettier --write \"{src,content}/**/*.{js,json,css,md}\"",
         "test": "node --test",
         "clean": "rm -rf ./dist"

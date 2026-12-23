@@ -1,7 +1,7 @@
 ---
 layout: base
 ---
-{% include "partials/nav.njk" %}
+{% if layout != "home" %}{% include "partials/nav.njk" %}{% endif %}
 <main class="grid tracking-tight text-3xl md:text-5xl" id="skip">
 {{ content | safe }}
 </main>

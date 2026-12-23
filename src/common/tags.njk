@@ -14,15 +14,18 @@ layout: posts
 permalink: /tags/{{ tag }}/
 eleventyComputed:
   title: "Posts tagged with {{ tag }}"
+  description: "Everything I have written about {{ tag }} so far."
 theme:
   background: bg-mountain-300
   text: text-gray-900
 ---
 
 {% set postslist = collections[tag] | reverse %}
+{% set cardheading = 'h2' %}
+{% set abovefold = true %}
 {% set showstats = true %}
 {% include "partials/postslist.njk" %}
 
-<h3 class="mt-16 mb-4 text-2xl font-medium">All Tags...</h3>
+<h2 class="mt-16 mb-4 text-2xl font-medium">All Tags...</h2>
 {% set tags = collections.tagList %}
 {% include "partials/taglist.njk" %}

@@ -12,5 +12,7 @@ theme:
 ---
 
 {% set postslist = collections.posts | popularPosts(analytics, 'allTime') %}
+{% set cardheading = 'h2' %}
+{% set abovefold = true %}
 {% set showstats = 'allTime' %}
 {% include "partials/postslist.njk" %}

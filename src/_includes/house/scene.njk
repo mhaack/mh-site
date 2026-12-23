@@ -1,0 +1,116 @@
+{#- The house. Fills with --c / strokes with --s are outdoors and get darker at night (house.css). -#}
+<svg class="house-svg" viewBox="0 0 1200 480" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="roof-clip"><path d="M578 98H694L798 194H578z"/></clipPath>
+    <radialGradient id="sun-glow"><stop offset=".25" stop-color="#ffe9b0" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g class="stars" fill="#fff">
+    {%- for s in [[40,70,1.5],[190,60,2],[290,50,1.2],[350,110,1.5],[430,60,1.8],[520,30,1.2],[610,40,1.6],[690,20,1.2],[760,-110,1.8],[840,70,1.4],[900,-40,1.2],[960,120,1.8],[1050,-90,1.4],[1110,40,1.8],[1170,-30,1.2],[250,90,1.4],[1190,130,1.2],[70,150,1.2],[-160,20,1.6],[-90,-80,1.2],[1300,20,1.6],[1390,-70,1.2],[-260,90,1.4],[1450,100,1.6]] %}
+    <circle cx="{{ s[0] }}" cy="{{ s[1] }}" r="{{ s[2] }}"/>
+    {%- endfor %}
+  </g>
+  <g id="sun" transform="translate(860 60)"><circle r="90" fill="url(#sun-glow)"/><circle r="32" fill="#ffd45e"/></g>
+  <g id="moon"><circle r="24" fill="#33475f"/><path id="moon-lit" fill="#fdf3dc"/></g>
+
+  <g class="ext">
+    {# Leipzig on the horizon: Völkerschlachtdenkmal, New Town Hall tower, City-Hochhaus #}
+    <g style="--c:#9cc7c9">
+      <path d="M-800 420V360Q-500 320-250 350T150 345T500 350T900 340T1300 348T2000 340V420z"/>
+      <path d="M84 350V312H92V290H100V268Q121 246 142 268V290H150V312H158V350z"/>
+      <path d="M210 350V302H216V276L223 252L230 276V302H236V350z"/>
+      <path d="M1076 350V246Q1092 224 1118 214V350z"/>
+    </g>
+    <path style="--c:#5fb58c" d="M-800 440V392Q-400 366-100 386T420 384T820 388T1300 378T2000 390V440z"/>
+    <path style="--c:#2f9468" d="M-800 418H2000V900H-800z"/>
+    <path style="--c:#d9c7a7" d="M806 418H1076L1120 480H826z"/>
+    <path style="--c:#e8dcc4" d="M735 418H775L800 480H738z"/>
+
+    {# garden #}
+    <path style="--c:#6b4a35" d="M22 418L25 330H33L36 418z"/>
+    <circle style="--c:#1d7f5a" cx="30" cy="296" r="46"/><circle style="--c:#2a9d73" cx="16" cy="284" r="28"/>
+    <path style="--c:#b0563c" d="M168 418V338L214 306L260 338V418z"/>
+    <path style="--c:#7a3422" d="M156 342L214 300L272 342L266 350L214 312L162 350z"/>
+    <path style="--c:#7a3422" d="M196 418V356H232V418z"/><circle style="--c:#f4a261" cx="226" cy="388" r="2.5"/>
+    <path style="--c:#fff" d="M205 324h13a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-13a4 4 0 0 1-4-4v-6a4 4 0 0 1 4-4z"/>
+    <path style="--c:#2b798f" d="M296 340Q296 332 304 332H350Q358 332 358 340V418H296z"/>
+    <path style="--c:#3196a9" d="M296 340Q296 332 304 332H316V418H296z"/>
+    <path style="--c:#264653" d="M290 330h74v8h-74zM296 362h62v3h-62zM296 390h62v3h-62z"/>
+    <path fill="none" style="--s:#264653" stroke-width="5" d="M340 330V216"/>
+    <path style="--c:#264653" d="M80 418v-12h10v12zM76 402h18v5H76z"/>
+    <g class="sprinkler" fill="none" stroke="#e8f8fb" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="3 9"><path d="M84 400Q60 350 34 412"/><path d="M84 400Q72 336 54 412"/><path d="M86 400Q98 336 116 412"/><path d="M86 400Q110 350 140 412"/></g>
+
+    {# house shell #}
+    <path style="--c:#f3ead9" d="M380 196H800V420H380z"/>
+    <path style="--c:#264653" d="M348 200L484 84H696L832 200z"/>
+    <path style="--c:#1b3440" d="M348 200H832V208H348z"/>
+    <path style="--c:#b0563c" d="M516 62h26v34h-26z"/><path style="--c:#7a3422" d="M512 58h34v8h-34z"/>
+    <path style="--c:#cfc3ac" d="M372 414H808V424H372z"/>
+    {# solar panels #}
+    <g clip-path="url(#roof-clip)"><path style="--c:#1f4e79" d="M570 90H800V200H570z"/><path fill="none" style="--s:#8fb8d6" stroke-width="2" d="M578 98H800M578 130H800M578 162H800M578 194H800M578 90V200M616 90V200M654 90V200M692 90V200M730 90V200M768 90V200"/><path class="glint" fill="#fff" d="M600 200L660 90H684L624 200z"/></g>
+    <g class="fairy" fill="none"><path stroke="#0f2027" stroke-width="1.5" d="M350 209Q380 224 410 209T470 209T530 209T590 209T650 209T710 209T770 209T830 209"/>
+      <g stroke-width="7" stroke-linecap="round">{% for x in [365,395,425,455,485,515,545,575,605,635,665,695,725,755,785,815] %}<path d="M{{ x }} {{ 216 if loop.index0 % 2 == 0 else 203 }}v.1"/>{% endfor %}</g></g>
+
+    {# carport, wallbox, car #}
+    <path style="--c:#6b4a35" d="M838 300h10v118h-10zM1056 300h10v118h-10z"/>
+    <path style="--c:#8a6248" d="M822 288H1084V302H822z"/>
+    <path style="--c:#fff" d="M852 340h20v30h-20z"/><path style="--c:#2a9d8f" d="M856 345h12v7h-12z"/>
+    <path fill="none" style="--s:#264653" stroke-width="3" d="M862 370Q866 402 894 382"/><path class="charge" fill="none" stroke="#75e0aa" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 10" d="M862 370Q866 402 894 382"/>
+    <path style="--c:#dfe7ea" d="M886 402V384Q888 374 906 370L934 366Q956 344 984 343Q1016 343 1032 364Q1046 368 1048 380V402z"/>
+    <path style="--c:#264653" d="M944 366Q960 350 982 350V366zM988 350Q1010 350 1022 366H988z"/>
+    <path style="--c:#b8c4c9" d="M886 392H1048V404H886z"/>
+    <circle style="--c:#1b2a33" cx="918" cy="402" r="16"/><circle style="--c:#dfe7ea" cx="918" cy="402" r="7"/><circle style="--c:#1b2a33" cx="1016" cy="402" r="16"/><circle style="--c:#dfe7ea" cx="1016" cy="402" r="7"/>
+    {# cat no. 1, on the carport #}
+    <g style="--c:#f18746"><path d="M1006 288Q1004 268 1022 268Q1042 268 1042 288z"/><circle cx="1008" cy="268" r="9"/><path d="M1000 264L1001 254L1007 260zM1009 260L1015 254L1016 264z"/><path class="tail" d="M1036 284Q1058 286 1056 268Q1060 266 1061 270Q1064 292 1038 290z"/></g>
+    {# mailbox #}
+    <path style="--c:#6b4a35" d="M1131 372h8v48h-8z"/><path style="--c:#e76f51" d="M1110 374V350Q1110 338 1122 338H1148Q1160 338 1160 350V374z"/><path style="--c:#7a3422" d="M1118 352h26v4h-26z"/><path style="--c:#f4e3c1" d="M1122 344h18v10h-18z"/>
+    <g class="halloween"><path style="--c:#f18746" d="M812 424Q794 424 796 406Q798 392 812 394Q826 392 828 406Q830 424 812 424z"/><path style="--c:#0b5a3c" d="M810 394v-7h5v7z"/><path fill="#ffe08a" d="M803 404l4-5 3 5zM814 404l4-5 3 5zM802 410h20q-3 8-10 8t-10-8z"/></g>
+  </g>
+  {# camera under the eaves #}
+  <path fill="#fff" d="M806 208h8v6h-8zM804 213h36q4 0 4 4v10q0 4-4 4h-30q-6 0-6-6z"/><circle cx="838" cy="222" r="4.500" fill="#1b2a33"/><circle class="rec" cx="812" cy="222" r="2" fill="#e76f51"/>
+
+  {# rooms #}
+  <g class="room room-attic" data-room="attic">
+    <path class="wall" style="--w:#e3c9a3" d="M396 194L490 98H568V194z"/>
+    <path fill="#a9794f" d="M452 194V166H486V194zM490 194V174H520V194z"/><path fill="#8a6248" d="M452 176h34v3h-34zM490 182h30v3h-30z"/>
+    <path fill="#fff" d="M536 140h16v16h-16z"/><path fill="#2a9d8f" d="M540 146h8v3h-8z"/>
+    <g class="halloween" stroke="#22303a" fill="#22303a"><path d="M500 98V132M464 124V150"/><circle cx="500" cy="136" r="6"/><circle cx="464" cy="153" r="5"/><path fill="none" d="M490 130l20 12M490 142l20-12M488 136h24M456 148l16 10M456 158l16-10"/></g>
+    <path class="shade" d="M396 194L490 98H568V194z"/>
+  </g>
+  <g class="room room-study" data-room="study">
+    <path class="wall" style="--w:#b7e4ea" d="M390 214H586V304H390z"/>
+    <path fill="#c79a6b" d="M390 296H586V304H390z"/>
+    <path fill="#8a6248" d="M434 270H574V276H434zM440 276h5v20h-5zM562 276h5v20h-5z"/>
+    <path fill="#264653" d="M444 236h46v28h-46zM464 264h6v6h-6z"/><path fill="#75e0aa" d="M448 241h18v3h-18zM452 247h26v3h-26zM452 253h14v3h-14z"/>
+    <path fill="#7a3422" d="M500 248h14v22h-14z"/><path fill="#fff" d="M503 243h8v8h-8z"/><path fill="#d9d9d0" d="M502 257h10v8h-10z"/>
+    <path fill="#d3502f" d="M526 226h42v5h-42zM530 212h5v14h-5zM548 214h5v12h-5z"/><path fill="#f4a261" d="M536 214h5v12h-5zM555 215h6v11h-6z"/><path fill="#2a9d8f" d="M542 212h5v14h-5z"/>
+    <path fill="#264653" d="M402 262q0-12 10-12t10 12v14h-20zM410 276h4v14h-4zM400 290h24v4h-24z"/>
+    <path class="shade" d="M390 214H586V304H390z"/>
+  </g>
+  <g class="room room-kids" data-room="kids">
+    <path class="wall" style="--w:#fbd6cd" d="M594 214H790V304H594z"/>
+    <path fill="#c79a6b" d="M594 296H790V304H594z"/>
+    <path fill="none" stroke-width="5" d="M678 262a36 36 0 0 1 72 0" stroke="#e76f51"/><path fill="none" stroke-width="5" d="M684 262a30 30 0 0 1 60 0" stroke="#ffd45e"/><path fill="none" stroke-width="5" d="M690 262a24 24 0 0 1 48 0" stroke="#2a9d8f"/>
+    <path fill="#22303a" d="M638 222h30v30h-30z"/><path fill="#5ec8f8" d="M641 225h24v24h-24z"/><path fill="#d3502f" d="M641 245h24v4h-24zM648 230h10v3h-10z"/><path fill="#ffd45e" d="M650 235h6v6h-6z"/>
+    <path fill="#1aaf6d" d="M700 296v-10q-12-2-18-12q12 5 18 0q4-10 16-10h6v-12q0-6 7-6h8q5 0 5 6v4h-10v14q0 10-6 14v12h-7v-9h-12v9z"/><circle cx="734" cy="251" r="1.800" fill="#fff"/>
+    <path fill="#fff" d="M746 274h42v22h-42z"/><path fill="#85d0db" d="M758 268h30v16h-30z"/><path fill="#fff" d="M770 262h18v10h-18z"/>
+    <path class="shade" d="M594 214H790V304H594z"/>
+  </g>
+  <g class="room room-living" data-room="living">
+    <path class="wall" style="--w:#fad2ae" d="M390 312H640V414H390z"/>
+    <path fill="#a9794f" d="M390 406H640V414H390z"/>
+    <path fill="#22303a" d="M468 326h38v26h-38z"/><path fill="#d9f2f4" d="M471 329h32v20h-32z"/><path fill="#3196a9" d="M474 332h12v6h-12zM474 341h12v5h-12z"/><path fill="#f4a261" d="M489 332h11v14h-11z"/>
+    <path fill="#2a9d8f" d="M424 366q0-8 8-8h88q8 0 8 8v22h-104z"/><path fill="#208177" d="M414 376q0-6 7-6t7 6v10h96v-10q0-6 7-6t7 6v28H414z"/>
+    <path fill="#1b4642" d="M420 404h6v5h-6zM526 404h6v5h-6z"/>
+    <g fill="#3a4752"><path d="M452 386q0-15 18-15t20 15z"/><circle cx="452" cy="376" r="8"/><path d="M445 372l1-9 5 5zM453 368l5-5 1 9z"/><path class="tail" d="M486 382q14 0 14-10 3 0 3 4 0 12-17 10z"/></g>
+    <path fill="#b14024" d="M596 388h24l-3 18h-18z"/><path fill="#10a265" d="M607 390q-4-26-22-30 2 22 22 30zM608 390q-2-36 8-44 10 20-8 44zM609 390q8-22 24-22-4 18-24 22z"/>
+    <path fill="#264653" d="M560 352h3v54h-3zM552 404h19v3h-19z"/><path class="lamp" d="M552 336h19l7 18h-33z"/>
+    <path class="shade" d="M390 312H640V414H390z"/>
+  </g>
+  <g class="room room-hall" data-room="hall">
+    <path class="wall" style="--w:#d3f4ed" d="M648 312H790V414H648z"/>
+    <path fill="#a9794f" d="M648 406H790V414H648z"/>
+    <path fill="#22303a" d="M660 360h32v46h-32z"/><path fill="#44545f" d="M663 364h26v8h-26zM663 376h26v8h-26zM663 388h26v8h-26z"/><g fill="#75e0aa"><circle cx="684" cy="368" r="1.800"/><circle cx="684" cy="380" r="1.800"/><circle cx="684" cy="392" r="1.800"/></g>
+    <path fill="#7a3422" d="M718 336h48v70h-48z"/><path fill="#b14024" d="M722 340h40v66h-40z"/><path fill="#fad2ae" d="M730 346h24v16h-24z"/><circle cx="756" cy="376" r="2.500" fill="#ffd45e"/>
+    <path class="shade" d="M648 312H790V414H648z"/>
+  </g>
+</svg>

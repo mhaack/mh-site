@@ -16,9 +16,11 @@ eleventyNavigation:
 
 {% set postslist = collections.posts | category("project") | reverse %}
 {% set postteaser = true %}
+{% set cardheading = 'h2' %}
+{% set abovefold = true %}
 {% set showstats = true %}
 {% include "partials/postslist.njk" %}
 
-<h3 class="mt-16 mb-4 text-2xl font-medium">All Tags...</h3>
+<h2 class="mt-16 mb-4 text-2xl font-medium">All Tags...</h2>
 {% set tags = collections.tagList %}
 {% include "partials/taglist.njk" %}

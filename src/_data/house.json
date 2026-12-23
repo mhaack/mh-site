@@ -1,0 +1,28 @@
+{
+  "rooms": [
+    { "id": "attic", "name": "attic", "x": 45.6, "y": 23.6 },
+    { "id": "study", "name": "study", "x": 34.6, "y": 46 },
+    { "id": "kids", "name": "kids room", "x": 64, "y": 46 },
+    { "id": "living", "name": "living room", "x": 34.6, "y": 69 },
+    { "id": "hall", "name": "hall", "x": 64, "y": 69 }
+  ],
+  "spots": [
+    { "label": "Lawn sprinkler", "url": "/green-grass-with-home-assistant/", "x": 7.2, "y": 82 },
+    { "label": "Garden sensor", "url": "/zigbee-temperature-sensors/", "x": 17.6, "y": 66 },
+    { "label": "Water tank", "url": "/watertank-esphome/", "x": 27.2, "y": 74 },
+    { "label": "Halloween spiders", "url": "/the-moving-spiders/", "x": 41.6, "y": 31, "only": "halloween" },
+    { "label": "Solar roof", "url": "/our-2025-solar-power-performance/", "x": 57, "y": 29.5 },
+    { "label": "Work", "url": "/work/", "x": 37.6, "y": 52 },
+    { "label": "Zettelbox", "url": "/zettelbox-2/", "x": 42.3, "y": 53 },
+    { "label": "Mario Bros. clock", "url": "/mario-bros-clock/", "x": 54.4, "y": 49.4 },
+    { "label": "Dino facts", "url": "/mias-dino-facts/", "x": 60, "y": 58 },
+    { "label": "Home Assistant", "url": "/jama-villa-2025/", "x": 40.6, "y": 70.6 },
+    { "label": "Plant watering", "url": "/mini-plant-watering/", "x": 50.6, "y": 79 },
+    { "label": "Backups", "url": "/home-assistant-backup-2025/", "x": 56.2, "y": 81 },
+    { "label": "Knock, knock", "url": "/about/", "x": 62, "y": 80 },
+    { "label": "Talking camera", "url": "/making-your-reolink-camera-talk/", "x": 68.4, "y": 46.3 },
+    { "label": "EV charging", "url": "/evcc-setup-guide/", "x": 81, "y": 79 },
+    { "label": "Smart mailbox", "url": "/you-have-got-mail/", "x": 94.6, "y": 73 },
+    { "label": "Fire pumpkin", "url": "/halloween-fire-pumpkin/", "x": 67.6, "y": 80.5, "only": "halloween" }
+  ]
+}

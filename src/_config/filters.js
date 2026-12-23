@@ -6,6 +6,9 @@ import { postCountForMonth, postCountForYear } from './filters/postCount.js';
 import { readingTime } from './filters/readingTime.js';
 import { popularPosts } from './filters/popularPosts.js';
 import { pageStats } from './filters/pageStats.js';
+import { titleByUrl, relatedPosts, toc, cleanMarkdown, searchIndex } from './filters/posts.js';
+import { structuredData } from './filters/structuredData.js';
+import { stylesheet } from './filters/inlineCss.js';
 import { currentPage } from './filters/currentPage.js';
 
 const sortByLastModified = (collection) =>
@@ -30,4 +33,11 @@ export default {
   pageStats,
   currentPage,
   sortByLastModified,
+  titleByUrl,
+  relatedPosts,
+  toc,
+  cleanMarkdown,
+  searchIndex,
+  structuredData,
+  stylesheet,
 };

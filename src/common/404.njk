@@ -6,14 +6,19 @@ ignore: true
 eleventyExcludeFromCollections: true
 ---
 
-<div class="grid place-items-center mt-8">
-  <h1 class="text-8xl mt-6 before:content-[''] before:mr-0">404</h1>
-  <p class="text-4xl mt-6">Oops. Page not Found,  <a href="{{ '/' | url }}">Go home</a>.</p>
-</div>
+<main id="skip" class="flex-1 flex flex-col bg-[#081321] text-3xl tracking-tight">
+  <section id="house" class="house" data-offline aria-label="Page not found">
+    {% include "partials/nav.njk" %}
+    <div class="px-8 md:px-16 lg:px-32 relative z-1">
+      <div class="max-w-6xl mx-auto">
+        <h1>404. Nobody home.</h1>
+        <p class="mt-4">This page does not exist. Switch on a light, or <a class="text-white" href="{{ '/' | url }}">go home</a>.</p>
+      </div>
+    </div>
+    {% include "house/stage.njk" %}
+  </section>
+</main>
+<script>{% include "house/sun.js" %}{% include "house/house.js" %}</script>
 <script>
-    document.addEventListener("readystatechange", () => {
-        if (document.readyState === "complete") {
-            pirschNotFound();
-        }
-    });
+  addEventListener('load', () => window.pirschNotFound?.());
 </script>

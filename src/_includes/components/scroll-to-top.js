@@ -9,8 +9,8 @@ if (scrollToTopButton) {
     isScrolling = true;
     requestAnimationFrame(() => {
       500 <= window.scrollY
-        ? scrollToTopButton.classList.remove('opacity-0')
-        : scrollToTopButton.classList.add('opacity-0');
+        ? scrollToTopButton.classList.remove('opacity-0', 'invisible')
+        : scrollToTopButton.classList.add('opacity-0', 'invisible');
       isScrolling = false;
     });
   });

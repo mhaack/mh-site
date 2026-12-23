@@ -2,17 +2,29 @@
 layout: default
 ---
 
-<div class="px-8 md:px-32 pb-8 md:pb-16 justify-start font-bold">
-  <div class="box-content max-w-6xl mx-auto [&>h1]:mb-4">
-    {{ content | safe }}
+<section id="house" class="house" aria-label="Welcome">
+  {% include "partials/nav.njk" %}
+  <div class="px-8 md:px-16 lg:px-32 justify-start font-bold relative z-1">
+    <div class="max-w-6xl mx-auto [&>h1]:mb-4">
+      {{ content | safe }}
+    </div>
   </div>
-</div>
+  {% include "house/stage.njk" %}
+  <div class="house-bar px-8 md:px-16 lg:px-32">
+    <div class="house-controls max-w-6xl mx-auto">
+      <p id="house-status"></p>
+      <input type="range" id="house-time" min="0" max="1439" step="5" aria-label="Time of day in the house">
+      <button type="button" id="house-now" hidden>Back to now</button>
+    </div>
+  </div>
+</section>
+<script>{% include "house/sun.js" %}{% include "house/house.js" %}</script>
 
 {% for section in collections.home | sort( false, false, "data.order" ) %}
-<article id="{{ section.template.fileSlugStr }}"
-  class="p-10 md:px-32 md:py-16 justify-start {{ section.data.theme.background }} {{ section.data.theme.text }}">
-  <div class="box-content max-w-6xl mx-auto [&>h2]:md:text-5xl">
+<section id="{{ section.template.fileSlugStr }}"
+  class="p-8 md:px-16 lg:px-32 md:py-16 justify-start {{ section.data.theme.background }} {{ section.data.theme.text }}">
+  <div class="max-w-6xl mx-auto [&>h2]:md:text-5xl">
     {{ section.templateContent | safe }}
   </div>
-</article>
+</section>
 {% endfor %}

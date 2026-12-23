@@ -17,7 +17,7 @@ eleventyNavigation:
   title: About
   order: 9
 ---
-<div class="float-none sm:float-right mx-auto mb-8 sm:-mt-8 sm:ml-4 sm:mb-16 w-40 h-40 sm:w-48 sm-h48">
+<div class="float-none sm:float-right mx-auto mb-8 sm:-mt-8 sm:ml-4 sm:mb-16 w-40 h-40 sm:w-48 sm:h-48">
   <img src="/assets/images/markus.jpeg" alt="This is Markus" class="rounded-full object-cover ring-1 ring-slate-200 ring-offset-8">
 </div>
 
@@ -44,7 +44,7 @@ Do you want to contact me? You can find me in the following places:
 * LinkedIn - [linkedin.com/in/markushaack](https://de.linkedin.com/in/markushaack)
 * Xing - [xing.com/profile/Markus_Haack](https://www.xing.com/profile/Markus_Haack/)
 
-Or just drop me a note via the [contact from](/#contact).
+Or just drop me a note via the [contact form](/#contact).
 
 ## Professional writing
 

@@ -1,7 +1,10 @@
 @import 'tailwindcss';
 @import './prism-okaidia.css';
 @import './bento.css';
+@import './site.css';
+@import './house.css';
 @plugin "@tailwindcss/typography";
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 @theme {
   --color-mountain-50: #edfcf3;
@@ -48,17 +51,6 @@
   --color-burnt-sienna-800: #933821;
   --color-burnt-sienna-900: #7a3422;
 
-  --color-jungle-green-50: #f2fbf9;
-  --color-jungle-green-100: #d3f4ed;
-  --color-jungle-green-200: #a6e9db;
-  --color-jungle-green-300: #72d6c6;
-  --color-jungle-green-400: #44bdac;
-  --color-jungle-green-500: #2a9d8f;
-  --color-jungle-green-600: #208177;
-  --color-jungle-green-700: #1d6861;
-  --color-jungle-green-800: #1c534f;
-  --color-jungle-green-900: #1b4642;
-
   --color-blue-dianne-50: #f0fafb;
   --color-blue-dianne-100: #d9f2f4;
   --color-blue-dianne-200: #b7e4ea;
@@ -69,6 +61,10 @@
   --color-blue-dianne-700: #296475;
   --color-blue-dianne-800: #295361;
   --color-blue-dianne-900: #264653;
+
+  --color-surface: #fff;
+  --color-page: #fff;
+  --color-ink: #101828;
 
   --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
 }
@@ -195,7 +191,7 @@
   }
 
   pre[class*='language-'] {
-    max-width: calc(100vw - 2rem);
+    max-width: 100%;
   }
 
   button.copy-code {
@@ -207,15 +203,15 @@
   }
 
   img.large {
-    @apply sm:-mx-40 sm:w-[calc(100%+20rem)] sm:max-w-[calc(100%+20rem)];
+    @apply xl:w-[calc(100%+6rem)] xl:max-w-[calc(100%+6rem)];
   }
 
   img.small {
-    @apply sm:max-w-[calc(100%-10rem)] md:max-w-[calc(100%-30rem)];
+    @apply sm:max-w-[min(100%,38rem)];
   }
 
   img.x-small {
-    @apply sm:max-w-[calc(100%-25rem)] md:max-w-[40%];
+    @apply sm:max-w-[min(100%,24rem)];
   }
 
   figcaption {
@@ -223,7 +219,7 @@
   }
 
   table {
-    @apply block overflow-x-auto max-w-[calc(100vw-2rem)] md:max-w-none md:table;
+    @apply block overflow-x-auto max-w-full;
   }
 
   tbody tr {

@@ -13,7 +13,7 @@
   {%- endif -%}
   {%- endif %}
 
-  <li class="{% if loop.index == 1 and postteaser %}md:col-span-3{% endif %} bg-white flex flex-col overflow-hidden shadow-lg shadow-gray-600 duration-300 hover:shadow-2xl hover:shadow-gray-700">
+  <li class="{% if loop.index == 1 and postteaser %}md:col-span-3{% endif %} post-card flex flex-col overflow-hidden shadow-lg shadow-gray-600 duration-300 hover:shadow-2xl hover:shadow-gray-700">
     <a href="{{ post.url | url }}" class="no-underline">
       {% if post.data.images.feature -%}
       <div class="shrink-0">
@@ -22,7 +22,7 @@
         {%- else -%}
         {% set imageclasses = 'object-cover w-full h-48 not-prose' %}
         {%- endif %}
-        <img src="{{post.data.images.feature}}" alt="{{post.data.title}}" loading="lazy" decoding="async" class="{{imageclasses}}">
+        <img src="{{post.data.images.feature}}" alt="" {% if loop.first and abovefold %}loading="eager" fetchpriority="high" sizes="{{ '(min-width: 1024px) calc(100vw - 16rem), 100vw' if postteaser else '(min-width: 768px) 30vw, 100vw' }}"{% else %}loading="lazy"{% endif %} decoding="async" eleventy:widths="400,650,960,1400" eleventy:formats="avif,webp,jpeg" class="{{imageclasses}}">
       </div>
       {% endif -%}
       <div class="flex flex-col justify-between flex-1 px-4 md:px-6 pb-2">
@@ -45,12 +45,10 @@
               {%- set stats = post | pageStats(analytics, showstats) | first -%}
               {%- if stats.pageviews > 100 %}
               <span class="mr-1">{{ stats.pageviews }} views</span>
-              {%- else %}
-              <span class="mr-1">&lt; 100 views</span>
               {%- endif %}
             {%- endif %}
           </div>
-          <h3 class="font-semibold">{{ post.data.title }}</h3>
+          <{{ cardheading or "h3" }} class="text-2xl font-semibold">{{ post.data.title }}</{{ cardheading or "h3" }}>
           <div class="my-2 text-base text-gray-800">
             {{ post.data.description }}
           </div>

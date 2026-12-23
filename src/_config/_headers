@@ -2,6 +2,11 @@
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
 
+# Markdown version of every post, for people and agents who prefer it
+/:slug/index.md
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex
+
 # eleventy-img output has a content hash in the filename -> cache for a year
 /img/*
   Cache-Control: public, max-age=31536000, immutable

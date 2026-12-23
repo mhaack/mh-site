@@ -90,6 +90,12 @@ export const markdownLib = markdownIt({
       }
     });
 
+    // Wide tables scroll sideways on phones; that has to work with a keyboard, too.
+    md.renderer.rules.table_open = (tokens, idx, options, env, self) => {
+      tokens[idx].attrSet('tabindex', '0');
+      return self.renderToken(tokens, idx, options);
+    };
+
     md.renderer.rules.image = (tokens, idx) => {
       const token = tokens[idx];
       const src = token.attrGet('src');

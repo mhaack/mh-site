@@ -66,6 +66,13 @@ export default async function (eleventyConfig) {
   eleventyConfig.addFilter('popularPosts', filters.popularPosts);
   eleventyConfig.addFilter('pageStats', filters.pageStats);
   eleventyConfig.addFilter('currentPage', filters.currentPage);
+  eleventyConfig.addFilter('titleByUrl', filters.titleByUrl);
+  eleventyConfig.addFilter('relatedPosts', filters.relatedPosts);
+  eleventyConfig.addFilter('toc', filters.toc);
+  eleventyConfig.addFilter('cleanMarkdown', filters.cleanMarkdown);
+  eleventyConfig.addFilter('searchIndex', filters.searchIndex);
+  eleventyConfig.addFilter('structuredData', filters.structuredData);
+  eleventyConfig.addFilter('stylesheet', filters.stylesheet);
   eleventyConfig.addFilter('sortByLastModified', filters.sortByLastModified);
 
   // setup shortcodes
@@ -74,9 +81,12 @@ export default async function (eleventyConfig) {
   eleventyConfig.addShortcode('year', () => `${new Date().getFullYear()}`);
 
 
-  ['src/assets/fonts/', 'src/assets/icons/', 'src/assets/video/', 'admin', 'netlify/edge-functions'].forEach(path =>
+  ['src/assets/js/', 'src/assets/fonts/', 'src/assets/icons/', 'src/assets/video/', 'admin', 'netlify/edge-functions'].forEach(path =>
     eleventyConfig.addPassthroughCopy(path)
   );
+
+  // The home page and 404 page both inline the house script
+  eleventyConfig.addWatchTarget('./src/_includes/house/');
 
   eleventyConfig.addPassthroughCopy({
     'node_modules/speedlify2-score/speedlify2-score.js': 'assets/js/speedlify2-score.js',

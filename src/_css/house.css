@@ -1,0 +1,161 @@
+/* The virtual home on the homepage (and, lights out, on the 404 page). */
+
+.house {
+  --sky: #a6dfe6;
+  --horizon: #fdead7;
+  --n: 0%;
+  --stars: 0;
+  --moon: 0;
+  --sky-ink: #1b2a33;
+  position: relative;
+  overflow: clip;
+  color: var(--sky-ink);
+  background: linear-gradient(var(--sky) 45%, var(--horizon) 88%);
+}
+.house.is-dark { --sky-ink: #fff; }
+.house :is(h1, p, p a, .site-nav .menu a) { color: inherit; }
+
+.house-pan {
+  overflow-x: auto;
+  overflow-y: clip;
+  scrollbar-width: none;
+  /* room for the cards above the hotspots, without pushing the scene down */
+  padding-top: 9rem;
+  margin-top: -9rem;
+  pointer-events: none;
+}
+.house-stage {
+  position: relative;
+  width: 100%;
+  min-width: 880px;
+  max-width: 1500px;
+  margin-inline: auto;
+}
+.house-stage > *, .house-pan:focus { pointer-events: auto; }
+@media (max-width: 879px) { .house-pan { pointer-events: auto; padding-top: 5rem; margin-top: -5rem; } }
+.house-svg { display: block; width: 100%; height: auto; overflow: visible; pointer-events: none; }
+
+/* Outdoors: every colour is mixed with night blue, --n goes from 0% (day) to 72% (night). */
+.ext [style*='--c'] { fill: var(--c); }
+.ext [style*='--s'] { stroke: var(--s); }
+@supports (color: color-mix(in srgb, red, blue)) {
+  .ext [style*='--c'] { fill: color-mix(in srgb, #0d1c30 var(--n), var(--c)); }
+  .ext [style*='--s'] { stroke: color-mix(in srgb, #0d1c30 var(--n), var(--s)); }
+}
+.stars { opacity: var(--stars); }
+#moon { opacity: var(--moon); }
+
+/* Indoors: a night-blue layer over each room, lifted when the light is on. */
+.room { cursor: pointer; pointer-events: auto; }
+.room .wall { fill: var(--w); transition: fill 0.35s; }
+.room .shade { fill: #0d1c30; stroke: #0d1c30; opacity: 0; transition: opacity 0.35s; }
+.room .lamp { fill: #f4e3c1; }
+.is-dark .room .shade { opacity: 0.72; }
+.is-dark .room.on .shade { opacity: 0; }
+.room.on .wall { fill: #ffe3a3; }
+.room.on .lamp { fill: #ffd45e; }
+
+.halloween, .fairy { display: none; }
+.is-halloween .halloween, .is-december .fairy { display: inline; }
+.fairy g path:nth-child(4n + 1) { stroke: #ffd45e; }
+.fairy g path:nth-child(4n + 2) { stroke: #f19078; }
+.fairy g path:nth-child(4n + 3) { stroke: #75e0aa; }
+.fairy g path:nth-child(4n) { stroke: #85d0db; }
+.glint, .sprinkler, .charge { opacity: 0; }
+.is-sunny .glint { opacity: 0.14; }
+.is-sunny :is(.sprinkler, .charge) { opacity: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-sunny .sprinkler { animation: house-dash 1.2s linear infinite; }
+  .is-sunny .charge { animation: house-dash 1.4s linear infinite reverse; }
+  .rec { animation: house-blink 2s steps(1) infinite; }
+  .tail { transform-box: fill-box; transform-origin: 0 100%; animation: house-tail 3.5s ease-in-out infinite alternate; }
+}
+@keyframes house-dash { to { stroke-dashoffset: -42; } }
+@keyframes house-blink { 50% { opacity: 0.15; } }
+@keyframes house-tail { 60% { transform: rotate(0); } to { transform: rotate(-9deg); } }
+
+/* Hotspots */
+.house-spots li { position: absolute; }
+.house-spots li:is(:hover, :focus-within) { z-index: 5; }
+.spot {
+  position: absolute;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  color: #1b2a33;
+  text-decoration: none;
+}
+.spot::before {
+  content: '';
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 50%;
+  background: #fff;
+  border: 4px solid #d3502f;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.45);
+  transition: scale 0.2s;
+}
+.spot:is(:hover, :focus-visible)::before { scale: 1.4; }
+.spot-card {
+  position: absolute;
+  bottom: calc(100% - 0.25rem);
+  left: 50%;
+  translate: -50% 0;
+  width: max-content;
+  max-width: 15rem;
+  padding: 0.5rem 0.75rem;
+  background: #fff;
+  color: #1b2a33;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-align: left;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.3);
+  opacity: 0; /* not visibility: the card is the accessible name of the link */
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+.spot-start .spot-card { left: 0; translate: 0 0; }
+.spot-end .spot-card { left: auto; right: 0; translate: 0 0; }
+.spot-card b { display: block; font-weight: 600; }
+.spot:is(:hover, :focus-visible) .spot-card { opacity: 1; }
+
+.room-switch {
+  display: none;
+  position: absolute;
+  translate: -50% -50%;
+  width: 1.75rem;
+  height: 1.75rem;
+  cursor: pointer;
+}
+.js .room-switch { display: block; }
+.room-switch::before {
+  content: '';
+  position: absolute;
+  inset: 0.375rem 0.5rem;
+  border: 1.5px solid #1b2a33;
+  background: linear-gradient(#fff 50%, #c3ccd1 50%);
+}
+.room-switch[aria-pressed='true']::before { background: linear-gradient(#ffd45e 50%, #fff 50%); }
+
+.house-controls {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  min-height: 3.5rem;
+  color: #fff;
+  font-size: 1rem;
+  letter-spacing: 0;
+}
+.house-bar { background: #1b4642; }
+.house:not(.js) .house-bar { display: none; }
+.house-controls input { flex: 1 1 14rem; max-width: 26rem; height: 2.75rem; accent-color: #ffd45e; cursor: pointer; }
+.house-controls button { text-decoration: underline; text-underline-offset: 4px; min-height: 2.75rem; cursor: pointer; }
+.house-controls [hidden] { display: none; }
+#house-status { font-variant-numeric: tabular-nums; min-width: 22rem; }
+@media (max-width: 640px) { #house-status { min-width: 0; width: 100%; } }

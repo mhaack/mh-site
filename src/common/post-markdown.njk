@@ -1,0 +1,17 @@
+---
+pagination:
+  data: collections.posts
+  size: 1
+  alias: post
+permalink: "{{ post.url }}index.md"
+layout: null
+eleventyExcludeFromCollections: true
+---
+# {{ post.data.title | safe }}
+
+{% if post.data.description %}> {{ post.data.description | safe }}
+
+{% endif -%}
+{{ site.author.name }}, {{ (post.data.modified or post.date) | toIsoString }}, {{ site.url }}{{ post.url }}
+
+{{ post.rawInput | cleanMarkdown | safe }}

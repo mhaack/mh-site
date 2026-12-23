@@ -1,0 +1,16 @@
+{#- Scene + hotspots. Titles come from the posts, an unknown URL fails the build. -#}
+<div class="house-pan" tabindex="0" role="group" aria-label="The virtual home, scrollable on small screens">
+  <div class="house-stage">
+    {% include "house/scene.njk" %}
+    <ul class="house-spots">
+      {%- for s in house.spots %}
+      <li style="left:{{ s.x }}%;top:{{ s.y }}%"{% if s.only %} class="{{ s.only }}"{% endif %}>
+        <a href="{{ s.url }}" class="spot{% if s.x < 14 %} spot-start{% elif s.x > 86 %} spot-end{% endif %}"><span class="spot-card"><b>{{ s.label }}</b><span class="spot-title">{{ collections.all | titleByUrl(s.url) }}</span></span></a>
+      </li>
+      {%- endfor %}
+    </ul>
+    {%- for r in house.rooms %}
+    <button type="button" class="room-switch" data-light="{{ r.id }}" aria-pressed="false" aria-label="Light in the {{ r.name }}" style="left:{{ r.x }}%;top:{{ r.y }}%"></button>
+    {%- endfor %}
+  </div>
+</div>

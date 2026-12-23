@@ -21,6 +21,8 @@ eleventyExcludeFromCollections: true
 {%- endfor %}
 
 ## Posts
+
+Add `index.md` to the URL of a post to get it as Markdown.
 {% for post in collections.posts | reverse %}
 - [{{ post.data.title | safe }}]({{ site.url }}{{ post.url }}){% if post.data.description %}: {{ post.data.description | striptags(true) | safe }}{% endif %}
 {%- endfor %}

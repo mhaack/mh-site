@@ -1,0 +1,6 @@
+---
+permalink: /search.json
+layout: null
+eleventyExcludeFromCollections: true
+---
+{{ collections.posts | reverse | searchIndex | dump | safe }}

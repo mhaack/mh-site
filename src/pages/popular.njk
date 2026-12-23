@@ -12,5 +12,7 @@ theme:
 ---
 
 {% set postslist = collections.posts | popularPosts(analytics, 'last12Months') %}
+{% set cardheading = 'h2' %}
+{% set abovefold = true %}
 {% set showstats = 'last12Months' %}
 {% include "partials/postslist.njk" %}
