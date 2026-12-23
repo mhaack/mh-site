@@ -78,8 +78,9 @@
   <g class="room" data-room="kids">
     <path class="r-kids" d="M462 250h176v128H462z"/><path class="r-kids-d" d="M462 362h176v16H462z"/>
     <g fill="#f19078" opacity=".55"><circle cx="545" cy="266" r="4"/><circle cx="570" cy="282" r="4"/><circle cx="598" cy="264" r="4"/><circle cx="622" cy="284" r="4"/><circle cx="545" cy="300" r="4"/></g>
-    <!-- dino poster -->
-    <path fill="#fff" d="M474 262h46v40h-46z"/><path fill="#3ec987" d="M480 296q2-14 13-15l2-10q1-6 8-6h9q4 0 4 5v3h-9l6 2v2h-9q2 9-2 13l1 6h-5l-1-5h-6l-1 5h-5l-1-6q-2 3-4 6z"/><circle cx="508" cy="269" r="1.4" fill="#0b5a3c"/>
+    <!-- dino poster, with the rainbow of bessere.schule -->
+    <path fill="#fff" d="M467 262h62v45h-62z"/><g fill="none" stroke-width="2.9" stroke-linecap="round"><path stroke="#f4b3c2" d="M471 303a27 27 0 0 1 54 0"/><path stroke="#fac9a3" d="M474.4 303a23.6 23.6 0 0 1 47.2 0"/><path stroke="#f8e08e" d="M477.8 303a20.2 20.2 0 0 1 40.4 0"/><path stroke="#bde3b0" d="M481.2 303a16.8 16.8 0 0 1 33.6 0"/><path stroke="#a6d1f0" d="M484.6 303a13.4 13.4 0 0 1 26.8 0"/><path stroke="#cdb8ee" d="M488 303a10 10 0 0 1 20 0"/></g>
+    <g transform="translate(131.5 81.5) scale(.74)"><path fill="#3ec987" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" d="M480 296q2-14 13-15l2-10q1-6 8-6h9q4 0 4 5v3h-9l6 2v2h-9q2 9-2 13l1 6h-5l-1-5h-6l-1 5h-5l-1-6q-2 3-4 6z"/><circle cx="508" cy="269" r="1.6" fill="#0b5a3c"/></g>
     <!-- bed -->
     <path fill="#e9d3a6" d="M470 336h5v42h-5zM528 350h4v28h-4z"/><path fill="#fff" d="M475 346h16v9h-16z"/><path fill="#e76f51" d="M475 354h55v14h-55z"/>
     <!-- dollhouse with mini tv -->
