@@ -684,22 +684,6 @@ body:has(.hero.is-dark) .site-head {
   color: var(--muted);
   font-size: 1rem;
 }
-.stack {
-  margin: 0;
-}
-.stack div {
-  display: grid;
-  grid-template-columns: 6.5rem 1fr;
-  gap: 1rem;
-  padding: 0.7rem 0;
-  border-top: 1px solid var(--line);
-}
-.stack dt {
-  color: var(--muted);
-}
-.stack dd {
-  margin: 0;
-}
 .face {
   width: 8rem;
   height: 8rem;
