@@ -1,15 +1,26 @@
 ---
 title: Page not found
 layout: default
+scene: true
 permalink: /404.html
 ignore: true
 eleventyExcludeFromCollections: true
 ---
-<div class="wrap page-head">
-  <h1>Nobody lives at this address</h1>
-  <p class="lede">The page you are looking for does not exist (404). <a href="/archive/" data-search>Search the posts</a>, browse the <a href="/archive/">archive</a> or <a href="/">go home</a>.</p>
-</div>
+<section class="hero is-dark is-away">
+  {% include "partials/sky.njk" %}
+  <div class="wrap hero-text">
+    <h1>404. Nobody home.</h1>
+    <p>This page does not exist, and only the cats are in. Pick a room to switch on the light.</p>
+    <p><a href="/archive/" data-search>Search the posts</a>, browse the <a href="/archive/">archive</a> or <a href="/">go home</a>.</p>
+  </div>
+  <div class="house-pan" tabindex="0" role="region" aria-label="Our house at night"><div class="house">{% include "partials/house.svg" %}</div></div>
+</section>
 <script>
+  document.querySelectorAll('.room').forEach((room) => room.addEventListener('click', () => room.classList.toggle('is-lit')));
+  (() => {
+    const pan = document.querySelector('.house-pan');
+    if (pan.scrollWidth > pan.clientWidth) pan.scrollLeft = pan.scrollWidth * 0.235;
+  })();
   document.addEventListener('readystatechange', () => {
     if (document.readyState === 'complete' && window.pirschNotFound) pirschNotFound();
   });

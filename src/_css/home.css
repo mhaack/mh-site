@@ -14,6 +14,9 @@
   background: var(--deep);
   color: #fff;
 }
+.tint {
+  background: var(--tint);
+}
 .sienna {
   background: var(--sienna);
 }
@@ -411,13 +414,6 @@ body:has(.hero.is-dark) .site-head {
   box-shadow: 0 0 0 1.5px #14282f;
   transition: scale 0.15s;
 }
-.spots a:is(:hover, :focus-visible, .is-open)::before {
-  scale: 1.45;
-  background: #ffd230;
-}
-.spots li:has(a:is(:hover, :focus-visible)) {
-  z-index: 2;
-}
 .spots span {
   position: absolute;
   bottom: calc(100% + 0.1rem);
@@ -441,11 +437,39 @@ body:has(.hero.is-dark) .site-head {
   right: 0;
 }
 .to-right span {
-  left: 0;
+  left: 0.25rem;
 }
-.spots a:is(:hover, :focus-visible) span {
+.spots a:is(:focus-visible, .is-open)::before {
+  scale: 1.45;
+  background: #ffd230;
+}
+.spots li:has(a:is(:focus-visible, .is-open)) {
+  z-index: 2;
+}
+.spots a:is(:focus-visible, .is-open) span {
   opacity: 1;
   visibility: visible;
+}
+.spots .is-open span::after {
+  content: 'Open →';
+  display: block;
+  margin-top: 0.3rem;
+  color: #ffd230;
+  text-decoration: underline;
+}
+/* Touch screens keep :hover on whatever was tapped last, so it only counts with a mouse */
+@media (hover: hover) {
+  .spots a:hover::before {
+    scale: 1.45;
+    background: #ffd230;
+  }
+  .spots li:has(a:hover) {
+    z-index: 2;
+  }
+  .spots a:hover span {
+    opacity: 1;
+    visibility: visible;
+  }
 }
 
 /* Time of day */
@@ -537,10 +561,6 @@ body:has(.hero.is-dark) .site-head {
   margin: 0;
   color: #fff;
 }
-.caption a {
-  color: #ffd230;
-  font-weight: 600;
-}
 @media (hover: hover) {
   .caption {
     display: none;
@@ -599,7 +619,40 @@ body:has(.hero.is-dark) .site-head {
   }
 }
 
-/* --- Popular, contact ----------------------------------------------------------------- */
+/* The 404 page: always night, and the car is gone */
+.is-away {
+  --sky-a: #0a1821;
+  --sky-b: #1c3e4c;
+  --n: 1;
+}
+.is-away :is(.car, .cable) {
+  display: none;
+}
+@media (max-width: 61.99rem) {
+  .is-away .house-pan {
+    margin-top: 1.5rem;
+  }
+}
+
+/* --- Workbench ------------------------------------------------------------------------ */
+.bench {
+  display: grid;
+  gap: 2rem 3rem;
+  margin: 0;
+  list-style: none;
+}
+.bench p {
+  max-width: 34rem;
+  margin: 0.5rem 0 0;
+}
+@media (min-width: 56rem) {
+  .bench {
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+  }
+}
+
+/* --- Start here, popular, contact ----------------------------------------------------------------- */
 .chart {
   margin: 0;
   counter-reset: rank;
@@ -625,6 +678,27 @@ body:has(.hero.is-dark) .site-head {
   content: counter(rank);
   color: var(--accent);
   font-weight: 650;
+}
+.chart small {
+  display: block;
+  color: var(--muted);
+  font-size: 1rem;
+}
+.stack {
+  margin: 0;
+}
+.stack div {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--line);
+}
+.stack dt {
+  color: var(--muted);
+}
+.stack dd {
+  margin: 0;
 }
 .face {
   width: 8rem;

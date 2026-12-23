@@ -2,7 +2,9 @@
 layout: default
 ---
 {% for section in collections.home | sort( false, false, "data.order" ) %}
+{%- if section.templateContent | trim %}
 <section id="{{ section.template.fileSlugStr }}" class="band {{ section.data.band }}">
   {{ section.templateContent | safe }}
 </section>
+{%- endif %}
 {% endfor %}

@@ -1,0 +1,24 @@
+---
+order: 4
+band: plain
+sitemap:
+ ignore: true
+---
+<div class="wrap split">
+  <div>
+    <header class="band-head"><h2>New to Home Assistant? Start here</h2></header>
+    <ol class="chart">
+      {%- for step in setup.start %}
+      <li><a href="{{ step.url }}"><span>{{ step.title }}<small>{{ step.text }}</small></span></a></li>
+      {%- endfor %}
+    </ol>
+  </div>
+  <div>
+    <header class="band-head"><h2>What runs our house</h2></header>
+    <dl class="stack">
+      {%- for row in setup.stack %}
+      <div><dt>{{ row.part }}</dt><dd>{% if row.url %}<a href="{{ row.url }}">{{ row.what }}</a>{% else %}{{ row.what }}{% endif %}</dd></div>
+      {%- endfor %}
+    </dl>
+  </div>
+</div>

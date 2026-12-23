@@ -133,22 +133,40 @@ rooms.forEach((room) =>
   }),
 );
 
-// Touch: the first tap names the thing, the caption below links to it
-const caption = document.getElementById('house-caption');
-hero.querySelector('.spots').addEventListener('click', (event) => {
-  const spot = event.target.closest('a');
-  if (!spot || !matchMedia('(hover: none)').matches || spot.classList.contains('is-open')) return;
-  event.preventDefault();
-  hero.querySelector('.spots .is-open')?.classList.remove('is-open');
+// Touch: the first tap on a dot opens its flyover, the next one follows the link.
+// A tap anywhere else in the scene closes it again, and does nothing more.
+const pan = hero.querySelector('.house-pan');
+const touch = matchMedia('(hover: none)');
+let open = null;
+const show = (spot) => {
+  open?.classList.remove('is-open');
+  open = spot;
+  if (!spot) return;
   spot.classList.add('is-open');
-  const link = document.createElement('a');
-  link.href = spot.href;
-  link.textContent = spot.getAttribute('aria-label');
-  caption.replaceChildren(link);
-});
+  // The scene scrolls sideways on phones: bring the whole flyover into view
+  const box = spot.querySelector('span').getBoundingClientRect();
+  const view = pan.getBoundingClientRect();
+  const left = Math.min(0, box.left - view.left - 12) || Math.max(0, box.right - view.right + 12);
+  if (left) pan.scrollBy({ left, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+};
+hero.addEventListener(
+  'click',
+  (event) => {
+    const spot = event.target.closest('.spots a');
+    if (spot) {
+      if (!touch.matches || spot === open) return;
+      event.preventDefault();
+      show(spot);
+    } else if (open) {
+      show(null);
+      if (event.target.closest('.room')) event.stopPropagation();
+    }
+  },
+  true,
+);
+document.addEventListener('keydown', (event) => event.key === 'Escape' && show(null));
 
 // On small screens the scene is wider than the viewport: start with the house in view
-const pan = hero.querySelector('.house-pan');
 if (pan.scrollWidth > pan.clientWidth) pan.scrollLeft = pan.scrollWidth * 0.235;
 
 follow();

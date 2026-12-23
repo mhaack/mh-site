@@ -32,10 +32,12 @@ The first build encodes every image as AVIF, WebP and JPEG and takes a minute or
 | Homepage sections, in `order` | `src/home` |
 | The house on the homepage | `src/_includes/partials/house.svg`, `src/_js/house.js`, `src/_css/home.css` |
 | Dots in the house: position and link | `src/_data/house.json` (`x` and `y` in percent of the drawing) |
+| "On the workbench" on the homepage, hidden while `items` is empty | `src/_data/workbench.json` |
+| "Start here" and "What runs our house" on the homepage | `src/_data/setup.json` |
 | Sun position and solar estimate | `src/_js/sun.js` |
 | Styles | `src/_css`: `core.css` on every page, plus `home.css` or `post.css`, inlined into the page |
 
-The house follows the sun over Leipzig. In December it gets snow and lights, in the second half of October a pumpkin and a spider.
+The house follows the sun over Leipzig. In December it gets snow and lights, in the second half of October a pumpkin and a spider. The 404 page shows it at night with nobody home.
 
 ## Files for machines
 `/search.json` feeds the search, `/llms.txt` lists all posts, and every post is also available as markdown at `/<post>/index.md`.
