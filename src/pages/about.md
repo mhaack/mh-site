@@ -17,7 +17,7 @@ eleventyNavigation:
   title: About
   order: 9
 ---
-<div class="float-none sm:float-right mx-auto mb-8 sm:-mt-8 sm:ml-4 sm:mb-16 w-40 h-40 sm:w-48 sm-h48">
+<div class="float-none sm:float-right mx-auto mb-8 sm:-mt-8 sm:ml-4 sm:mb-16 w-40 h-40 sm:w-48 sm:h-48">
   <img src="/assets/images/markus.jpeg" alt="This is Markus" class="rounded-full object-cover ring-1 ring-slate-200 ring-offset-8">
 </div>
 
@@ -25,7 +25,7 @@ Hi, I'm Markus Haack and this site is my virtual online home, my little corner o
 
 ## Thanks for stopping by
 
-About me: I'm a Principal at [Adobe](https://www.adobe.com), where I work on [AEM Edge Delivery Services](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/edge-delivery/overview), [da.live](https://da.live), and Experience Workspace. Lately I've also been spending a lot of time exploring how AI-assisted, agentic workflows change the way we build software in them AEM Sites team. A theme I dug into at Adobe Summit 2026 with my ["vibe coding" session](/da-vide-coding-summit-lab/). Earlier in my career I worked on [AEM Content & Commerce](https://experienceleague.adobe.com/docs/experience-manager-cloud-service/content-and-commerce/home.html), building and maintaining e-commerce integrations for Adobe Experience Manager. If you'd like to know more, check out my [work](/work/) section or [my LinkedIn profile](https://de.linkedin.com/in/markushaack/) for all the gory details.
+About me: I'm a Principal at [Adobe](https://www.adobe.com), where I work on [AEM Edge Delivery Services](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/edge-delivery/overview), [da.live](https://da.live), and Experience Workspace. Lately I've also been spending a lot of time exploring how AI-assisted, agentic workflows change the way we build software in the AEM Sites team, a theme I dug into at Adobe Summit 2026 with my ["vibe coding" session](/da-vide-coding-summit-lab/). Earlier in my career I worked on [AEM Content & Commerce](https://experienceleague.adobe.com/docs/experience-manager-cloud-service/content-and-commerce/home.html), building and maintaining e-commerce integrations for Adobe Experience Manager. If you'd like to know more, check out my [work](/work/) section or [my LinkedIn profile](https://de.linkedin.com/in/markushaack/) for all the gory details.
 
 ## Home in the world
 
@@ -44,7 +44,7 @@ Do you want to contact me? You can find me in the following places:
 * LinkedIn - [linkedin.com/in/markushaack](https://de.linkedin.com/in/markushaack)
 * Xing - [xing.com/profile/Markus_Haack](https://www.xing.com/profile/Markus_Haack/)
 
-Or just drop me a note via the [contact from](/#contact).
+Or just drop me a note via the [contact form](/#contact).
 
 ## Professional writing
 

@@ -5,7 +5,7 @@ eleventyExcludeFromCollections: true
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>{{ site.name }}</title>
-  <subtitle></subtitle>
+  <subtitle>{{ site.summary }}</subtitle>
   <link href="{{ permalink | htmlBaseUrl(site.url) }}" rel="self"/>
   <link href="{{ site.url }}/"/>
   <updated>{{ collections.posts | getNewestCollectionItemDate | dateToRfc3339 }}</updated>
@@ -20,7 +20,9 @@ eleventyExcludeFromCollections: true
     <title>{{ post.data.title }}</title>
     <link href="{{ absolutePostUrl }}"/>
     <updated>{{ (post.data.modified or post.date) | dateToRfc3339 }}</updated>
+    <published>{{ post.date | dateToRfc3339 }}</published>
     <id>{{ absolutePostUrl }}</id>
+    <summary>{{ post.data.description }}</summary>
     <content type="html">{{ post.templateContent | transformWithHtmlBase(absolutePostUrl, post.url) }}</content>
   </entry>
   {%- endfor %}

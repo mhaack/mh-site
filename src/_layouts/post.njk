@@ -2,31 +2,39 @@
 layout: default
 ---
 
-<article class="max-w-6xl mx-auto justify-start h-entry">
+{%- set headings = content | toc %}
+<article class="max-w-6xl mx-auto h-entry">
   <header class="mb-4 text-center">
     {%- if images.video %}
     <figure class="lg:-mx-40 aspect-video">
-      <video src="{{ images.video }}" autoplay muted loop playsinline preload="auto" aria-label="{{ title }}" class="object-cover w-full h-full"></video>
+      <video src="{{ images.video }}" autoplay muted loop playsinline preload="metadata" aria-label="{{ title }}" class="object-cover w-full h-full"></video>
+      <script>
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          const video = document.currentScript.previousElementSibling;
+          video.removeAttribute('autoplay');
+          video.controls = true;
+        }
+      </script>
     </figure>
     {%- elif images.feature %}
     <figure class="lg:-mx-40 {{ images.height or " h-72 md:h-2/3" }}">
-      <img src="{{images.feature}}" alt="{{title}}" loading="eager" decoding="sync" class="object-cover w-full h-full">
+      <img src="{{images.feature}}" alt="{{title}}" loading="eager" decoding="sync" fetchpriority="high" sizes="100vw" class="object-cover w-full h-full md:max-h-[60vh]">
     </figure>
     {%- endif %}
-    <h1 class="mx-8 py-2 border-b border-gray-200 md:py-8 p-name">{{ title }}</h1>
+    <h1 class="mx-8 py-2 border-b border-gray-200 dark:border-gray-700 md:py-8 p-name">{{ title }}</h1>
     <div class="hidden">
         <a class="u-url" href="{{ site.url + page.url }}">{{ title }}</a>
         <p class="h-card p-author">
           <a class="p-name u-url" rel="author" href="{{ site.url }}">{{ site.author.name }}</a> <img class="u-photo" src="/assets/images/markus.jpeg" alt="Photo of Markus">
         </p>
     </div>
-    <div class="mx-8 py-4 border-b border-gray-200 md:justify-between md:items-start md:flex md:flex-row">
-      <div class="md:my-auto md:w-1/2 text-left text-sm text-slate-700">
+    <div class="mx-8 py-4 border-b border-gray-200 dark:border-gray-700 md:justify-between md:items-start md:flex md:flex-row">
+      <div class="md:my-auto md:w-1/2 text-left text-sm text-slate-700 dark:text-slate-300">
         {%- if modified %}
-        <time class="dt-modified" datetime="{{ modified | toIsoString }}">
+        Updated <time class="dt-modified" datetime="{{ modified | toIsoString }}">
           {{ modified | readableDate }}
         </time>
-        <span class="text-slate-500">(originally {{ date | readableDate }})</span>
+        <span class="text-slate-500 dark:text-slate-400">(originally <time class="dt-published" datetime="{{ date | toIsoString }}">{{ date | readableDate }}</time>)</span>
         {%- else %}
         <time class="dt-published" datetime="{{ date | toIsoString }}">
           {{ date | readableDate }}
@@ -34,35 +42,62 @@ layout: default
         {%- endif %}
         <span class="mx-2">·</span>
         <span>{{ content | readingTime }} read</span>
-        <span class="mx-2">·</span>
         {%- set stats = page | pageStats(analytics) | first -%}
         {%- if stats.pageviews > 100 %}
-        <span>{{ stats.pageviews }} views</span>
-        {%- else %}
-        <span>&lt; 100 views</span>
+        <span class="mx-2">·</span>
+        <span>{{ stats.pageviews | formatNumber }} views</span>
         {%- endif %}
       </div>
       <div class="mt-2 md:-mt-2 md:w-1/2 md:flex md:justify-end p-category">{% include "partials/taglist.njk" %}</div>
     </div>
   </header>
-  <section class="mx-4 max-w-none break-words prose prose-lg prose-code:before:content-none prose-code:after:content-none e-content">    
-    {{ content | safe }}
-  </section>
+  <div class="mx-4 xl:grid xl:grid-cols-[1fr_minmax(0,48rem)_1fr]">
+    {%- if headings.length > 2 %}
+    {%- macro tocList(headings) %}
+    <ol class="space-y-2">
+      {%- for heading in headings %}
+      <li><a href="#{{ heading.id }}" class="no-underline text-slate-700 hover:underline dark:text-slate-300">{{ heading.text | safe }}</a></li>
+      {%- endfor %}
+    </ol>
+    {%- endmacro %}
+    <details class="max-w-3xl mx-auto mb-8 p-4 text-base bg-slate-100 xl:hidden dark:bg-gray-800">
+      <summary class="font-semibold cursor-pointer">On this page</summary>
+      <nav class="mt-3" aria-label="On this page">{{ tocList(headings) }}</nav>
+    </details>
+    <aside class="hidden xl:block xl:col-start-3 xl:row-start-1 pl-8 text-sm">
+      <nav class="sticky top-8 max-h-[calc(100vh-4rem)] overflow-y-auto pt-6" aria-label="On this page">
+        <p class="mb-3 font-semibold">On this page</p>
+        {{ tocList(headings) }}
+      </nav>
+    </aside>
+    {%- endif %}
+    <section class="max-w-3xl mx-auto w-full min-w-0 xl:col-start-2 xl:row-start-1 break-words prose prose-lg dark:prose-invert prose-code:before:content-none prose-code:after:content-none e-content">
+      {{ content | safe }}
+    </section>
+  </div>
   <copy-code></copy-code>
   <lightbox></lightbox>
+  {%- set related = collections.posts | relatedPosts(page.url) %}
+  {%- if related.length %}
+  <section class="mx-4 md:mx-8 mt-16" aria-labelledby="related">
+    <h2 id="related" class="mb-6">Related posts</h2>
+    {%- set postslist = related %}
+    {% include "partials/postslist.njk" %}
+  </section>
+  {%- endif %}
   <aside>
-    <nav class="border-t border-gray-200 mx-8 my-8 pt-4 md:flex-row md:flex md:justify-between text-base">
+    <nav aria-label="Previous and next post" class="border-t border-gray-200 dark:border-gray-700 mx-8 my-8 pt-4 md:flex-row md:flex md:justify-between text-base">
       {% set previousPost = collections.posts | getPreviousCollectionItem(page) %}
       {% set nextPost = collections.posts | getNextCollectionItem(page) %}
       <div class="py-2 text-center sm:py-0">
         {% if previousPost %}
-        <a class="text-slate-700 hover:text-mountain-600" href="{{ previousPost.url }}">← {{ previousPost.data.title
+        <a class="text-slate-700 hover:text-mountain-600 dark:text-slate-300" href="{{ previousPost.url }}">← {{ previousPost.data.title
           }}</a>
         {% endif %}
       </div>
       <div class="py-2 text-center sm:py-0">
         {% if nextPost %}
-        <a data-a11y="false" class="text-slate-700 hover:text-mountain-600" href="{{ nextPost.url }}">{{
+        <a data-a11y="false" class="text-slate-700 hover:text-mountain-600 dark:text-slate-300" href="{{ nextPost.url }}">{{
           nextPost.data.title }} →</a>
         {% endif %}
       </div>

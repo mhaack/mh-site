@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="{{ site.language }}">
 {% include "partials/head.njk" %}
-<body class="debug-screens flex flex-col min-h-screen text-primary leading-normal scrolling-touch">
-  <a href="#skip" class="sr-only">Skip to main content</a>
+<body class="debug-screens flex flex-col min-h-screen bg-white text-gray-900 leading-normal dark:bg-gray-900 dark:text-gray-100 scrolling-touch">
+  <a href="#skip" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:px-4 focus:py-2">Skip to main content</a>
   {{ content | safe }}
 </body>
 </html>

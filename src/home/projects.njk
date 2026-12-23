@@ -1,7 +1,7 @@
 ---
 theme:
- background: bg-sandy-brown-300
- text: text-gray-900
+ background: bg-sandy-brown-300 dark:bg-blue-dianne-900
+ text: text-gray-900 dark:text-gray-100
 order: 2
 sitemap:
  ignore: true
@@ -12,13 +12,15 @@ sitemap:
 {% set postslist = collections.posts | category("project") | head(-3) | reverse %}
 {% include "partials/postslist.njk" %}
 
+{%- set postslist = collections.posts | popularPosts(analytics) | head(5) -%}
+{%- if postslist.length %}
 <p class="mt-16 mb-8">The most popular projects & posts - <a href="/popular/all/">view all</a></p>
 
-{%- set postslist = collections.posts | popularPosts(analytics) | head(5) -%}
-<ol class="list-decimal list-inside mx-auto lg:max-w-none text-2xl bg-white shadow-lg p-4">
+<ol class="list-decimal list-inside mx-auto lg:max-w-none text-2xl bg-white dark:bg-gray-800 shadow-lg p-4">
   {% for post in postslist %}
   <li class="my-2">
     <a href="{{ post.url | url }}">{{ post.data.title }}</a>
   </li>
   {% endfor %}
 </ol>
+{%- endif %}

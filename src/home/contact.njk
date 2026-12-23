@@ -1,6 +1,6 @@
 ---
 theme:
- background: bg-jungle-green-500
+ background: bg-jungle-green-500 dark:bg-jungle-green-800
  text: text-slate-100
 order: 6
 sitemap:
@@ -9,11 +9,12 @@ sitemap:
 
 <h2 class="mb-8">Get In Touch</h2>
 
-<div class="relative flex flex-col bg-white shadow-lg mt-4 p-8">
+<div class="relative flex flex-col bg-white dark:bg-gray-800 shadow-lg mt-4 p-8">
   <div class="w-full max-w-(--breakpoint-md) mx-auto text-xl">
-    <p class="text-gray-900">Want to have a chat? Send me a message.</p>
-    <form name="contact" method="post" action="/success">
+    <p class="text-gray-900 dark:text-gray-100">Want to have a chat? Send me a message.</p>
+    <form name="contact" method="post" action="/success/" data-netlify="true" netlify-honeypot="website">
       <input type="hidden" name="form-name" value="contact"/>
+      <p class="hidden"><label>Leave this field empty <input name="website" tabindex="-1" autocomplete="off"/></label></p>
       <div class="grid grid-cols-1 md:grid-cols-2 md:gap-4 mt-2">
         <div class="mt-4">
         <input
@@ -23,10 +24,10 @@ sitemap:
             placeholder="Name"
             aria-label="Name"
             class="contact"
-            spellcheck="false"
-            data-ms-editor="true"/> </div>
+            autocomplete="name"
+            required/> </div>
         <div class="mt-4">
-        <input type="email" name="email" id="email" placeholder="Email" aria-label="Email" class="contact"/> </div>
+        <input type="email" name="email" id="email" placeholder="Email" aria-label="Email" autocomplete="email" required class="contact"/> </div>
       </div>
       <div class="mt-4">
         <textarea
@@ -36,14 +37,12 @@ sitemap:
           aria-label="Message"
           rows="4"
           class="contact"
-          spellcheck="false"
-          data-ms-editor="true"></textarea>
+          required></textarea>
       </div>
       <div class="mt-4">
         <button
           type="submit"
-          value="Send Message"
-          class="h-8 px-4 text-white bg-jungle-green-800 leading-tight shadow-md transform hover:bg-jungle-green-600 hover:shadow-lg hover:scale-110 focus:bg-jungle-green-600 focus:shadow-lg focus:outline-hidden focus:ring-0 focus:scale-110 active:bg-jungle-green-600 active:shadow-lg transition  duration-500 ease-in-out">
+          class="h-11 px-6 text-white bg-jungle-green-800 leading-tight shadow-md transform hover:bg-jungle-green-600 hover:shadow-lg hover:scale-110 focus:bg-jungle-green-600 focus:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-jungle-green-700 focus:scale-110 active:bg-jungle-green-600 active:shadow-lg transition  duration-500 ease-in-out">
           Send Message</button>
       </div>
     </form>
