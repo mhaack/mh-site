@@ -7,6 +7,7 @@ ignore: true
 eleventyExcludeFromCollections: true
 ---
 <section class="hero is-dark is-away">
+  <div class="stage">
   {% include "partials/sky.njk" %}
   <div class="wrap hero-text">
     <h1>404. Nobody home.</h1>
@@ -14,6 +15,7 @@ eleventyExcludeFromCollections: true
     <p><a href="/archive/" data-search>Search the posts</a>, browse the <a href="/archive/">archive</a> or <a href="/">go home</a>.</p>
   </div>
   <div class="house-pan" tabindex="0" role="region" aria-label="Our house at night"><div class="house">{% include "partials/house.svg" %}</div></div>
+  </div>
 </section>
 <script>
   document.querySelectorAll('.room').forEach((room) => room.addEventListener('click', () => room.classList.toggle('is-lit')));

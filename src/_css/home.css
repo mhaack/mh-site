@@ -52,10 +52,14 @@
   --night: calc(var(--n) * 100%);
   --house: 1120px;
   position: relative;
-  display: flex;
-  flex-direction: column;
   margin-top: -8.4rem;
   padding: 0;
+  background: var(--soil);
+}
+.stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
   background: linear-gradient(var(--sky-a), var(--sky-b) 78%);
   overflow: clip;
 }
@@ -569,6 +573,8 @@ body:has(.hero.is-dark) .site-head {
 @media (min-width: 62rem) {
   .hero {
     --house: min(66vw, 1240px, 118svh);
+  }
+  .stage {
     min-height: min(100svh, 72rem);
   }
   .hero-text {
@@ -616,6 +622,181 @@ body:has(.hero.is-dark) .site-head {
   }
   .house::before {
     inset-inline: 0;
+  }
+}
+
+/* A day in our house: the hero is pinned while scrolling moves the camera (tour.js) */
+.tour,
+.tour-skip,
+.hero:not(.has-tour) .tour-hint {
+  display: none;
+}
+.has-tour {
+  --zoom: 1;
+}
+.has-tour .stage {
+  position: sticky;
+}
+.has-tour .house {
+  transform-origin: 0 0;
+}
+.has-tour .house::before {
+  bottom: -60svh;
+}
+.is-touring .house-pan {
+  overflow: visible;
+}
+.is-touring .spots a {
+  scale: calc(1 / var(--zoom));
+}
+.has-tour .tour {
+  display: block;
+  margin: 0;
+  list-style: none;
+}
+.tour li {
+  position: absolute;
+  z-index: 3;
+  visibility: hidden;
+}
+.tour h2 {
+  font-size: clamp(2.75rem, 4.6vw, 4.5rem);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.tour p {
+  max-width: 24rem;
+  margin: 1rem 0 0;
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+.tour a {
+  color: inherit;
+  font-weight: 600;
+}
+.has-tour .tour-skip {
+  display: inline-block;
+  margin-left: 0.5rem;
+  color: #fff;
+}
+.is-touring .house-note small {
+  display: none;
+}
+
+/* What happens in the scenes */
+.car {
+  transform: translateX(calc(var(--car, 0) * 1px));
+}
+.cable {
+  transition: opacity 0.4s;
+}
+.is-gone .cable,
+.scan {
+  opacity: 0;
+}
+.has-tour.is-gone .flow-car {
+  opacity: 0;
+}
+.is-plugged .flow-car {
+  opacity: 1;
+  animation: flow 1.2s linear infinite;
+}
+[data-scene='carport'] .scan {
+  animation: scan 1.4s ease-in-out 0.1s 2 both;
+}
+[data-scene='desk'] .code {
+  animation: code 2.4s steps(12) both;
+}
+[data-scene='kids'] .rainbow path {
+  stroke-dasharray: 1;
+  animation: draw 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.rainbow path:nth-child(2) {
+  animation-delay: 0.09s !important;
+}
+.rainbow path:nth-child(3) {
+  animation-delay: 0.18s !important;
+}
+.rainbow path:nth-child(4) {
+  animation-delay: 0.27s !important;
+}
+.rainbow path:nth-child(5) {
+  animation-delay: 0.36s !important;
+}
+.rainbow path:nth-child(6) {
+  animation-delay: 0.45s !important;
+}
+[data-scene='roof'] .panels use {
+  animation: panel 0.7s ease-out calc(var(--i) * 45ms) both;
+}
+@keyframes scan {
+  50% {
+    opacity: 0.35;
+  }
+}
+@keyframes code {
+  from {
+    clip-path: inset(0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes panel {
+  40% {
+    filter: brightness(1.7);
+  }
+}
+@media (min-width: 62rem) {
+  .tour li {
+    top: 17svh;
+    left: max(1.5rem, (100vw - 78rem) / 2);
+    width: min(29rem, 33vw);
+    color: var(--text);
+  }
+  .tour li[data-side='right'] {
+    left: auto;
+    right: max(1.5rem, (100vw - 78rem) / 2);
+  }
+}
+@media (max-width: 61.99rem) {
+  .tour li {
+    inset: auto 0 calc(var(--bar, 0px) - 2px);
+    padding: 1.25rem 1.25rem 0.75rem;
+    background: var(--soil);
+    color: #fff;
+  }
+  .tour h2 {
+    font-size: 2rem;
+  }
+  .tour p {
+    margin-top: 0.5rem;
+    font-size: 1.0625rem;
+  }
+  .has-tour .house-note {
+    min-height: 4.5rem;
+  }
+  /* The skip link takes the place of the hint about swiping */
+  .has-tour .tour-skip {
+    position: absolute;
+    top: 1rem;
+    left: 1.25rem;
+    margin: 0;
+    visibility: hidden;
+  }
+  .is-touring .tour-skip {
+    visibility: visible;
+  }
+  .is-touring .caption {
+    visibility: hidden;
   }
 }
 

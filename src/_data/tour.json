@@ -1,0 +1,20 @@
+[
+  { "id": "desk", "time": "09:00", "x": 356, "y": 314, "width": 200, "side": "left",
+    "title": "Work starts at the desk", "text": "The little box next to the screen shows me what is going on at home.",
+    "url": "/zettelbox-2/", "link": "How I built the Zettelbox" },
+  { "id": "roof", "time": "13:00", "x": 450, "y": 168, "width": 330, "side": "left",
+    "title": "At noon the roof takes over", "text": "What we don’t use right away goes into the battery and the car.",
+    "url": "/our-2025-solar-power-performance/", "link": "Five years of real numbers" },
+  { "id": "kids", "time": "16:00", "x": 550, "y": 314, "width": 200, "side": "right",
+    "title": "School’s out, homework isn’t", "text": "bessere.schule shows what matters today. My daughter likes it.",
+    "url": "/bessere-schule/", "link": "Why I built the app" },
+  { "id": "carport", "time": "18:00", "x": 790, "y": 452, "width": 290, "side": "right",
+    "title": "The car comes home", "text": "A camera reads the number plate, and the charger unlocks itself.",
+    "url": "/smart-ev-charging/", "link": "Charging without a card" },
+  { "id": "sofa", "time": "21:30", "x": 359, "y": 459, "width": 212, "side": "left",
+    "title": "The cat gets the sofa", "text": "Home Assistant runs the house. The cats run everything else.",
+    "url": "/jama-villa-2025/", "link": "See the whole setup" },
+  { "id": "night", "time": "22:15", "side": "left",
+    "title": "Good night from Leipzig", "text": "That was a day in our house. Below is what I built lately.",
+    "url": "#projects", "link": "To the latest posts" }
+]

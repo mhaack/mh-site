@@ -49,9 +49,9 @@
   <path fill="url(#g-roof)" d="M216 236 356 108h188l140 128z"/>
   <path fill="#fff" opacity=".1" d="M356 108h188l5 5H351z"/>
   <g class="panels" fill="url(#g-panel)" stroke="#c4d3d8" stroke-width="1.3">
-    <use href="#panel" x="358" y="122"/><use href="#panel" x="404" y="122"/><use href="#panel" x="450" y="122"/><use href="#panel" x="496" y="122"/>
-    <use href="#panel" x="335" y="156"/><use href="#panel" x="381" y="156"/><use href="#panel" x="427" y="156"/><use href="#panel" x="473" y="156"/><use href="#panel" x="519" y="156"/>
-    <use href="#panel" x="289" y="190"/><use href="#panel" x="335" y="190"/><use href="#panel" x="381" y="190"/><use href="#panel" x="427" y="190"/><use href="#panel" x="473" y="190"/><use href="#panel" x="519" y="190"/><use href="#panel" x="565" y="190"/>
+    <use style="--i:1" href="#panel" x="358" y="122"/><use style="--i:2" href="#panel" x="404" y="122"/><use style="--i:3" href="#panel" x="450" y="122"/><use style="--i:4" href="#panel" x="496" y="122"/>
+    <use style="--i:5" href="#panel" x="335" y="156"/><use style="--i:6" href="#panel" x="381" y="156"/><use style="--i:7" href="#panel" x="427" y="156"/><use style="--i:8" href="#panel" x="473" y="156"/><use style="--i:9" href="#panel" x="519" y="156"/>
+    <use style="--i:10" href="#panel" x="289" y="190"/><use style="--i:11" href="#panel" x="335" y="190"/><use style="--i:12" href="#panel" x="381" y="190"/><use style="--i:13" href="#panel" x="427" y="190"/><use style="--i:14" href="#panel" x="473" y="190"/><use style="--i:15" href="#panel" x="519" y="190"/><use style="--i:16" href="#panel" x="565" y="190"/>
   </g>
   <path class="glint" fill="#fff" d="m358 122 30 0-46 62h-7v-28h23zM450 122h30l-68 96h-31v-28z"/>
   <path class="snow" d="M356 104h188l14 13q-20-5-34 1-20-6-42 0-24-6-46 0-22-7-44 1-22-7-50-1z"/>
@@ -69,7 +69,7 @@
     <!-- desk -->
     <path fill="#7a4a2b" d="M322 343h114v7H322z"/><path fill="#5d3720" d="M328 350h6v28h-6zM424 350h6v28h-6z"/>
     <path fill="#4b2a1b" d="M330 343v-17l5-5v9q6 8 14 0v-9l5 5v17z"/><path fill="#f3f6f4" d="M337 321h10v11h-10z"/><path fill="#d9e2dc" d="M334 334h16v7h-16z"/>
-    <path fill="#22333a" d="M370 298h52v34h-52z"/><path class="screen" fill="#8fd4e0" d="M373 301h46v28h-46z"/><path fill="#264653" d="M377 305h20v3h-20zM377 311h30v2h-30zM377 316h24v2h-24zM377 321h28v2h-28z"/><path fill="#22333a" d="M392 332h8v8h-8zM384 340h24v3h-24z"/>
+    <path fill="#22333a" d="M370 298h52v34h-52z"/><path class="screen" fill="#8fd4e0" d="M373 301h46v28h-46z"/><path class="code" fill="#264653" d="M377 305h20v3h-20zM377 311h30v2h-30zM377 316h24v2h-24zM377 321h28v2h-28z"/><path fill="#22333a" d="M392 332h8v8h-8zM384 340h24v3h-24z"/>
     <path fill="#264653" d="M404 356h20q4-20-2-26l5-1q8 10 4 30h-6v12h8v3h-22v-3h8v-12h-15z"/>
     <path class="glow" fill="url(#g-lamp)" d="M262 250h188v128H262z"/><path fill="#264653" d="M355 250h2v10h-2zM346 268q10-16 20 0z"/>
   </g>
@@ -79,7 +79,7 @@
     <path class="r-kids" d="M462 250h176v128H462z"/><path class="r-kids-d" d="M462 362h176v16H462z"/>
     <g fill="#f19078" opacity=".55"><circle cx="545" cy="266" r="4"/><circle cx="570" cy="282" r="4"/><circle cx="598" cy="264" r="4"/><circle cx="622" cy="284" r="4"/><circle cx="545" cy="300" r="4"/></g>
     <!-- dino poster, with the rainbow of bessere.schule -->
-    <path fill="#fff" d="M467 262h62v45h-62z"/><g fill="none" stroke-width="2.9" stroke-linecap="round"><path stroke="#f4b3c2" d="M471 303a27 27 0 0 1 54 0"/><path stroke="#fac9a3" d="M474.4 303a23.6 23.6 0 0 1 47.2 0"/><path stroke="#f8e08e" d="M477.8 303a20.2 20.2 0 0 1 40.4 0"/><path stroke="#bde3b0" d="M481.2 303a16.8 16.8 0 0 1 33.6 0"/><path stroke="#a6d1f0" d="M484.6 303a13.4 13.4 0 0 1 26.8 0"/><path stroke="#cdb8ee" d="M488 303a10 10 0 0 1 20 0"/></g>
+    <path fill="#fff" d="M467 262h62v45h-62z"/><g class="rainbow" fill="none" stroke-width="2.9" stroke-linecap="round"><path pathLength="1" stroke="#f4b3c2" d="M471 303a27 27 0 0 1 54 0"/><path pathLength="1" stroke="#fac9a3" d="M474.4 303a23.6 23.6 0 0 1 47.2 0"/><path pathLength="1" stroke="#f8e08e" d="M477.8 303a20.2 20.2 0 0 1 40.4 0"/><path pathLength="1" stroke="#bde3b0" d="M481.2 303a16.8 16.8 0 0 1 33.6 0"/><path pathLength="1" stroke="#a6d1f0" d="M484.6 303a13.4 13.4 0 0 1 26.8 0"/><path pathLength="1" stroke="#cdb8ee" d="M488 303a10 10 0 0 1 20 0"/></g>
     <g transform="translate(131.5 81.5) scale(.74)"><path fill="#3ec987" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" d="M480 296q2-14 13-15l2-10q1-6 8-6h9q4 0 4 5v3h-9l6 2v2h-9q2 9-2 13l1 6h-5l-1-5h-6l-1 5h-5l-1-6q-2 3-4 6z"/><circle cx="508" cy="269" r="1.6" fill="#0b5a3c"/></g>
     <!-- bed -->
     <path fill="#e9d3a6" d="M470 336h5v42h-5zM528 350h4v28h-4z"/><path fill="#fff" d="M475 346h16v9h-16z"/><path fill="#e76f51" d="M475 354h55v14h-55z"/>
@@ -129,6 +129,7 @@
   <path fill="#22333a" d="M712 446h22v32h-22z"/><path class="led" fill="#75e0aa" d="M717 451h12v3h-12z"/>
   <path class="cable" fill="none" stroke="#22333a" stroke-width="4" d="M723 476c0 40 20 38 34 16"/>
   <path fill="#f2f5f5" d="M876 398h12v6h-12zM878 404h14l5 8-15 5z"/><circle cx="893" cy="411" r="3" fill="#22333a"/>
+  <path class="scan" fill="#75e0aa" d="M893 411 750 470v66h146z"/>
   <g class="car">
     <path fill="url(#g-car)" d="M742 516q-6-26 8-32 20-8 34-22 12-9 40-9 32 0 52 26 20 4 24 14 2 10-2 23z"/>
     <path fill="#22333a" d="M778 480q14-18 28-19h10v19zM822 461q22 1 38 20h-38z"/><path fill="#93a7ad" d="M744 508h154v8H744z"/>

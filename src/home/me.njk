@@ -4,11 +4,12 @@ band: hero
 sitemap:
  ignore: true
 ---
+<div class="stage">
 {% include "partials/sky.njk" %}
 <div class="wrap hero-text">
   <h1>Hi, my name is Markus 👋</h1>
   <p>Welcome to my virtual home, <a href="/about/">my little corner</a> on the internet. I’m a Principal at Adobe, a <a href="/tags/home-automation/">home automation enthusiast</a>, married with <a href="https://www.instagram.com/seljaland/" target="_blank" rel="noopener noreferrer">my wonderful wife</a> and a proud dad from Leipzig, Germany.</p>
-  <p>Every dot is something in our house I built or wired up. Pick one to read how.</p>
+  <p>Every dot is something in our house I built or wired up. Pick one to read how<span class="tour-hint">, or scroll through a day with us</span>.</p>
 </div>
 <div class="house-pan">
   <div class="house">
@@ -22,6 +23,15 @@ sitemap:
     </ul>
   </div>
 </div>
+<ol class="tour" hidden>
+  {%- for scene in tour %}
+  <li data-id="{{ scene.id }}" data-time="{{ scene.time }}"{% if scene.x %} data-x="{{ scene.x }}" data-y="{{ scene.y }}" data-width="{{ scene.width }}"{% endif %} data-side="{{ scene.side }}">
+    <h2>{{ scene.title }}</h2>
+    <p>{{ scene.text }}</p>
+    <p><a href="{{ scene.url }}">{{ scene.link }}</a></p>
+  </li>
+  {%- endfor %}
+</ol>
 <div class="earth-bar">
   <div class="wrap">
     <p class="caption">Tap a dot, swipe to look around.</p>
@@ -30,8 +40,9 @@ sitemap:
       <input type="range" id="time" min="0" max="1439" step="5" value="720">
       <button type="button" id="live" hidden>Back to now</button>
     </div>
-    <p class="house-note"><span id="house-status">The house follows the real sun over Leipzig.</span> <small>Calculated from the sun’s position, not a live feed.</small></p>
+    <p class="house-note"><span id="house-status">The house follows the real sun over Leipzig.</span> <small>Calculated from the sun’s position, not a live feed.</small> <a class="tour-skip" href="#projects">Skip to the latest posts</a></p>
   </div>
+</div>
 </div>
 <noscript><style>.dial{display:none!important}</style></noscript>
 <script>{{ assets.js.houseInline | safe }}</script>

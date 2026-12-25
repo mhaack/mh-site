@@ -1,5 +1,6 @@
 /* The house on the homepage: runs on the real sun over Leipzig, or on the slider. */
 import { clock, roofPower, sunElevation, sunTimes, wallClock } from './sun.js';
+import { createTour } from './tour.js';
 
 const hero = document.querySelector('.hero');
 const slider = document.getElementById('time');
@@ -105,22 +106,33 @@ const render = (minutes) => {
         : `${asleep ? 'Everyone is asleep. ' : ''}The roof is off duty until sunrise at ${clock(day.rise)}. Battery and grid take over.`;
 };
 
-let following = true;
+// The time comes from the slider, from the tour, or from the clock
+let tour;
+let slid = null; // where the tour was when the slider was moved
+let shown;
 const follow = () => {
   const now = Date.now();
   refreshDay(now);
-  if (following) render(wallClock(now).minutes);
+  if (slid !== null && Math.abs((tour?.at ?? 0) - slid) > 0.05) {
+    slid = null;
+    live.hidden = true;
+  }
+  if (slid !== null) return;
+  const { minutes } = wallClock(now);
+  const time = tour ? tour.minutes(minutes) : minutes;
+  if (time !== shown) render((shown = time));
 };
 
 slider.addEventListener('input', () => {
-  following = false;
+  slid = tour?.at ?? 0;
   live.hidden = false;
-  render(Number(slider.value));
+  render((shown = Number(slider.value)));
 });
 live.addEventListener('click', () => {
-  following = true;
+  slid = null;
   live.hidden = true;
   rooms.forEach((room) => delete room.dataset.manual);
+  shown = null;
   follow();
   slider.focus();
 });
@@ -147,7 +159,8 @@ const show = (spot) => {
   const box = spot.querySelector('span').getBoundingClientRect();
   const view = pan.getBoundingClientRect();
   const left = Math.min(0, box.left - view.left - 12) || Math.max(0, box.right - view.right + 12);
-  if (left) pan.scrollBy({ left, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  if (left)
+    pan.scrollBy({ left, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 };
 hero.addEventListener(
   'click',
@@ -170,6 +183,7 @@ document.addEventListener('keydown', (event) => event.key === 'Escape' && show(n
 if (pan.scrollWidth > pan.clientWidth) pan.scrollLeft = pan.scrollWidth * 0.235;
 
 follow();
+if (matchMedia('(prefers-reduced-motion: no-preference)').matches) tour = createTour(hero, follow);
 hero.classList.add('is-ready');
 setInterval(follow, 30000);
 document.addEventListener('visibilitychange', () => document.hidden || follow());

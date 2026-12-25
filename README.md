@@ -34,10 +34,11 @@ The first build encodes every image as AVIF, WebP and JPEG and takes a minute or
 | Dots in the house: position and link | `src/_data/house.json` (`x` and `y` in percent of the drawing) |
 | "On the workbench" on the homepage, hidden while `items` is empty | `src/_data/workbench.json` |
 | "Start here" on the homepage | `src/_data/start.json` |
+| The scroll tour "A day in our house": texts, times, places | `src/_data/tour.json` (`x`, `y` and `width` in units of the drawing), camera in `src/_js/tour.js` |
 | Sun position and solar estimate | `src/_js/sun.js` |
 | Styles | `src/_css`: `core.css` on every page, plus `home.css` or `post.css`, inlined into the page |
 
-The house follows the sun over Leipzig. In December it gets snow and lights, in the second half of October a pumpkin and a spider. The 404 page shows it at night with nobody home.
+The house follows the sun over Leipzig. In December it gets snow and lights, in the second half of October a pumpkin and a spider. Scrolling flies a camera through the rooms, unless the visitor prefers reduced motion. The 404 page shows the house at night with nobody home.
 
 ## Files for machines
 `/search.json` feeds the search, `/llms.txt` lists all posts, and every post is also available as markdown at `/<post>/index.md`.
