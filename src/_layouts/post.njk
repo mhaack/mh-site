@@ -1,71 +1,78 @@
 ---
 layout: default
 ---
-
-<article class="max-w-6xl mx-auto justify-start h-entry">
-  <header class="mb-4 text-center">
-    {%- if images.video %}
-    <figure class="lg:-mx-40 aspect-video">
-      <video src="{{ images.video }}" autoplay muted loop playsinline preload="auto" aria-label="{{ title }}" class="object-cover w-full h-full"></video>
-    </figure>
-    {%- elif images.feature %}
-    <figure class="lg:-mx-40 {{ images.height or " h-72 md:h-2/3" }}">
-      <img src="{{images.feature}}" alt="{{title}}" loading="eager" decoding="sync" class="object-cover w-full h-full">
-    </figure>
-    {%- endif %}
-    <h1 class="mx-8 py-2 border-b border-gray-200 md:py-8 p-name">{{ title }}</h1>
-    <div class="hidden">
-        <a class="u-url" href="{{ site.url + page.url }}">{{ title }}</a>
-        <p class="h-card p-author">
-          <a class="p-name u-url" rel="author" href="{{ site.url }}">{{ site.author.name }}</a> <img class="u-photo" src="/assets/images/markus.jpeg" alt="Photo of Markus">
-        </p>
-    </div>
-    <div class="mx-8 py-4 border-b border-gray-200 md:justify-between md:items-start md:flex md:flex-row">
-      <div class="md:my-auto md:w-1/2 text-left text-sm text-slate-700">
-        {%- if modified %}
-        <time class="dt-modified" datetime="{{ modified | toIsoString }}">
-          {{ modified | readableDate }}
-        </time>
-        <span class="text-slate-500">(originally {{ date | readableDate }})</span>
-        {%- else %}
-        <time class="dt-published" datetime="{{ date | toIsoString }}">
-          {{ date | readableDate }}
-        </time>
-        {%- endif %}
-        <span class="mx-2">·</span>
-        <span>{{ content | readingTime }} read</span>
-        <span class="mx-2">·</span>
-        {%- set stats = page | pageStats(analytics) | first -%}
-        {%- if stats.pageviews > 100 %}
-        <span>{{ stats.pageviews }} views</span>
-        {%- else %}
-        <span>&lt; 100 views</span>
-        {%- endif %}
-      </div>
-      <div class="mt-2 md:-mt-2 md:w-1/2 md:flex md:justify-end p-category">{% include "partials/taglist.njk" %}</div>
+{%- set slug = page.url | replace("/", "") -%}
+{%- set sections = content | headings -%}
+{%- set stats = page | pageStats(analytics) | first -%}
+<div class="progress" aria-hidden="true"></div>
+<article class="post h-entry">
+  <header class="wrap post-head">
+    <p class="crumb"><a href="{% if category == 'work' %}/work/{% else %}/projects/{% endif %}">{% if category == 'work' %}Work{% else %}Projects{% endif %}</a></p>
+    <h1 class="p-name">{{ title }}</h1>
+    <p class="lede p-summary">{{ description }}</p>
+    <p class="meta">
+      {%- if modified %}
+      <span>Updated <time class="dt-updated" datetime="{{ modified | toIsoString }}">{{ modified | readableDate }}</time></span>
+      <span>First published <time class="dt-published" datetime="{{ date | toIsoString }}">{{ date | readableDate }}</time></span>
+      {%- else %}
+      <time class="dt-published" datetime="{{ date | toIsoString }}">{{ date | readableDate }}</time>
+      {%- endif %}
+      <span>{{ content | readingTime }} read</span>
+      {%- if stats.pageviews > 100 %}
+      <span>{{ stats.pageviews.toLocaleString("en") }} views</span>
+      {%- endif %}
+    </p>
+    <div hidden>
+      <a class="u-url" href="{{ site.url + page.url }}">{{ title }}</a>
+      <p class="h-card p-author"><a class="p-name u-url" rel="author" href="{{ site.url }}">{{ site.author.name }}</a></p>
     </div>
   </header>
-  <section class="mx-4 max-w-none break-words prose prose-lg prose-code:before:content-none prose-code:after:content-none e-content">    
-    {{ content | safe }}
-  </section>
-  <copy-code></copy-code>
-  <lightbox></lightbox>
-  <aside>
-    <nav class="border-t border-gray-200 mx-8 my-8 pt-4 md:flex-row md:flex md:justify-between text-base">
-      {% set previousPost = collections.posts | getPreviousCollectionItem(page) %}
-      {% set nextPost = collections.posts | getNextCollectionItem(page) %}
-      <div class="py-2 text-center sm:py-0">
-        {% if previousPost %}
-        <a class="text-slate-700 hover:text-mountain-600" href="{{ previousPost.url }}">← {{ previousPost.data.title
-          }}</a>
-        {% endif %}
-      </div>
-      <div class="py-2 text-center sm:py-0">
-        {% if nextPost %}
-        <a data-a11y="false" class="text-slate-700 hover:text-mountain-600" href="{{ nextPost.url }}">{{
-          nextPost.data.title }} →</a>
-        {% endif %}
-      </div>
+  {%- if images.video %}
+  <figure class="wrap hero-image">
+    <video src="{{ images.video }}" autoplay muted loop playsinline preload="metadata" aria-label="{{ title }}"></video>
+  </figure>
+  {%- elif images.feature %}
+  <figure class="wrap hero-image">
+    <img src="{{ images.feature }}" alt="" loading="eager" decoding="sync" fetchpriority="high" sizes="(min-width: 80rem) 76rem, 100vw" style="view-transition-name:img-{{ slug }}">
+  </figure>
+  {%- endif %}
+  <div class="wrap post-grid">
+    {%- if sections.length > 2 %}
+    <nav class="toc" aria-label="On this page">
+      <details open>
+        <summary>On this page</summary>
+        <ol>
+          {%- for item in sections %}
+          <li class="l{{ item.level }}"><a href="#{{ item.id }}">{{ item.text }}</a></li>
+          {%- endfor %}
+        </ol>
+      </details>
     </nav>
-  </aside>
+    {%- endif %}
+    <section class="prose e-content">
+      {{ content | safe }}
+    </section>
+  </div>
+  <footer class="wrap post-foot">
+    <div class="p-category">{% include "partials/taglist.njk" %}</div>
+    {%- set postslist = collections.posts | relatedPosts(page) %}
+    {%- if postslist.length %}
+    <section aria-labelledby="related">
+      <h2 id="related">Keep reading</h2>
+      {%- set postteaser = false %}
+      {% include "partials/postslist.njk" %}
+    </section>
+    {%- endif %}
+  </footer>
 </article>
+{#- Collapse the table of contents where it sits above the text, open it again when it moves to the side -#}
+{%- if sections.length > 2 %}
+<script>
+{
+  const wide = matchMedia('(min-width: 68rem)');
+  const details = document.querySelector('.toc details');
+  details.open = wide.matches;
+  wide.addEventListener('change', () => { if (wide.matches) details.open = true; });
+}
+</script>
+{%- endif %}

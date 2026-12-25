@@ -1,10 +1,22 @@
 import markdownIt from 'markdown-it';
 import markdownItAttrs from 'markdown-it-attrs';
 import markdownItAnchor from 'markdown-it-anchor';
-import markdownItClass from '@toycode/markdown-it-class';
 import markdownItLinkAttributes from 'markdown-it-link-attributes';
 import { full as markdownItEmoji } from 'markdown-it-emoji';
 import markdownitAbbr from 'markdown-it-abbr';
+
+const umlauts = { ä: 'ae', ö: 'oe', ü: 'ue', ß: 'ss' };
+
+/** Heading ids: only a-z, 0-9 and "-", so they need no encoding in links. */
+export const slugify = (text) =>
+  text
+    .normalize('NFC')
+    .toLowerCase()
+    .replace(/[äöüß]/g, (char) => umlauts[char])
+    .normalize('NFD')
+    .replace(/[^a-z0-9\s-]/g, '')
+    .replace(/[\s-]+/g, '-')
+    .replace(/^-|-$/g, '') || 'section';
 
 export const markdownLib = markdownIt({
   html: true,
@@ -18,14 +30,15 @@ export const markdownLib = markdownIt({
   .use((md) => md.linkify.set({ fuzzyLink: true }))
   .use(markdownItAttrs)
   .use(markdownItAnchor, {
+    slugify,
     tabIndex: false,
     level: [2, 3],
-    permalink: markdownItAnchor.permalink.linkAfterHeader({
-      style: 'aria-labelledby',
+    permalink: markdownItAnchor.permalink.linkInsideHeader({
+      symbol: '<span aria-hidden="true">#</span><span class="sr-only">Link to this section</span>',
+      placement: 'after',
       class: 'heading-anchor',
     }),
   })
-  .use(markdownItClass, {})
   .use(markdownItLinkAttributes, [
     {
       matcher(href) {
@@ -99,7 +112,7 @@ export const markdownLib = markdownIt({
       const attributes = token.attrs || [];
       const hasEleventyWidths = attributes.some(([key]) => key === 'eleventy:widths');
       if (!hasEleventyWidths) {
-        attributes.push(['eleventy:widths', '650,960,1400']);
+        attributes.push(['eleventy:widths', '400,650,960,1400']);
       }
 
       const attributesString = attributes.map(([key, value]) => `${key}="${value}"`).join(' ');

@@ -1,13 +1,11 @@
 ---
-theme:
- background: bg-amber-300
- text: text-gray-900
-order: 4
+order: 5
+band: deep
 sitemap:
  ignore: true
 ---
-
-<h2 class="mb-8">From time to time I also share some details on <a href="/work/">work-related</a> projects, talks or publications I did.</h2>
-
-{% set postslist = collections.posts | category("work") | head(-3) | reverse %}
-{% include "partials/postslist.njk" %}
+<div class="wrap">
+  <header class="band-head"><h2>Work, talks and publications</h2><a href="/work/">All work posts</a></header>
+  {% set postslist = collections.posts | category("work") | head(-3) | reverse %}
+  {% include "partials/postslist.njk" %}
+</div>

@@ -1,0 +1,38 @@
+.og {
+  display: flex;
+  gap: 4rem;
+  width: 1200px;
+  height: 630px;
+  padding: 0 4.5rem;
+  background:
+    var(--stripes) bottom / 100% 40px no-repeat,
+    linear-gradient(#8ed0dc, #e2f3ee);
+  color: #14282f;
+}
+.og .flag {
+  flex: none;
+  align-self: flex-start;
+  width: 13rem;
+  margin: 0;
+  padding: 7rem 2.4rem 2.4rem;
+}
+.og > div {
+  align-self: center;
+  max-width: 50rem;
+  margin-top: -40px;
+}
+.og [hidden] {
+  display: none;
+}
+.og h2 {
+  font-size: 72px;
+  line-height: 1.05;
+}
+.og :is(p, time) {
+  display: block;
+  margin: 0 0 1.25rem;
+  font-size: 1.9rem;
+}
+.og p {
+  margin: 1.5rem 0 0;
+}

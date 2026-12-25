@@ -1,6 +1,7 @@
 ---
 permalink: /impressum/
 layout: page
+pageLang: de
 title: Impressum
 eleventyExcludeFromCollections: true
 ---

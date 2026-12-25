@@ -1,0 +1,16 @@
+---
+permalink: /search.json
+eleventyExcludeFromCollections: true
+---
+[
+{%- for post in collections.posts | sortByLastModified %}
+{%- set hs = [] %}
+{%- for h in post.templateContent | headings %}{% set hs = (hs.push([h.id, h.text]), hs) %}{% endfor %}
+{{ { url: post.url, title: post.data.title, description: post.data.description, date: (post.data.modified or post.date) | readableDate, sort: (post.data.modified or post.date) | toIsoString, tags: post.data.tags | pageTags, headings: hs } | dump | safe }}{{ "," if not loop.last }}
+{%- endfor %}
+{%- for item in collections.pages | sort(false, false, "url") %}
+{%- if "/pages/" in item.inputPath %},
+{{ { url: item.url, title: item.data.title, description: (item.data.seo.description or item.data.description) | striptags(true), tags: [] } | dump | safe }}
+{%- endif %}
+{%- endfor %}
+]

@@ -161,7 +161,7 @@ The forecast list scrolls horizontally, so you can fit more data without the car
 Each entry can display information such as precipitation amounts, wind direction, wind bearing and precipitation probability. If you prefer to see trends rather than a list, there is a chart mode with an interactive attribute selector. Hourly entries can be grouped together to make longer forecasts easier to scan. You can use custom icons, overlay sunrise and sunset times, and add animated condition effects for a bit of visual flair. The card editor covers all the available features - no YAML required unless you want it.
 
 **My impression:**
-This weather card might even replace our current one (see [below](/#my-current-setup)) at some point. The weekly view, with its temperature and precipitation forecast charts, is particularly pleasing to the eye. The hourly view is also nice, but as mentioned above, it isn’t necessarily our main focus.
+This weather card might even replace our current one (see [below](#my-current-setup)) at some point. The weekly view, with its temperature and precipitation forecast charts, is particularly pleasing to the eye. The hourly view is also nice, but as mentioned above, it isn’t necessarily our main focus.
 
 All in all, it’s a lovely weather forecast card that’s also being actively developed.
 

@@ -1,0 +1,27 @@
+[
+  {
+    "title": "Look around a complete setup",
+    "url": "/jama-villa-2025/",
+    "text": "Our smart home with architecture, devices and dashboards"
+  },
+  {
+    "title": "Add your first sensors",
+    "url": "/zigbee-temperature-sensors/",
+    "text": "Small ZigBee sensors compared, and which ones to avoid"
+  },
+  {
+    "title": "Set up backups before you need them",
+    "url": "/home-assistant-backup-2025/",
+    "text": "To a NAS and the cloud, once a week, automatically"
+  },
+  {
+    "title": "Get a nice dashboard",
+    "url": "/weather-cards-in-home-assistant-my-top-picks/",
+    "text": "The weather cards I tried and my favorites"
+  },
+  {
+    "title": "Build your own sensor",
+    "url": "/watertank-esphome/",
+    "text": "How full is the water tank? A first ESPHome project"
+  }
+]

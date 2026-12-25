@@ -75,7 +75,7 @@ In addition to the main changes mentioned earlier, here are a few other notewort
 
 ### Add-ons
 
-The add-on list remains largely unchanged from [2020](/jama-villa/#hass.io-add-ons). Similar to many others, the Configurator add-on has been finally substituted with the [Visual Studio Code add-on](https://github.com/hassio-addons/addon-vscode). Additionally, the Grafana and Influx DB add-ons have been disabled and removed since they were not frequently used any more. While Grafana dashboards are aesthetically pleasing, no one looked at them, hence there is little value in maintaining them.
+The add-on list remains largely unchanged from [2020](/jama-villa/#hassio-add-ons). Similar to many others, the Configurator add-on has been finally substituted with the [Visual Studio Code add-on](https://github.com/hassio-addons/addon-vscode). Additionally, the Grafana and Influx DB add-ons have been disabled and removed since they were not frequently used any more. While Grafana dashboards are aesthetically pleasing, no one looked at them, hence there is little value in maintaining them.
 
 ### Integrations & Custom Components
 

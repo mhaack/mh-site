@@ -1,0 +1,15 @@
+{
+  "updated": "December 2026",
+  "items": [
+    {
+      "title": "ZigBee sensors with a display",
+      "url": "/zigbee-temperature-sensors/",
+      "text": "The follow-up to my sensor comparison, this time for people who want to read the temperature on the wall. Planned for early next year."
+    },
+    {
+      "title": "bessere.schule at other schools",
+      "url": "/bessere-schule/",
+      "text": "So far the app has only been tested with our school. If yours uses beste.schule too, I’d love to hear from you."
+    }
+  ]
+}

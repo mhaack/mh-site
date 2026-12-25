@@ -1,0 +1,18 @@
+[
+  { "id": "solar", "x": 47, "y": 26, "name": "Solar panels", "url": "/our-2025-solar-power-performance/" },
+  { "id": "clock", "x": 33.8, "y": 41, "name": "Mario clock", "url": "/mario-bros-clock/" },
+  { "id": "zettelbox", "x": 33.2, "y": 52.3, "name": "Zettelbox", "url": "/zettelbox-2/" },
+  { "id": "desk", "x": 44.2, "y": 46.6, "name": "Desk", "url": "/work/", "text": "What I do at Adobe" },
+  { "id": "dino", "x": 54.4, "y": 41, "name": "Dino poster", "url": "/mias-dino-facts/" },
+  { "id": "school", "x": 56.8, "y": 51.7, "name": "School desk", "url": "/bessere-schule/" },
+  { "id": "tv", "x": 63.5, "y": 49.5, "name": "Dollhouse TV", "url": "/mini-tv/" },
+  { "id": "tablet", "x": 33, "y": 65.4, "name": "Wall tablet", "url": "/jama-villa-2025/" },
+  { "id": "cat", "x": 44, "y": 71, "name": "Cat", "url": "/about/", "text": "Who lives here" },
+  { "id": "server", "x": 55.4, "y": 68, "name": "Server shelf", "url": "/home-assistant-backup-2025/" },
+  { "id": "fridge", "x": 63, "y": 74, "name": "Fridge", "url": "/zigbee-temperature-sensors/" },
+  { "id": "charger", "x": 73.6, "y": 69.8, "name": "Charger", "url": "/evcc-setup-guide/" },
+  { "id": "camera", "x": 89.8, "y": 65.6, "name": "Camera", "url": "/reolink-cameras-in-home-assistant/" },
+  { "id": "tank", "x": 17, "y": 92.5, "name": "Water tank", "url": "/watertank-esphome/" },
+  { "id": "sprinkler", "x": 19.4, "y": 80.2, "name": "Sprinkler", "url": "/green-grass-with-home-assistant/" },
+  { "id": "mailbox", "x": 2.6, "y": 71.2, "name": "Mailbox", "url": "/you-have-got-mail/" }
+]

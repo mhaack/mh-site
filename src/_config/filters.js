@@ -1,12 +1,15 @@
 import { toISOString, formatDate, readableDate, year } from './filters/dates.js';
 import { head } from './filters/collectionHead.js';
 import { category } from './filters/collectionCategory.js';
+import { headings, withoutHeadingAnchors } from './filters/headings.js';
 import { pageTags } from './filters/pageTags.js';
-import { postCountForMonth, postCountForYear } from './filters/postCount.js';
+import { plainMarkdown } from './filters/plainMarkdown.js';
+import { postCountForYear } from './filters/postCount.js';
 import { readingTime } from './filters/readingTime.js';
+import { relatedPosts } from './filters/relatedPosts.js';
+import { homeSchema, postSchema } from './filters/structuredData.js';
 import { popularPosts } from './filters/popularPosts.js';
 import { pageStats } from './filters/pageStats.js';
-import { currentPage } from './filters/currentPage.js';
 
 const sortByLastModified = (collection) =>
   [...collection].sort((a, b) => {
@@ -15,19 +18,26 @@ const sortByLastModified = (collection) =>
     return new Date(dateB) - new Date(dateA);
   });
 
+const byUrl = (posts, url) => posts.find((post) => post.url === url);
+
 export default {
-  toISOString,
+  toIsoString: toISOString,
   formatDate,
   readableDate,
   year,
   head,
+  byUrl,
   category,
+  headings,
+  withoutHeadingAnchors,
   pageTags,
-  postCountForMonth,
+  plainMarkdown,
   postCountForYear,
   readingTime,
+  relatedPosts,
   popularPosts,
   pageStats,
-  currentPage,
   sortByLastModified,
+  homeSchema,
+  postSchema,
 };

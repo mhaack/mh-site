@@ -1,0 +1,750 @@
+.band {
+  padding-block: clamp(3rem, 6vw, 5.5rem);
+}
+.band-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  margin-bottom: 2rem;
+}
+.deep {
+  --soft: #cfe5e1;
+  background: var(--deep);
+  color: #fff;
+}
+.tint {
+  background: var(--tint);
+}
+.sienna {
+  background: var(--sienna);
+}
+.sienna,
+.sienna a:not(.button) {
+  color: var(--on);
+}
+.deep a {
+  color: #fff;
+}
+.split {
+  display: grid;
+  gap: 3rem 5rem;
+}
+@media (min-width: 56rem) {
+  .split:has(> :nth-child(2)) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* --- The house ------------------------------------------------------------------ */
+@property --n {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+.hero {
+  --sky-a: #8ed0dc;
+  --sky-b: #e2f3ee;
+  --text: #14282f;
+  --sun-x: 0.4;
+  --sun-y: 0.6;
+  --night: calc(var(--n) * 100%);
+  --house: 1120px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin-top: -8.4rem;
+  padding: 0;
+  background: linear-gradient(var(--sky-a), var(--sky-b) 78%);
+  overflow: clip;
+}
+.hero.is-dark {
+  --text: #f3f8f7;
+}
+/* The header sits on the sky */
+body:has(.hero) .site-head {
+  height: 8.4rem;
+  color: #14282f;
+}
+body:has(.hero.is-dark) .site-head {
+  color: #f3f8f7;
+}
+.sky {
+  position: absolute;
+  inset: 0;
+}
+.stars {
+  position: absolute;
+  inset: 0 0 45%;
+  opacity: 0;
+  background-image:
+    radial-gradient(1.4px 1.4px at 20% 30%, #fff 60%, #0000), radial-gradient(1px 1px at 60% 70%, #fff 60%, #0000),
+    radial-gradient(1.8px 1.8px at 80% 20%, #fff 60%, #0000), radial-gradient(1px 1px at 40% 85%, #fff 60%, #0000),
+    radial-gradient(1.2px 1.2px at 8% 75%, #fff 60%, #0000);
+  background-size:
+    310px 270px,
+    190px 230px,
+    430px 330px,
+    250px 170px,
+    370px 290px;
+  transition: opacity 0.6s;
+}
+.is-dark .stars {
+  opacity: 0.8;
+}
+.sun {
+  position: absolute;
+  left: calc(4% + var(--sun-x) * 90%);
+  bottom: calc(24% + var(--sun-y) * 62%);
+  width: clamp(4rem, 8vw, 7.5rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: -50% 50%;
+  background: #fff1b8;
+  box-shadow:
+    0 0 0 1.4rem rgb(255 241 184 / 0.28),
+    0 0 0 3.2rem rgb(255 241 184 / 0.16);
+  opacity: 0;
+}
+.is-up .sun {
+  opacity: 1;
+}
+.skyline {
+  position: absolute;
+  bottom: 4rem;
+  width: 100%;
+  height: 46%;
+  fill: color-mix(in srgb, #0c1c24 var(--night), #7fb8a8);
+}
+.skyline .hill-c {
+  opacity: 0.35;
+}
+.skyline .town {
+  fill: color-mix(in srgb, #12262f var(--night), #6fa9ab);
+  opacity: 0.75;
+}
+.skyline .hill-b {
+  fill: color-mix(in srgb, #0e2620 var(--night), #58a98c);
+}
+.skyline .hill-a {
+  fill: color-mix(in srgb, #0b1f1b var(--night), #3d8f72);
+}
+.hero-text {
+  position: relative;
+  padding-top: 9.5rem;
+  color: var(--text);
+}
+.hero-text h1 {
+  max-width: 12ch;
+}
+.hero-text p {
+  max-width: 30rem;
+  margin: 1.1rem 0 0;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+.hero-text a {
+  color: inherit;
+}
+.house-pan {
+  position: relative;
+}
+.house {
+  position: relative;
+  width: var(--house);
+}
+.house-art {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.earth-bar {
+  position: relative;
+  padding: 1rem 0 1.5rem;
+  background: var(--soil);
+  color: #fff;
+}
+.hero {
+  --soil: #264653;
+  --grass: color-mix(in srgb, #14493a var(--night), #3d9a70);
+}
+/* The ground runs on to both edges of the screen */
+.house::before {
+  content: '';
+  position: absolute;
+  inset: 84.375% -100vw 0;
+  border-top: calc(var(--house) * 0.01146) solid var(--grass);
+  background: var(--soil);
+}
+.house-art {
+  position: relative;
+}
+
+.house-art .earth {
+  fill: var(--soil);
+}
+.grass {
+  fill: var(--grass);
+}
+.stone {
+  fill: color-mix(in srgb, #6b7d84 var(--night), #cfd8da);
+}
+.concrete {
+  fill: color-mix(in srgb, #7d9098 var(--night), #b9c9cd);
+}
+.wall {
+  fill: color-mix(in srgb, #5b737e var(--night), #ffffff);
+}
+.wall-d {
+  fill: color-mix(in srgb, #465c66 var(--night), #dbe5e8);
+}
+.trunk {
+  fill: color-mix(in srgb, #2b1d15 var(--night), #6b4a34);
+}
+.leaf-a {
+  fill: color-mix(in srgb, #145943 var(--night), #46b483);
+}
+.leaf-b {
+  fill: color-mix(in srgb, #0d4234 var(--night), #1f8a63);
+}
+[data-quarter='autumn'] .leaf-a {
+  fill: color-mix(in srgb, #7a3b1c var(--night), #f4a261);
+}
+[data-quarter='autumn'] .leaf-b {
+  fill: color-mix(in srgb, #5e2a16 var(--night), #de7a3a);
+}
+[data-quarter='winter'] .leaf-a {
+  fill: color-mix(in srgb, #27504a var(--night), #7ba89a);
+}
+[data-quarter='winter'] .leaf-b {
+  fill: color-mix(in srgb, #1b3b37 var(--night), #4f8375);
+}
+.post {
+  fill: color-mix(in srgb, #2c3b42 var(--night), #6b7d84);
+}
+.wood {
+  fill: color-mix(in srgb, #4a2a1a var(--night), #b0663a);
+}
+.wood-d {
+  fill: color-mix(in srgb, #331c11 var(--night), #8d4c28);
+}
+.snow {
+  display: none;
+  fill: color-mix(in srgb, #b8cdd6 var(--night), #fff);
+}
+[data-season='xmas'] .snow {
+  display: block;
+}
+.xmas,
+.halloween {
+  display: none;
+}
+[data-season='xmas'] .xmas,
+[data-season='halloween'] .halloween {
+  display: block;
+}
+.car,
+.roofcat > :not(.eyes) {
+  filter: brightness(calc(1 - var(--n) * 0.35));
+}
+.panels {
+  filter: brightness(calc(1 - var(--n) * 0.35));
+}
+.roofcat .eyes {
+  fill: color-mix(in srgb, #ffe45c calc(var(--n) * 100%), #2b2b2b);
+}
+.tail {
+  fill: none;
+  stroke: #f18746;
+  stroke-width: 5;
+  stroke-linecap: round;
+  transform-box: fill-box;
+  transform-origin: 0 0;
+}
+.glint {
+  opacity: calc(var(--fill, 0.5) * 0.55);
+}
+
+/* Rooms: daylight, dark, or lamp on */
+.room {
+  --shade: calc(var(--n) * 82%);
+  cursor: pointer;
+}
+.room.is-lit {
+  --shade: 0%;
+}
+.r-office {
+  fill: color-mix(in srgb, #16262e var(--shade), #9fd8d0);
+}
+.r-office-d {
+  fill: color-mix(in srgb, #101d23 var(--shade), #5fae9f);
+}
+.r-kids {
+  fill: color-mix(in srgb, #16262e var(--shade), #fbd6cd);
+}
+.r-kids-d {
+  fill: color-mix(in srgb, #101d23 var(--shade), #e9a28f);
+}
+.r-living {
+  fill: color-mix(in srgb, #16262e var(--shade), #fbd9a8);
+}
+.r-living-d {
+  fill: color-mix(in srgb, #101d23 var(--shade), #d99a55);
+}
+.r-kitchen {
+  fill: color-mix(in srgb, #16262e var(--shade), #cfe6ea);
+}
+.r-kitchen-d {
+  fill: color-mix(in srgb, #101d23 var(--shade), #9cc3cb);
+}
+.room > :not([class]) {
+  filter: brightness(calc(1 - var(--n) * 0.45));
+}
+.room.is-lit > * {
+  filter: none;
+}
+.glow {
+  opacity: 0;
+  mix-blend-mode: soft-light;
+}
+.is-lit .glow {
+  opacity: 0.9;
+}
+.flow {
+  opacity: 0;
+}
+.flow {
+  stroke: #ffd230;
+}
+.is-charging .flow {
+  opacity: 1;
+}
+.spray {
+  opacity: calc(1 - var(--n) * 2);
+}
+[data-quarter='winter'] .spray {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .is-charging .flow {
+    animation: flow 1.2s linear infinite;
+  }
+  .spray path {
+    animation: flow 0.9s linear infinite;
+    --dash: -16;
+  }
+  .water {
+    animation: wave 6s ease-in-out infinite;
+  }
+  .tail {
+    animation: tail 3.5s ease-in-out infinite alternate;
+  }
+  .ping {
+    animation: ping 2.4s ease-in infinite;
+  }
+  .is-ready .led {
+    animation: blink 2.2s steps(2, jump-none) infinite;
+  }
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: var(--dash, -24);
+  }
+}
+@keyframes wave {
+  50% {
+    transform: translateX(-20px);
+  }
+}
+@keyframes tail {
+  50% {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-14deg);
+  }
+}
+@keyframes ping {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes blink {
+  to {
+    opacity: 0.35;
+  }
+}
+
+/* Dots */
+.spots {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  list-style: none;
+  pointer-events: none;
+}
+.spots li {
+  position: absolute;
+}
+.spots a {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  translate: -50% -50%;
+  pointer-events: auto;
+  text-decoration: none;
+}
+.spots a::before {
+  content: '';
+  width: 0.95rem;
+  height: 0.95rem;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #d3502f;
+  box-shadow: 0 0 0 1.5px #14282f;
+  transition: scale 0.15s;
+}
+.spots span {
+  position: absolute;
+  bottom: calc(100% + 0.1rem);
+  width: max-content;
+  max-width: 17rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 5px;
+  background: #14282f;
+  color: #fff;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.12s;
+}
+.spots b {
+  display: block;
+  color: #ffd230;
+}
+.to-left span {
+  right: 0;
+}
+.to-right span {
+  left: 0.25rem;
+}
+.spots a:is(:focus-visible, .is-open)::before {
+  scale: 1.45;
+  background: #ffd230;
+}
+.spots li:has(a:is(:focus-visible, .is-open)) {
+  z-index: 2;
+}
+.spots a:is(:focus-visible, .is-open) span {
+  opacity: 1;
+  visibility: visible;
+}
+.spots .is-open span::after {
+  content: 'Open →';
+  display: block;
+  margin-top: 0.3rem;
+  color: #ffd230;
+  text-decoration: underline;
+}
+/* Touch screens keep :hover on whatever was tapped last, so it only counts with a mouse */
+@media (hover: hover) {
+  .spots a:hover::before {
+    scale: 1.45;
+    background: #ffd230;
+  }
+  .spots li:has(a:hover) {
+    z-index: 2;
+  }
+  .spots a:hover span {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+/* Time of day */
+.earth-bar .wrap {
+  display: grid;
+  gap: 0.75rem 2.5rem;
+  align-items: center;
+}
+.dial {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+}
+.dial output {
+  font-size: 1.5rem;
+  font-weight: 650;
+  font-stretch: 88%;
+  font-variant-numeric: tabular-nums;
+  margin-right: 0.3rem;
+}
+.dial input {
+  flex: 1 1 14rem;
+  height: 2.75rem;
+  margin: 0;
+  background: none;
+  appearance: none;
+  cursor: grab;
+}
+.dial input::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(
+    90deg,
+    #0b1a22,
+    #0b1a22 22%,
+    #f4a261 33%,
+    #8ed0dc 42%,
+    #8ed0dc 58%,
+    #f4a261 68%,
+    #0b1a22 80%
+  );
+}
+.dial input::-moz-range-track {
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(
+    90deg,
+    #0b1a22,
+    #0b1a22 22%,
+    #f4a261 33%,
+    #8ed0dc 42%,
+    #8ed0dc 58%,
+    #f4a261 68%,
+    #0b1a22 80%
+  );
+}
+.dial input::-webkit-slider-thumb {
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-top: -10px;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: #ffd230;
+  appearance: none;
+}
+.dial input::-moz-range-thumb {
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: #ffd230;
+}
+.dial button {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid #fff;
+  border-radius: 4px;
+  background: none;
+}
+.house-note {
+  margin: 0;
+  line-height: 1.4;
+}
+.house-note small {
+  color: #c4d6db;
+  font-size: 0.875rem;
+}
+.caption {
+  margin: 0;
+  color: #fff;
+}
+@media (hover: hover) {
+  .caption {
+    display: none;
+  }
+}
+@media (min-width: 62rem) {
+  .hero {
+    --house: min(66vw, 1240px, 118svh);
+    min-height: min(100svh, 72rem);
+  }
+  .hero-text {
+    padding-top: 11rem;
+  }
+  .hero-text h1 {
+    max-width: 11ch;
+    font-size: clamp(2.75rem, 4.6vw, 4.5rem);
+  }
+  .hero-text p {
+    max-width: min(25rem, 27vw);
+  }
+  .hero-text {
+    position: absolute;
+    inset-inline: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .hero-text > * {
+    pointer-events: auto;
+  }
+  .house-pan {
+    width: var(--house);
+    margin: auto max(0.5rem, (100vw - 82rem) / 2) 0 auto;
+    padding-top: 4rem;
+  }
+  .earth-bar .wrap {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 61.99rem) {
+  .hero {
+    --house: max(100vw, 46rem);
+  }
+  .hero-text {
+    padding-top: 8rem;
+  }
+  .hero-text p {
+    max-width: 34rem;
+  }
+  /* The ground is the background of the scroller, not part of the scene: it has no end, even when iOS bounces */
+  .house-pan {
+    height: calc(var(--house) * 0.628);
+    overflow: auto hidden;
+    overscroll-behavior-x: none;
+    scrollbar-width: none;
+    margin-top: -1.5rem;
+    background: linear-gradient(
+      #0000 calc(var(--house) * 0.5625),
+      var(--grass) 0 calc(var(--house) * 0.57396),
+      var(--soil) 0
+    );
+  }
+  /* A smaller water tank, so there is less empty earth below the house */
+  .tank {
+    transform: scale(0.6);
+    transform-origin: 206px 541px;
+  }
+  .spots [data-id='tank'] {
+    left: 18.8% !important;
+    top: 89.3% !important;
+  }
+  .earth-bar {
+    padding-top: 0.5rem;
+  }
+  .house::before {
+    content: none;
+  }
+}
+
+/* The 404 page: always night, and the car is gone */
+.is-away {
+  --sky-a: #0a1821;
+  --sky-b: #1c3e4c;
+  --n: 1;
+}
+.is-away :is(.car, .cable) {
+  display: none;
+}
+@media (max-width: 61.99rem) {
+  .is-away .house-pan {
+    margin-top: 1.5rem;
+  }
+}
+
+/* --- Workbench ------------------------------------------------------------------------ */
+.bench {
+  display: grid;
+  gap: 2rem 3rem;
+  margin: 0;
+  list-style: none;
+}
+.bench p {
+  max-width: 34rem;
+  margin: 0.5rem 0 0;
+}
+@media (min-width: 56rem) {
+  .bench {
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+  }
+}
+
+/* --- Start here, popular, contact ----------------------------------------------------------------- */
+.chart {
+  margin: 0;
+  counter-reset: rank;
+  list-style: none;
+}
+.chart li {
+  counter-increment: rank;
+  border-top: 1px solid var(--line);
+}
+.chart a {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  padding: 0.85rem 0;
+  color: inherit;
+  font-size: 1.125rem;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.chart a:hover {
+  text-decoration: underline;
+}
+.chart a::before {
+  content: counter(rank);
+  color: var(--accent);
+  font-weight: 650;
+}
+.chart small {
+  display: block;
+  color: var(--muted);
+  font-size: 1rem;
+}
+.face {
+  width: 8rem;
+  height: 8rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.sienna p {
+  font-size: 1.125rem;
+}
+.sienna form {
+  display: grid;
+  gap: 1.1rem 1.25rem;
+}
+.sienna form p {
+  margin: 0;
+  font-size: 1rem;
+}
+.sienna label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+}
+.sienna :is(input, textarea) {
+  display: block;
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid #14282f;
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--ink);
+  resize: vertical;
+}
+.sienna :is(input, textarea):focus-visible {
+  outline-color: #14282f;
+}
+@media (min-width: 40rem) {
+  .sienna form {
+    grid-template-columns: 1fr 1fr;
+  }
+  .sienna .full {
+    grid-column: 1 / -1;
+  }
+}

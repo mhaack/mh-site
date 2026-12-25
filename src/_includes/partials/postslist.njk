@@ -1,62 +1,32 @@
-<ul class="grid group gap-8 mx-auto md:grid-cols-3 lg:max-w-none">
-  {% for post in postslist %}
-
-  {%- if displayyears %}
-  {%- set previousyear = currentyear %}
-  {%- set currentyear = (post.data.modified or post.date) | year %}
-  {%- if currentyear != year and ignoreYear != "true" %}
-  <li class="md:col-span-3 flex justify-between border-dotted border-b-2 border-mountain-900 mt-6 mb-2 pb-2 items-baseline text-mountain-900" id="{{ currentyear }}">
-    <h2 class="text-5xl font-semibold">{{ currentyear }}</h2>
-    <span class="text-xl">×{{ postslist | postCountForYear(currentyear) }}</span>
-  </li>
-  {%- set year = currentyear %}
-  {%- endif -%}
+{#-
+  postslist: posts to show
+  postteaser: first post large | displayyears: group by year | showstats: 'allTime', 'last12Months' or true
+-#}
+<ul class="posts{% if postteaser %} has-lead{% endif %}">
+  {%- for post in postslist %}
+  {%- set updated = post.data.modified or post.date %}
+  {%- if displayyears and (updated | year) != currentyear %}
+  {%- set currentyear = updated | year %}
+  <li class="year" id="y{{ currentyear }}"><h2>{{ currentyear }}</h2><span>{% set n = postslist | postCountForYear(currentyear) %}{{ n }} {{ 'post' if n == 1 else 'posts' }}</span></li>
   {%- endif %}
-
-  <li class="{% if loop.index == 1 and postteaser %}md:col-span-3{% endif %} bg-white flex flex-col overflow-hidden shadow-lg shadow-gray-600 duration-300 hover:shadow-2xl hover:shadow-gray-700">
-    <a href="{{ post.url | url }}" class="no-underline">
-      {% if post.data.images.feature -%}
-      <div class="shrink-0">
-        {%- if loop.index == 1 and postteaser -%}
-        {% set imageclasses = 'object-cover w-full h-64 md:h-96 not-prose' %}
-        {%- else -%}
-        {% set imageclasses = 'object-cover w-full h-48 not-prose' %}
+  <li>
+    <a href="{{ post.url }}">
+      {%- if post.data.images.feature %}
+      <img src="{{ post.data.images.feature }}" alt="" loading="lazy" decoding="async" sizes="auto, (min-width: 60rem) {{ '50vw' if postteaser and loop.first else '25rem' }}, 100vw" style="view-transition-name:img-{{ post.url | replace('/', '') }}">
+      {%- endif %}
+      <h3>{{ post.data.title }}</h3>
+      <p>{{ post.data.description }}</p>
+      <small>
+        <time datetime="{{ updated | toIsoString }}">{{ updated | readableDate }}</time>
+        <span>{{ post.templateContent | readingTime }} read</span>
+        {%- if showstats %}
+        {%- set stats = post | pageStats(analytics, showstats) | first %}
+        {%- if stats.pageviews > 100 %}
+        <span>{{ stats.pageviews.toLocaleString("en") }} views</span>
         {%- endif %}
-        <img src="{{post.data.images.feature}}" alt="{{post.data.title}}" loading="lazy" decoding="async" class="{{imageclasses}}">
-      </div>
-      {% endif -%}
-      <div class="flex flex-col justify-between flex-1 px-4 md:px-6 pb-2">
-        <div class="flex-1">
-          <div class="flex text-sm justify-between text-blue-dianne-700 my-4 whitespace-nowrap overflow-hidden">
-            <span>
-              {%- if post.data.modified %}
-              <time datetime="{{ post.data.modified | toIsoString }}">
-                {{ post.data.modified | readableDate }}
-              </time>
-              {%- else %}
-              <time datetime="{{ post.date | toIsoString }}">
-                {{ post.date | readableDate }}
-              </time>
-              {%- endif %}
-              <span class="mx-1">·</span>
-              <span>{{ post.rawInput | readingTime }} read</span>
-            </span>
-            {%- if showstats %}
-              {%- set stats = post | pageStats(analytics, showstats) | first -%}
-              {%- if stats.pageviews > 100 %}
-              <span class="mr-1">{{ stats.pageviews }} views</span>
-              {%- else %}
-              <span class="mr-1">&lt; 100 views</span>
-              {%- endif %}
-            {%- endif %}
-          </div>
-          <h3 class="font-semibold">{{ post.data.title }}</h3>
-          <div class="my-2 text-base text-gray-800">
-            {{ post.data.description }}
-          </div>
-        </div>
-      </div>
+        {%- endif %}
+      </small>
     </a>
   </li>
-{% endfor %}
+  {%- endfor %}
 </ul>

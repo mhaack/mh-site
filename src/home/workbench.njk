@@ -1,0 +1,17 @@
+---
+order: 3
+band: tint
+sitemap:
+ ignore: true
+---
+{%- if workbench.items.length %}
+<div class="wrap">
+  <header class="band-head"><h2>On the workbench</h2><span>Updated {{ workbench.updated }}</span></header>
+  <ul class="bench">
+    {%- for item in workbench.items %}
+    <li><h3>{% if item.url %}<a href="{{ item.url }}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}</h3>
+      <p>{{ item.text }}</p></li>
+    {%- endfor %}
+  </ul>
+</div>
+{%- endif %}

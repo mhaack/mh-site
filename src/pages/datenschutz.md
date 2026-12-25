@@ -1,6 +1,7 @@
 ---
 permalink: /datenschutz/
 layout: page
+pageLang: de
 title: Datenschutzerklärung
 eleventyExcludeFromCollections: true
 ---

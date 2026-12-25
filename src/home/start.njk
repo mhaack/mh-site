@@ -1,0 +1,17 @@
+---
+order: 4
+band: plain
+sitemap:
+ ignore: true
+---
+<div class="wrap split">
+  <div>
+    <h2>New to Home Assistant? Start here</h2>
+    <p>Five posts, in the order I would read them.</p>
+  </div>
+  <ol class="chart">
+    {%- for step in start %}
+    <li><a href="{{ step.url }}"><span>{{ step.title }}<small>{{ step.text }}</small></span></a></li>
+    {%- endfor %}
+  </ol>
+</div>

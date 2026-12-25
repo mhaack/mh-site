@@ -1,0 +1,126 @@
+/* Multi-image layouts produced by the markdown bento plugin */
+.image-row,
+.image-bento {
+  display: grid;
+  gap: 0.5rem;
+  margin: 2rem 0;
+}
+.lightbox-link {
+  display: block;
+  overflow: hidden;
+  border-radius: 4px;
+  cursor: zoom-in;
+}
+.prose .lightbox-link :is(picture, img) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  margin: 0;
+  object-fit: cover;
+  transition: scale 0.3s;
+}
+.lightbox-link:hover img {
+  scale: 1.03;
+}
+.image-row {
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 16rem;
+}
+.image-bento {
+  grid-auto-rows: 14rem;
+}
+.image-bento--3 {
+  grid-template: repeat(2, 14rem) / 2fr 1fr;
+}
+.image-bento--3 > :first-child {
+  grid-row: span 2;
+}
+.image-bento--4 {
+  grid-template-columns: repeat(2, 1fr);
+}
+.image-bento--5 {
+  grid-template-columns: repeat(6, 1fr);
+}
+.image-bento--5 > * {
+  grid-column: span 2;
+}
+.image-bento--5 > :nth-child(-n + 2) {
+  grid-column: span 3;
+}
+.image-bento--6 {
+  grid-template-columns: repeat(3, 1fr);
+}
+/* 7+: dense auto-flow, every 5th tile gets a 2x2 emphasis */
+.image-bento--many {
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-flow: dense;
+}
+.image-bento--many > :nth-child(5n + 1) {
+  grid-area: span 2 / span 2;
+}
+/* ...and the last row is filled up */
+.image-bento--many > :nth-child(7):last-child {
+  grid-area: span 2 / span 2;
+}
+.image-bento--many > :nth-child(7):nth-last-child(2),
+.image-bento--many > :nth-child(8):last-child {
+  grid-row: span 2;
+}
+.image-bento--many > :nth-child(9):last-child {
+  grid-column: span 2;
+}
+@media (max-width: 40rem) {
+  .image-bento,
+  .image-row {
+    grid-template: none / 1fr 1fr;
+    grid-auto-rows: 10rem;
+  }
+  .image-bento > * {
+    grid-area: auto !important;
+  }
+}
+
+.lightbox {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: rgb(8 20 26 / 0.94);
+  color: #fff;
+}
+.lightbox[open] {
+  display: grid;
+  place-items: center;
+}
+.lightbox img {
+  max-width: 94vw;
+  max-height: 88svh;
+}
+.lightbox-count {
+  position: absolute;
+  bottom: 0.75rem;
+  margin: 0;
+}
+.lightbox button {
+  position: absolute;
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 0;
+  border-radius: 4px;
+  background: rgb(8 20 26 / 0.6);
+  font-size: 2.25rem;
+  line-height: 1;
+}
+.lightbox [data-step='-1'] {
+  left: 0.5rem;
+}
+.lightbox [data-step='1'] {
+  right: 0.5rem;
+}
+.lightbox-close {
+  top: 0.5rem;
+  right: 0.5rem;
+}
