@@ -34,12 +34,14 @@
   <path class="post" d="M202 526h8v14h-8zM198 523h16v4h-16z"/>
 
   <!-- cistern with ultrasonic sensor -->
+  <g class="tank">
   <path class="concrete" d="M140 548h48v14l30 14v54a10 10 0 0 1-10 10h-88a10 10 0 0 1-10-10v-54l30-14z"/>
   <path fill="#13262d" d="M150 556h28v12l32 14v46a6 6 0 0 1-6 6h-80a6 6 0 0 1-6-6v-46l32-14z"/>
   <g clip-path="url(#c-tank)"><path class="water" fill="url(#g-water)" d="M90 600q12-5 24 0t24 0 24 0 24 0 24 0 24 0 24 0v40H90z"/></g>
   <path class="stone" d="M134 541h60v9h-60z"/>
   <path fill="#75e0aa" d="M159 556h10v7h-10z"/><path class="ping" fill="none" stroke="#75e0aa" stroke-width="1.6" d="M158 570q6 4 12 0M155 577q9 6 18 0M152 584q12 8 24 0"/>
   <path fill="none" stroke="#4cb2c4" stroke-width="3" d="M196 620V566q0-12 8-12h2V540"/>
+  </g>
 
   <!-- chimney & dish -->
   <path fill="#7a3422" d="M352 84h28v60h-28z"/><path fill="#a3472f" d="M352 84h12v60h-12z"/><path class="wall-d" d="M347 78h38v8h-38z"/>

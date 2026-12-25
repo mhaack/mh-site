@@ -167,13 +167,14 @@ body:has(.hero.is-dark) .site-head {
 }
 .hero {
   --soil: #264653;
+  --grass: color-mix(in srgb, #14493a var(--night), #3d9a70);
 }
 /* The ground runs on to both edges of the screen */
 .house::before {
   content: '';
   position: absolute;
   inset: 84.375% -100vw 0;
-  border-top: calc(var(--house) * 0.01146) solid color-mix(in srgb, #14493a var(--night), #3d9a70);
+  border-top: calc(var(--house) * 0.01146) solid var(--grass);
   background: var(--soil);
 }
 .house-art {
@@ -184,7 +185,7 @@ body:has(.hero.is-dark) .site-head {
   fill: var(--soil);
 }
 .grass {
-  fill: color-mix(in srgb, #14493a var(--night), #3d9a70);
+  fill: var(--grass);
 }
 .stone {
   fill: color-mix(in srgb, #6b7d84 var(--night), #cfd8da);
@@ -609,13 +610,33 @@ body:has(.hero.is-dark) .site-head {
   .hero-text p {
     max-width: 34rem;
   }
+  /* The ground is the background of the scroller, not part of the scene: it has no end, even when iOS bounces */
   .house-pan {
-    overflow-x: auto;
+    height: calc(var(--house) * 0.628);
+    overflow: auto hidden;
+    overscroll-behavior-x: none;
     scrollbar-width: none;
     margin-top: -1.5rem;
+    background: linear-gradient(
+      #0000 calc(var(--house) * 0.5625),
+      var(--grass) 0 calc(var(--house) * 0.57396),
+      var(--soil) 0
+    );
+  }
+  /* A smaller water tank, so there is less empty earth below the house */
+  .tank {
+    transform: scale(0.6);
+    transform-origin: 206px 541px;
+  }
+  .spots [data-id='tank'] {
+    left: 18.8% !important;
+    top: 89.3% !important;
+  }
+  .earth-bar {
+    padding-top: 0.5rem;
   }
   .house::before {
-    inset-inline: 0;
+    content: none;
   }
 }
 
