@@ -6,7 +6,7 @@ import { postCountForYear } from '../src/_config/filters/postCount.js';
 import { relatedPosts } from '../src/_config/filters/relatedPosts.js';
 import { postSchema } from '../src/_config/filters/structuredData.js';
 import { githubBadge, renderVideos } from '../src/_config/plugins/embeds.js';
-import { markdownLib } from '../src/_config/plugins/markdown.js';
+import { markdownLib, slugify } from '../src/_config/plugins/markdown.js';
 import { prepare, query } from '../src/_js/search-core.js';
 
 test('headings come out as plain text, without the anchor', () => {
@@ -103,4 +103,13 @@ test('feed content has no heading anchors', () => {
   const html = withoutHeadingAnchors(markdownLib.render('## Kitchen\n\n[Link](/a/)'));
   assert.match(html, /<h2[^>]*>Kitchen<\/h2>/);
   assert.ok(html.includes('<a href="/a/">Link</a>'));
+});
+
+test('heading ids contain only letters, digits and dashes', () => {
+  assert.equal(slugify('Step 1: Prepare Your Reolink Camera'), 'step-1-prepare-your-reolink-camera');
+  assert.equal(slugify('What’s Next?'), 'whats-next');
+  assert.equal(slugify('Arlo & Home Assistant'), 'arlo-home-assistant');
+  assert.equal(slugify('Café für Verstöße'), 'cafe-fuer-verstoesse');
+  assert.equal(slugify('???'), 'section');
+  assert.match(markdownLib.render('## Why?\n\n## Why!'), /id="why"[\s\S]*id="why-1"/);
 });

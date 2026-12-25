@@ -96,7 +96,7 @@ $$('[data-video]').forEach((link) =>
 // --- Table of contents: mark the section being read ----------------------------
 const toc = document.querySelector('.toc');
 if (toc) {
-  const links = new Map($$('a', toc).map((link) => [decodeURIComponent(link.hash.slice(1)), link]));
+  const links = new Map($$('a', toc).map((link) => [link.hash.slice(1), link]));
   const targets = [...links.keys()].map((id) => document.getElementById(id)).filter(Boolean);
   let queued = false;
   const mark = () => {

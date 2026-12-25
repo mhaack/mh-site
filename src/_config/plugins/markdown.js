@@ -5,6 +5,19 @@ import markdownItLinkAttributes from 'markdown-it-link-attributes';
 import { full as markdownItEmoji } from 'markdown-it-emoji';
 import markdownitAbbr from 'markdown-it-abbr';
 
+const umlauts = { ä: 'ae', ö: 'oe', ü: 'ue', ß: 'ss' };
+
+/** Heading ids: only a-z, 0-9 and "-", so they need no encoding in links. */
+export const slugify = (text) =>
+  text
+    .normalize('NFC')
+    .toLowerCase()
+    .replace(/[äöüß]/g, (char) => umlauts[char])
+    .normalize('NFD')
+    .replace(/[^a-z0-9\s-]/g, '')
+    .replace(/[\s-]+/g, '-')
+    .replace(/^-|-$/g, '') || 'section';
+
 export const markdownLib = markdownIt({
   html: true,
   breaks: true,
@@ -17,6 +30,7 @@ export const markdownLib = markdownIt({
   .use((md) => md.linkify.set({ fuzzyLink: true }))
   .use(markdownItAttrs)
   .use(markdownItAnchor, {
+    slugify,
     tabIndex: false,
     level: [2, 3],
     permalink: markdownItAnchor.permalink.linkInsideHeader({
