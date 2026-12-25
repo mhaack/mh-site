@@ -2,7 +2,8 @@ const fold = (text) =>
   String(text || '')
     .toLowerCase()
     .normalize('NFD')
-    .replace(/\p{Diacritic}/gu, '');
+    .replace(/\p{Diacritic}/gu, '')
+    .replace(/[‘’]/g, "'");
 
 /** Adds the folded fields used for matching. */
 export const prepare = (entries) =>

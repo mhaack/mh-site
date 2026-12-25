@@ -1,7 +1,7 @@
 import { toISOString, formatDate, readableDate, year } from './filters/dates.js';
 import { head } from './filters/collectionHead.js';
 import { category } from './filters/collectionCategory.js';
-import { headings } from './filters/headings.js';
+import { headings, withoutHeadingAnchors } from './filters/headings.js';
 import { pageTags } from './filters/pageTags.js';
 import { plainMarkdown } from './filters/plainMarkdown.js';
 import { postCountForYear } from './filters/postCount.js';
@@ -29,6 +29,7 @@ export default {
   byUrl,
   category,
   headings,
+  withoutHeadingAnchors,
   pageTags,
   plainMarkdown,
   postCountForYear,

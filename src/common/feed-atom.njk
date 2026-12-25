@@ -21,7 +21,7 @@ eleventyExcludeFromCollections: true
     <link href="{{ absolutePostUrl }}"/>
     <updated>{{ (post.data.modified or post.date) | dateToRfc3339 }}</updated>
     <id>{{ absolutePostUrl }}</id>
-    <content type="html">{{ post.templateContent | transformWithHtmlBase(absolutePostUrl, post.url) }}</content>
+    <content type="html">{{ post.templateContent | withoutHeadingAnchors | transformWithHtmlBase(absolutePostUrl, post.url) }}</content>
   </entry>
   {%- endfor %}
 </feed>

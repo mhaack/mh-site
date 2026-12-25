@@ -25,16 +25,28 @@ syncSwitch();
 
 // --- Search -----------------------------------------------------------------
 let search;
+// A failed load is forgotten, so the next click tries again
+const loadSearch = () =>
+  (search ??= import('./search.js').catch((error) => {
+    search = undefined;
+    throw error;
+  }));
 const openSearch = async () => {
-  search ??= import('./search.js');
-  (await search).open({ toggleTheme });
+  let module;
+  try {
+    module = await loadSearch();
+  } catch {
+    location.href = '/archive/';
+    return;
+  }
+  module.open({ toggleTheme });
 };
 $$('[data-search]').forEach((element) => {
   element.addEventListener('click', (event) => {
     event.preventDefault();
     openSearch();
   });
-  element.addEventListener('pointerenter', () => (search ??= import('./search.js')), { once: true });
+  element.addEventListener('pointerenter', () => loadSearch().catch(() => {}), { once: true });
 });
 document.addEventListener('keydown', (event) => {
   const typing = event.target.closest?.('input, textarea, select, [contenteditable]');
@@ -103,7 +115,15 @@ document.addEventListener('click', async (event) => {
   const link = event.target.closest('a.lightbox-link');
   if (!link) return;
   event.preventDefault();
-  (await import('./lightbox.js')).open(link);
+  let module;
+  try {
+    module = await import('./lightbox.js');
+  } catch {
+    // Without the viewer, show the image on its own
+    location.href = link.querySelector('img').currentSrc;
+    return;
+  }
+  module.open(link);
 });
 
 // --- <is-land> (score widgets): load it when the first one comes into view ------

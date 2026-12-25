@@ -20,7 +20,7 @@ eleventyExcludeFromCollections: true
 			"id": "{{ absolutePostUrl }}",
 			"url": "{{ absolutePostUrl }}",
 			"title": "{{ post.data.title }}",
-			"content_html": {% if post.templateContent %}{{ post.templateContent | transformWithHtmlBase(absolutePostUrl, post.url) | dump | safe }}{% else %}""{% endif %},
+			"content_html": {% if post.templateContent %}{{ post.templateContent | withoutHeadingAnchors | transformWithHtmlBase(absolutePostUrl, post.url) | dump | safe }}{% else %}""{% endif %},
 			"date_published": "{{ post.date | dateToRfc3339 }}"
 			{%- if post.data.modified %},
 			"date_modified": "{{ post.data.modified | dateToRfc3339 }}"

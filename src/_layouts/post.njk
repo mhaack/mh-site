@@ -65,7 +65,14 @@ layout: default
     {%- endif %}
   </footer>
 </article>
-{#- Collapse the table of contents where it sits above the text -#}
+{#- Collapse the table of contents where it sits above the text, open it again when it moves to the side -#}
 {%- if sections.length > 2 %}
-<script>matchMedia('(min-width: 68rem)').matches || document.querySelector('.toc details').removeAttribute('open')</script>
+<script>
+{
+  const wide = matchMedia('(min-width: 68rem)');
+  const details = document.querySelector('.toc details');
+  details.open = wide.matches;
+  wide.addEventListener('change', () => { if (wide.matches) details.open = true; });
+}
+</script>
 {%- endif %}

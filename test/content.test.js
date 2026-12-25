@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { headings } from '../src/_config/filters/headings.js';
+import { headings, withoutHeadingAnchors } from '../src/_config/filters/headings.js';
 import { plainMarkdown } from '../src/_config/filters/plainMarkdown.js';
 import { postCountForYear } from '../src/_config/filters/postCount.js';
 import { relatedPosts } from '../src/_config/filters/relatedPosts.js';
@@ -91,4 +91,16 @@ test('search needs every word, ranks titles first and finds sections', () => {
   assert.equal(query(entries, 'zigbee battery').length, 1);
   assert.deepEqual(query(entries, 'battery')[0].heading, ['battery', 'Battery life']);
   assert.equal(query(entries, 'zigbee toaster').length, 0);
+});
+
+test('search treats straight and curly apostrophes the same', () => {
+  const entries = prepare([{ url: '/a/', title: "Mia's Dino Facts", tags: [], headings: [['next', 'What’s Next']] }]);
+  assert.equal(query(entries, 'mia’s').length, 1);
+  assert.deepEqual(query(entries, "what's next")[0].heading, ['next', 'What’s Next']);
+});
+
+test('feed content has no heading anchors', () => {
+  const html = withoutHeadingAnchors(markdownLib.render('## Kitchen\n\n[Link](/a/)'));
+  assert.match(html, /<h2[^>]*>Kitchen<\/h2>/);
+  assert.ok(html.includes('<a href="/a/">Link</a>'));
 });
