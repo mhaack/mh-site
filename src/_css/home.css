@@ -555,8 +555,9 @@ body:has(.hero.is-dark) .site-head {
   line-height: 1.4;
 }
 .house-note small {
+  display: block;
   color: #c4d6db;
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
 }
 .caption {
   margin: 0;
@@ -596,8 +597,25 @@ body:has(.hero.is-dark) .site-head {
     margin: auto max(0.5rem, (100vw - 82rem) / 2) 0 auto;
     padding-top: 4rem;
   }
-  .earth-bar .wrap {
-    grid-template-columns: 1fr 1fr;
+  /* The slider sits in the exact center, the time and the button on either side */
+  .dial {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 36rem) 1fr;
+  }
+  .dial label {
+    justify-self: end;
+  }
+  .dial button {
+    justify-self: start;
+  }
+  .house-note {
+    min-height: 2.75rem;
+    text-align: center;
+  }
+  /* Keeps its space, so the house does not jump when the measured value arrives */
+  .house-note[hidden] {
+    display: block;
+    visibility: hidden;
   }
 }
 @media (max-width: 61.99rem) {
