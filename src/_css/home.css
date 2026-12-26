@@ -555,7 +555,6 @@ body:has(.hero.is-dark) .site-head {
   line-height: 1.4;
 }
 .house-note small {
-  display: block;
   color: #c4d6db;
   font-size: 0.8125rem;
 }
