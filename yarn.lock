@@ -249,6 +249,16 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@envelop/instrumentation@npm:^1.0.0":
+  version: 1.0.1
+  resolution: "@envelop/instrumentation@npm:1.0.1"
+  dependencies:
+    "@whatwg-node/promise-helpers": ^1.2.1
+    tslib: ^2.5.0
+  checksum: 955102a66c656ab194f76233a26e64405b86b9d162a2ce6803d84b5d56d99133978da5210b6b7f3f7013eead0732d65ec5970c333954eca90718d62724041895
+  languageName: node
+  linkType: hard
+
 "@esbuild/aix-ppc64@npm:0.28.2":
   version: 0.28.2
   resolution: "@esbuild/aix-ppc64@npm:0.28.2"
@@ -428,6 +438,13 @@ __metadata:
   version: 0.28.2
   resolution: "@esbuild/win32-x64@npm:0.28.2"
   conditions: os=win32 & cpu=x64
+  languageName: node
+  linkType: hard
+
+"@fastify/busboy@npm:^3.1.1":
+  version: 3.2.7
+  resolution: "@fastify/busboy@npm:3.2.7"
+  checksum: 775d517189368909662de8d896d5a3701570da824cf6940710909abdf349ac81d53856242da7a1f520bccf580732b74524341df95d9f2f8caa1e34ddf5fa353e
   languageName: node
   linkType: hard
 
@@ -728,6 +745,179 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@napi-rs/keyring-darwin-arm64@npm:2.1.3":
+  version: 2.1.3
+  resolution: "@napi-rs/keyring-darwin-arm64@npm:2.1.3"
+  conditions: os=darwin & cpu=arm64
+  languageName: node
+  linkType: hard
+
+"@napi-rs/keyring-darwin-x64@npm:2.1.3":
+  version: 2.1.3
+  resolution: "@napi-rs/keyring-darwin-x64@npm:2.1.3"
+  conditions: os=darwin & cpu=x64
+  languageName: node
+  linkType: hard
+
+"@napi-rs/keyring-freebsd-x64@npm:2.1.3":
+  version: 2.1.3
+  resolution: "@napi-rs/keyring-freebsd-x64@npm:2.1.3"
+  conditions: os=freebsd & cpu=x64
+  languageName: node
+  linkType: hard
+
+"@napi-rs/keyring-linux-arm-gnueabihf@npm:2.1.3":
+  version: 2.1.3
+  resolution: "@napi-rs/keyring-linux-arm-gnueabihf@npm:2.1.3"
+  conditions: os=linux & cpu=arm
+  languageName: node
+  linkType: hard
+
+"@napi-rs/keyring-linux-arm64-gnu@npm:2.1.3":
+  version: 2.1.3
+  resolution: "@napi-rs/keyring-linux-arm64-gnu@npm:2.1.3"
+  conditions: os=linux & cpu=arm64 & libc=glibc
+  languageName: node
+  linkType: hard
+
+"@napi-rs/keyring-linux-arm64-musl@npm:2.1.3":
+  version: 2.1.3
+  resolution: "@napi-rs/keyring-linux-arm64-musl@npm:2.1.3"
+  conditions: os=linux & cpu=arm64 & libc=musl
+  languageName: node
+  linkType: hard
+
+"@napi-rs/keyring-linux-riscv64-gnu@npm:2.1.3":
+  version: 2.1.3
+  resolution: "@napi-rs/keyring-linux-riscv64-gnu@npm:2.1.3"
+  conditions: os=linux & cpu=riscv64 & libc=glibc
+  languageName: node
+  linkType: hard
+
+"@napi-rs/keyring-linux-x64-gnu@npm:2.1.3":
+  version: 2.1.3
+  resolution: "@napi-rs/keyring-linux-x64-gnu@npm:2.1.3"
+  conditions: os=linux & cpu=x64 & libc=glibc
+  languageName: node
+  linkType: hard
+
+"@napi-rs/keyring-linux-x64-musl@npm:2.1.3":
+  version: 2.1.3
+  resolution: "@napi-rs/keyring-linux-x64-musl@npm:2.1.3"
+  conditions: os=linux & cpu=x64 & libc=musl
+  languageName: node
+  linkType: hard
+
+"@napi-rs/keyring-win32-arm64-msvc@npm:2.1.3":
+  version: 2.1.3
+  resolution: "@napi-rs/keyring-win32-arm64-msvc@npm:2.1.3"
+  conditions: os=win32 & cpu=arm64
+  languageName: node
+  linkType: hard
+
+"@napi-rs/keyring-win32-ia32-msvc@npm:2.1.3":
+  version: 2.1.3
+  resolution: "@napi-rs/keyring-win32-ia32-msvc@npm:2.1.3"
+  conditions: os=win32 & cpu=ia32
+  languageName: node
+  linkType: hard
+
+"@napi-rs/keyring-win32-x64-msvc@npm:2.1.3":
+  version: 2.1.3
+  resolution: "@napi-rs/keyring-win32-x64-msvc@npm:2.1.3"
+  conditions: os=win32 & cpu=x64
+  languageName: node
+  linkType: hard
+
+"@napi-rs/keyring@npm:^2.1.2":
+  version: 2.1.3
+  resolution: "@napi-rs/keyring@npm:2.1.3"
+  dependencies:
+    "@napi-rs/keyring-darwin-arm64": 2.1.3
+    "@napi-rs/keyring-darwin-x64": 2.1.3
+    "@napi-rs/keyring-freebsd-x64": 2.1.3
+    "@napi-rs/keyring-linux-arm-gnueabihf": 2.1.3
+    "@napi-rs/keyring-linux-arm64-gnu": 2.1.3
+    "@napi-rs/keyring-linux-arm64-musl": 2.1.3
+    "@napi-rs/keyring-linux-riscv64-gnu": 2.1.3
+    "@napi-rs/keyring-linux-x64-gnu": 2.1.3
+    "@napi-rs/keyring-linux-x64-musl": 2.1.3
+    "@napi-rs/keyring-win32-arm64-msvc": 2.1.3
+    "@napi-rs/keyring-win32-ia32-msvc": 2.1.3
+    "@napi-rs/keyring-win32-x64-msvc": 2.1.3
+  dependenciesMeta:
+    "@napi-rs/keyring-darwin-arm64":
+      optional: true
+    "@napi-rs/keyring-darwin-x64":
+      optional: true
+    "@napi-rs/keyring-freebsd-x64":
+      optional: true
+    "@napi-rs/keyring-linux-arm-gnueabihf":
+      optional: true
+    "@napi-rs/keyring-linux-arm64-gnu":
+      optional: true
+    "@napi-rs/keyring-linux-arm64-musl":
+      optional: true
+    "@napi-rs/keyring-linux-riscv64-gnu":
+      optional: true
+    "@napi-rs/keyring-linux-x64-gnu":
+      optional: true
+    "@napi-rs/keyring-linux-x64-musl":
+      optional: true
+    "@napi-rs/keyring-win32-arm64-msvc":
+      optional: true
+    "@napi-rs/keyring-win32-ia32-msvc":
+      optional: true
+    "@napi-rs/keyring-win32-x64-msvc":
+      optional: true
+  checksum: 28cd2d910ef7b4a0baf54bee982e19f147be42584537c2a98d10f1d9c39c683ce854428a5c5ed194acddb6c647697ee4cc948b4fdcc763a007084f42f3593739
+  languageName: node
+  linkType: hard
+
+"@netlify/blobs@npm:^11.1.15":
+  version: 11.1.15
+  resolution: "@netlify/blobs@npm:11.1.15"
+  dependencies:
+    "@netlify/dev-utils": 6.1.3
+    "@netlify/otel": ^7.0.11
+    "@netlify/runtime-utils": 3.2.1
+  checksum: 44049be94c6ba1a6de60de4f499fb7ccb141f89941a625e943c1baa3780a0212cefb61ae1cb9553c4a48f0cf707d7d4d0ba278ac85b53e58b19eb503ec6be0db
+  languageName: node
+  linkType: hard
+
+"@netlify/dev-utils@npm:6.1.3":
+  version: 6.1.3
+  resolution: "@netlify/dev-utils@npm:6.1.3"
+  dependencies:
+    "@napi-rs/keyring": ^2.1.2
+    "@whatwg-node/server": ^0.11.0
+    ansis: ^4.1.0
+    atomically: ^2.0.3
+    chokidar: ^5.0.0
+    decache: ^4.6.2
+    dettle: ^1.0.5
+    dot-prop: 9.0.0
+    empathic: ^2.0.0
+    env-paths: ^3.0.0
+    parse-gitignore: ^2.0.0
+    semver: ^7.7.2
+  checksum: d6b7745a2986478c103399c118d6b1547aeb55fb06809110bff27e513c875fb2f3dcd0a5261a0e23446b3559963cc9841091bbcea17ff731a64b19ee4e3ddcf8
+  languageName: node
+  linkType: hard
+
+"@netlify/otel@npm:^7.0.11":
+  version: 7.0.11
+  resolution: "@netlify/otel@npm:7.0.11"
+  dependencies:
+    "@opentelemetry/api": 1.9.1
+    "@opentelemetry/core": 2.12.0
+    "@opentelemetry/instrumentation": ^0.223.0
+    "@opentelemetry/resources": 2.12.0
+    "@opentelemetry/sdk-trace-node": 2.12.0
+  checksum: 1eba63e4ad5d14c9b06542d7ca180acde40d0e352c9330343e93e8c1520dff9403d2261e26f3c93240adee9bfee553e389b38b270d03ababce8f0b565daf78da
+  languageName: node
+  linkType: hard
+
 "@netlify/plugin-lighthouse@npm:^6.0.4":
   version: 6.0.4
   resolution: "@netlify/plugin-lighthouse@npm:6.0.4"
@@ -741,6 +931,128 @@ __metadata:
     lighthouse: ^9.6.3
     puppeteer: 24.8.2
   checksum: 841ec43c42f63af1575b47215b7badf0d502272d07a95ae81c927578d455f072bb726dbf5f5c7409d38e2e3936c3b3f55425f8faeb8e6035536d4ffe3007ab79
+  languageName: node
+  linkType: hard
+
+"@netlify/runtime-utils@npm:3.2.1":
+  version: 3.2.1
+  resolution: "@netlify/runtime-utils@npm:3.2.1"
+  checksum: 472dde4aa21f0c4f8bd0784846c822507ab40499e20fcaa56cd8ed4d90b7dbea180d49167328b59031ca9fba4b3f00ec03d5e13cf22668bca4d060394835e363
+  languageName: node
+  linkType: hard
+
+"@opentelemetry/api-logs@npm:0.223.3":
+  version: 0.223.3
+  resolution: "@opentelemetry/api-logs@npm:0.223.3"
+  dependencies:
+    "@opentelemetry/api": ^1.3.0
+  checksum: dd0c051c9cffe2bfa7cf377113d77cfc3a50691b419509e7426ad51391418ffd99e6f5c6a1587ea568b02e09977e2ee8c400d2e0d93e92424e73fcde3e9ab1fc
+  languageName: node
+  linkType: hard
+
+"@opentelemetry/api@npm:1.9.1":
+  version: 1.9.1
+  resolution: "@opentelemetry/api@npm:1.9.1"
+  checksum: 2b16f28c422619263b126c3601e954c3b16013d13b2ea747d4e2f84199e1f7a5bf8372cb03c17fbff881fff5511fa107297afbb47f43e171170a2924d0103b4f
+  languageName: node
+  linkType: hard
+
+"@opentelemetry/api@npm:^1.3.0":
+  version: 1.10.0
+  resolution: "@opentelemetry/api@npm:1.10.0"
+  checksum: 3b392f91a4a7241f460109a1270c2fe56bad664770fe04f68ca18f3462fe94d5ba0940a93fd0f0383913870f0eb3fea30c8043c051be02daeea5366f9e6b20ee
+  languageName: node
+  linkType: hard
+
+"@opentelemetry/context-async-hooks@npm:2.12.0":
+  version: 2.12.0
+  resolution: "@opentelemetry/context-async-hooks@npm:2.12.0"
+  peerDependencies:
+    "@opentelemetry/api": ">=1.0.0 <1.10.0"
+  checksum: 4322c8487a4ea9667c5310e881205f12695d182033f03bb43de909545fc85e79718a3ef1f3da4e73488d0f81fcfd4fc79e128527e48fdcbadf65b8b25f864d0f
+  languageName: node
+  linkType: hard
+
+"@opentelemetry/core@npm:2.12.0":
+  version: 2.12.0
+  resolution: "@opentelemetry/core@npm:2.12.0"
+  dependencies:
+    "@opentelemetry/semantic-conventions": ^1.29.0
+  peerDependencies:
+    "@opentelemetry/api": ">=1.0.0 <1.10.0"
+  checksum: ac09ddc371fb931a704a79e1900c00a917bdd4778c672624952323b892890ab55d7f1457c94784ff4794778961e25ce1e1b170b994a1f1b5e021098503dfe34c
+  languageName: node
+  linkType: hard
+
+"@opentelemetry/instrumentation@npm:^0.223.0":
+  version: 0.223.3
+  resolution: "@opentelemetry/instrumentation@npm:0.223.3"
+  dependencies:
+    "@opentelemetry/api-logs": 0.223.3
+    import-in-the-middle: ^3.0.0
+    require-in-the-middle: ^8.0.0
+  peerDependencies:
+    "@opentelemetry/api": ^1.3.0
+  checksum: 0157ada61496891b269cd4c73b5deb98eef205ff2af64501d765b3de3906cb6ce6a18564e50e0242d8602c282225918d1544dffafc36593cf2e41f7a5ae6099f
+  languageName: node
+  linkType: hard
+
+"@opentelemetry/resources@npm:2.12.0":
+  version: 2.12.0
+  resolution: "@opentelemetry/resources@npm:2.12.0"
+  dependencies:
+    "@opentelemetry/core": 2.12.0
+    "@opentelemetry/semantic-conventions": ^1.29.0
+  peerDependencies:
+    "@opentelemetry/api": ">=1.3.0 <1.10.0"
+  checksum: b8af9c39f2fc1e48b9ed89b79a70bf5ee49c76ffeb4db7c507e3687711ec8e08c81dbc8f056a5034ce2e3b1e3a1836d0893ff7f0bb5c944ef89399cf56b2267e
+  languageName: node
+  linkType: hard
+
+"@opentelemetry/sdk-trace-base@npm:2.12.0":
+  version: 2.12.0
+  resolution: "@opentelemetry/sdk-trace-base@npm:2.12.0"
+  dependencies:
+    "@opentelemetry/core": 2.12.0
+    "@opentelemetry/resources": 2.12.0
+    "@opentelemetry/sdk-trace": 2.12.0
+    "@opentelemetry/semantic-conventions": ^1.29.0
+  peerDependencies:
+    "@opentelemetry/api": ">=1.3.0 <1.10.0"
+  checksum: 5db565566ef9d83cb924d1f9b4e7767020b31ddb94241ee1c79fd9c7274fb3448fc814136261bf1f936947c52884a4ca2447c24125deacb7ede6b866101b27f4
+  languageName: node
+  linkType: hard
+
+"@opentelemetry/sdk-trace-node@npm:2.12.0":
+  version: 2.12.0
+  resolution: "@opentelemetry/sdk-trace-node@npm:2.12.0"
+  dependencies:
+    "@opentelemetry/context-async-hooks": 2.12.0
+    "@opentelemetry/core": 2.12.0
+    "@opentelemetry/sdk-trace-base": 2.12.0
+  peerDependencies:
+    "@opentelemetry/api": ">=1.0.0 <1.10.0"
+  checksum: c85449b0b58860f4256e3513b1327526eb5dd2c126bfb0a3a4f5b3b49e8720d75262a490a745141012b3917fc7f4303786983adbb3c7f97ad36844c9438f303a
+  languageName: node
+  linkType: hard
+
+"@opentelemetry/sdk-trace@npm:2.12.0":
+  version: 2.12.0
+  resolution: "@opentelemetry/sdk-trace@npm:2.12.0"
+  dependencies:
+    "@opentelemetry/core": 2.12.0
+    "@opentelemetry/resources": 2.12.0
+    "@opentelemetry/semantic-conventions": ^1.29.0
+  peerDependencies:
+    "@opentelemetry/api": ">=1.3.0 <1.10.0"
+  checksum: dcd0923bae3dfe579b4a78a71bf7fda8debe60b10d3874a4995f57c692926f988452a95a6b2beef554575084457ff7c37556b4dc01a60ac243988df55d82b851
+  languageName: node
+  linkType: hard
+
+"@opentelemetry/semantic-conventions@npm:^1.29.0":
+  version: 1.45.0
+  resolution: "@opentelemetry/semantic-conventions@npm:1.45.0"
+  checksum: 7e0e16c5ee64902a73dadbe9294b2638083053bca897c4e0033ba257da7d6960b47c055814acb5428644a98d0448e6add6c7b6e172c61a15cb2b65cc54f7b346
   languageName: node
   linkType: hard
 
@@ -889,6 +1201,60 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@whatwg-node/disposablestack@npm:^0.0.6":
+  version: 0.0.6
+  resolution: "@whatwg-node/disposablestack@npm:0.0.6"
+  dependencies:
+    "@whatwg-node/promise-helpers": ^1.0.0
+    tslib: ^2.6.3
+  checksum: dae7f8f05b56409858156cdb092345ecefa170a899e27750e17f7800b9489021b4865f40b427fc7f5c979d668a8ffef5ac0adaa284e7f56222127bbe4ee9b114
+  languageName: node
+  linkType: hard
+
+"@whatwg-node/fetch@npm:^0.10.13":
+  version: 0.10.13
+  resolution: "@whatwg-node/fetch@npm:0.10.13"
+  dependencies:
+    "@whatwg-node/node-fetch": ^0.8.3
+    urlpattern-polyfill: ^10.0.0
+  checksum: 875e63f30caf73d1e7fffe8d13eafe34e9d09fc1b08e41a95b4b10b19f749476caa10a18c131a5ed0097cab6f8fab60e03bf1f57e65a4b3503beba7ee3a91b91
+  languageName: node
+  linkType: hard
+
+"@whatwg-node/node-fetch@npm:^0.8.3":
+  version: 0.8.7
+  resolution: "@whatwg-node/node-fetch@npm:0.8.7"
+  dependencies:
+    "@fastify/busboy": ^3.1.1
+    "@whatwg-node/disposablestack": ^0.0.6
+    "@whatwg-node/promise-helpers": ^1.3.2
+    tslib: ^2.6.3
+  checksum: adcbdc56f5ac9e09d76c2882c1a281b12467821b2ca664107db97e5e75d9689b36469f249ed08b898de513bf396f0cef86ee627d64dd337d7ab6b37da5ca3694
+  languageName: node
+  linkType: hard
+
+"@whatwg-node/promise-helpers@npm:^1.0.0, @whatwg-node/promise-helpers@npm:^1.2.1, @whatwg-node/promise-helpers@npm:^1.3.2":
+  version: 1.3.2
+  resolution: "@whatwg-node/promise-helpers@npm:1.3.2"
+  dependencies:
+    tslib: ^2.6.3
+  checksum: 62efb129a2c1f36ee3ea63cf65dbd517fab13e8dd6968e32a29219558a76a7725bbff646f4fc9fb80f793466659a8e6b9e70cf5de258ddaa60c5a7bd762630a4
+  languageName: node
+  linkType: hard
+
+"@whatwg-node/server@npm:^0.11.0":
+  version: 0.11.0
+  resolution: "@whatwg-node/server@npm:0.11.0"
+  dependencies:
+    "@envelop/instrumentation": ^1.0.0
+    "@whatwg-node/disposablestack": ^0.0.6
+    "@whatwg-node/fetch": ^0.10.13
+    "@whatwg-node/promise-helpers": ^1.3.2
+    tslib: ^2.6.3
+  checksum: f0aec5266d5d754a11d4abdab8e2b1c6c44029aaa8671f14b5fca3fcad2479a7cd5eef9c1a5003d678af9d0c1fd3b9bb6ce0a87f1ad370ddc5c985532eaf84d0
+  languageName: node
+  linkType: hard
+
 "a-sync-waterfall@npm:^1.0.0":
   version: 1.0.1
   resolution: "a-sync-waterfall@npm:1.0.1"
@@ -972,6 +1338,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"ansis@npm:^4.1.0":
+  version: 4.6.0
+  resolution: "ansis@npm:4.6.0"
+  checksum: 9ca36b0099e68d02942d17620d06479e234a8a62d121328a5fe028303405c3567d8c599037bea0f1f695a98c44e41ca213c497f80549d0633f0d623c70cdcaf0
+  languageName: node
+  linkType: hard
+
 "argparse@npm:^2.0.1":
   version: 2.0.1
   resolution: "argparse@npm:2.0.1"
@@ -1013,6 +1386,16 @@ __metadata:
   version: 0.4.0
   resolution: "asynckit@npm:0.4.0"
   checksum: 7b78c451df768adba04e2d02e63e2d0bf3b07adcd6e42b4cf665cb7ce899bedd344c69a1dcbce355b5f972d597b25aaa1c1742b52cffd9caccb22f348114f6be
+  languageName: node
+  linkType: hard
+
+"atomically@npm:^2.0.3":
+  version: 2.1.1
+  resolution: "atomically@npm:2.1.1"
+  dependencies:
+    stubborn-fs: ^2.0.0
+    when-exit: ^2.1.4
+  checksum: 60403f7a7ea6e24bcd23fb029e0f5a21500998ca80e14453d541508fb3c6784f8b53a56df8b23757f5bf770fc6fd9564bb0fe33aa57ef6670a278839ffc05e98
   languageName: node
   linkType: hard
 
@@ -1284,6 +1667,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"callsite@npm:^1.0.0":
+  version: 1.0.0
+  resolution: "callsite@npm:1.0.0"
+  checksum: 569686d622a288a4f0a827466c2f967b6d7a98f2ee1e6ada9dcf5a6802267a5e2a995d40f07113b5f95c7b2b2d5cbff4fdde590195f2a8bed24b829d048688f8
+  languageName: node
+  linkType: hard
+
 "callsites@npm:^3.0.0":
   version: 3.1.0
   resolution: "callsites@npm:3.1.0"
@@ -1317,6 +1707,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"chokidar@npm:^5.0.0":
+  version: 5.0.0
+  resolution: "chokidar@npm:5.0.0"
+  dependencies:
+    readdirp: ^5.0.0
+  checksum: 48c0d510d84c228acae24dcf4418d55193ae0fd6cf2d114a3cf893ea68cca95f1876e1b02353a275b0b0b5f933f7c5b5bf126063211c0c8c30b213dd03328897
+  languageName: node
+  linkType: hard
+
 "chownr@npm:^1.1.1":
   version: 1.1.4
   resolution: "chownr@npm:1.1.4"
@@ -1347,6 +1746,13 @@ __metadata:
   peerDependencies:
     devtools-protocol: "*"
   checksum: 2f9f84305cebc5cf8a3817e2c1f220814a9d5f994ea91a3d08c758b4a77d1ed73210722953e50b935a30893903ee984c5a664818094d8e046d8891bbe2b72805
+  languageName: node
+  linkType: hard
+
+"cjs-module-lexer@npm:^2.2.0":
+  version: 2.3.0
+  resolution: "cjs-module-lexer@npm:2.3.0"
+  checksum: 2c0b5c6ebfdc0e96103d03a2b9ea2b4172f197f46d43bf967292668e7bfe78b4a3c0bd603912fafdb124f6d38c5cdeb7b2a5008db0e04bc6a9656ccd08cc31b1
   languageName: node
   linkType: hard
 
@@ -1606,6 +2012,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"decache@npm:^4.6.2":
+  version: 4.6.2
+  resolution: "decache@npm:4.6.2"
+  dependencies:
+    callsite: ^1.0.0
+  checksum: e88d0c5b27266d3dcab96aed5c34c02551cea4b5ec4df452a07ea89b35426e63053ba5f07d6837ecb958f7ebfea5adaa12c353da7b2f242f89cdef1aa3ba30c2
+  languageName: node
+  linkType: hard
+
 "define-lazy-prop@npm:^2.0.0":
   version: 2.0.0
   resolution: "define-lazy-prop@npm:2.0.0"
@@ -1656,6 +2071,13 @@ __metadata:
   version: 2.1.2
   resolution: "detect-libc@npm:2.1.2"
   checksum: 471740d52365084c4b2ae359e507b863f2b1d79b08a92835ebdf701918e08fc9cfba175b3db28483ca33b155e1311a91d69dc42c6d192b476f41a9e1f094ce6a
+  languageName: node
+  linkType: hard
+
+"dettle@npm:^1.0.5":
+  version: 1.0.5
+  resolution: "dettle@npm:1.0.5"
+  checksum: 5a9d39495d9b3e178237fa40fe9fae3b744bec4fef1cc2f949cb34e9da225dd85a6b670309b878d1667b26706b0f99ff96fa7590eef6af524ed0fe2a73a4d396
   languageName: node
   linkType: hard
 
@@ -1721,6 +2143,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"dot-prop@npm:9.0.0":
+  version: 9.0.0
+  resolution: "dot-prop@npm:9.0.0"
+  dependencies:
+    type-fest: ^4.18.2
+  checksum: a53425ed992f136db3c591b06bcf94f46fed7136b81703121e446c961043684e8996b9ce8f87b24d2859d82c8b14c18c3b1905352bb3a1ccc5e373153f43bf48
+  languageName: node
+  linkType: hard
+
 "dot-prop@npm:^5.2.0":
   version: 5.3.0
   resolution: "dot-prop@npm:5.3.0"
@@ -1775,6 +2206,13 @@ __metadata:
   version: 8.0.0
   resolution: "emoji-regex@npm:8.0.0"
   checksum: d4c5c39d5a9868b5fa152f00cada8a936868fd3367f33f71be515ecee4c803132d11b31a6222b2571b1e5f7e13890156a94880345594d0ce7e3c9895f560f192
+  languageName: node
+  linkType: hard
+
+"empathic@npm:^2.0.0":
+  version: 2.1.0
+  resolution: "empathic@npm:2.1.0"
+  checksum: 8f90322f559a0097c4da7abd177131a2589334a9056e5af9b71c79861b76f4f5b7c8043f93ad6a88f1016b21ee683c0fe3be564b87c8db4bfa9ed360be962aac
   languageName: node
   linkType: hard
 
@@ -1853,6 +2291,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"env-paths@npm:^3.0.0":
+  version: 3.0.0
+  resolution: "env-paths@npm:3.0.0"
+  checksum: b2b0a0d0d9931a13d279c22ed94d78648a1cc5f408f05d47ff3e0c1616f0aa0c38fb33deec5e5be50497225d500607d57f9c8652c4d39c2f2b7608cd45768128
+  languageName: node
+  linkType: hard
+
 "errno@npm:^1.0.0":
   version: 1.0.0
   resolution: "errno@npm:1.0.0"
@@ -1884,6 +2329,13 @@ __metadata:
   version: 1.3.0
   resolution: "es-errors@npm:1.3.0"
   checksum: ec1414527a0ccacd7f15f4a3bc66e215f04f595ba23ca75cdae0927af099b5ec865f9f4d33e9d7e86f512f252876ac77d4281a7871531a50678132429b1271b5
+  languageName: node
+  linkType: hard
+
+"es-module-lexer@npm:^3.0.4":
+  version: 3.0.6
+  resolution: "es-module-lexer@npm:3.0.6"
+  checksum: 06c92df8f84610abe27c47445ee5c2c956aafc55a7d2b587ec958b4539a7ac0d264939553b7f58f3a11984bf4e7a022d4004584b49c7141b1c71dfa7bd0a3d42
   languageName: node
   linkType: hard
 
@@ -2544,6 +2996,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"import-in-the-middle@npm:^3.0.0":
+  version: 3.7.2
+  resolution: "import-in-the-middle@npm:3.7.2"
+  dependencies:
+    cjs-module-lexer: ^2.2.0
+    es-module-lexer: ^3.0.4
+    module-details-from-path: ^1.0.4
+  checksum: b63f6f686876949ee22a31df56c826168e243f0345470e97e2d01980cdacfc98312076b55aab8574df31dab18ac0c2e537d2d8612382bb91dcaf9a7f429f5d11
+  languageName: node
+  linkType: hard
+
 "imurmurhash@npm:^0.1.4":
   version: 0.1.4
   resolution: "imurmurhash@npm:0.1.4"
@@ -3073,6 +3536,7 @@ __metadata:
     "@11ty/eleventy-plugin-rss": ^3.1.0
     "@11ty/eleventy-plugin-syntaxhighlight": ^5.0.2
     "@11ty/is-land": ^5.3.0
+    "@netlify/blobs": ^11.1.15
     "@netlify/plugin-lighthouse": ^6.0.4
     dotenv: ^18.0.10
     esbuild: ^0.28.2
@@ -3175,6 +3639,13 @@ __metadata:
   version: 0.5.3
   resolution: "mkdirp-classic@npm:0.5.3"
   checksum: 3f4e088208270bbcc148d53b73e9a5bd9eef05ad2cbf3b3d0ff8795278d50dd1d11a8ef1875ff5aea3fa888931f95bfcb2ad5b7c1061cfefd6284d199e6776ac
+  languageName: node
+  linkType: hard
+
+"module-details-from-path@npm:^1.0.3, module-details-from-path@npm:^1.0.4":
+  version: 1.0.4
+  resolution: "module-details-from-path@npm:1.0.4"
+  checksum: 2ebfada5358492f6ab496b70f70a1042f2ee7a4c79d29467f59ed6704f741fb4461d7cecb5082144ed39a05fec4d19e9ff38b731c76228151be97227240a05b2
   languageName: node
   linkType: hard
 
@@ -3432,6 +3903,13 @@ __metadata:
   version: 1.0.1
   resolution: "parse-cache-control@npm:1.0.1"
   checksum: 5a70868792124eb07c2dd07a78fcb824102e972e908254e9e59ce59a4796c51705ff28196d2b20d3b7353d14e9f98e65ed0e4eda9be072cc99b5297dc0466fee
+  languageName: node
+  linkType: hard
+
+"parse-gitignore@npm:^2.0.0":
+  version: 2.0.0
+  resolution: "parse-gitignore@npm:2.0.0"
+  checksum: 81e2fc56aefe004bb1c2b70f69a4a599969c21d2e4ee66e1e9c7eb84ae30286a25cf84d3a3b09e8b1772fd0e2b028560d97998f2e2ad1c3eebb89f84cedf36ea
   languageName: node
   linkType: hard
 
@@ -3775,6 +4253,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"readdirp@npm:^5.0.0":
+  version: 5.1.1
+  resolution: "readdirp@npm:5.1.1"
+  checksum: 0444f42c718cb57833e91e69affe4ed376f1e2c53b20e469314e2b5b005eee022b409473de25603b7a6d5c2453bfa5db0f130ff3739213afdd17e4a312755188
+  languageName: node
+  linkType: hard
+
 "relateurl@npm:^0.2.7":
   version: 0.2.7
   resolution: "relateurl@npm:0.2.7"
@@ -3786,6 +4271,16 @@ __metadata:
   version: 2.1.1
   resolution: "require-directory@npm:2.1.1"
   checksum: fb47e70bf0001fdeabdc0429d431863e9475e7e43ea5f94ad86503d918423c1543361cc5166d713eaa7029dd7a3d34775af04764bebff99ef413111a5af18c80
+  languageName: node
+  linkType: hard
+
+"require-in-the-middle@npm:^8.0.0":
+  version: 8.0.1
+  resolution: "require-in-the-middle@npm:8.0.1"
+  dependencies:
+    debug: ^4.3.5
+    module-details-from-path: ^1.0.3
+  checksum: 0de06b99a7e57bdf45b226e41f5c617bbf529a9c845b704e83bccdfe4ab6b6019173b60b4a22a53d8f6907cccec6413c7e509b419156086e52bcfbd458931be1
   languageName: node
   linkType: hard
 
@@ -3872,7 +4367,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"semver@npm:^7.8.5":
+"semver@npm:^7.7.2, semver@npm:^7.8.5":
   version: 7.8.6
   resolution: "semver@npm:7.8.6"
   bin:
@@ -4239,6 +4734,22 @@ __metadata:
   languageName: node
   linkType: hard
 
+"stubborn-fs@npm:^2.0.0":
+  version: 2.0.0
+  resolution: "stubborn-fs@npm:2.0.0"
+  dependencies:
+    stubborn-utils: ^1.0.1
+  checksum: ead3401b9487d6fba35625e7349b36bda0c1850bf3c14cac96bd61e520dc4bc326e3e45f4ec1a4fa74f6c5688ba1690b8bae25baeedd1c3f4803bd39f7fbd935
+  languageName: node
+  linkType: hard
+
+"stubborn-utils@npm:^1.0.1":
+  version: 1.0.2
+  resolution: "stubborn-utils@npm:1.0.2"
+  checksum: 49f6b5b0f7c5565b0946905c4200f6b58dc614f9c52d7e246fac43f061b4e68e0ba274366a6d6d080e796c014da0de2ceb04b0046e5aea9cfe26365a9dac4190
+  languageName: node
+  linkType: hard
+
 "tar-fs@npm:2.1.1":
   version: 2.1.1
   resolution: "tar-fs@npm:2.1.1"
@@ -4377,6 +4888,20 @@ __metadata:
   languageName: node
   linkType: hard
 
+"tslib@npm:^2.5.0, tslib@npm:^2.6.3":
+  version: 2.9.1
+  resolution: "tslib@npm:2.9.1"
+  checksum: 40f590cef617a6ad220ac521a0dd8b8c48faf1494468c195c792dc212b293260b7606ffd505aa52328a07954304e5c2631eb8f884034db2286a98efd1aa1686f
+  languageName: node
+  linkType: hard
+
+"type-fest@npm:^4.18.2":
+  version: 4.41.0
+  resolution: "type-fest@npm:4.41.0"
+  checksum: 7055c0e3eb188425d07403f1d5dc175ca4c4f093556f26871fe22041bc93d137d54bef5851afa320638ca1379106c594f5aa153caa654ac1a7f22c71588a4e80
+  languageName: node
+  linkType: hard
+
 "type-is@npm:~1.6.18":
   version: 1.6.18
   resolution: "type-is@npm:1.6.18"
@@ -4499,6 +5024,13 @@ __metadata:
     tr46: ~0.0.3
     webidl-conversions: ^3.0.0
   checksum: b8daed4ad3356cc4899048a15b2c143a9aed0dfae1f611ebd55073310c7b910f522ad75d727346ad64203d7e6c79ef25eafd465f4d12775ca44b90fa82ed9e2c
+  languageName: node
+  linkType: hard
+
+"when-exit@npm:^2.1.4":
+  version: 2.1.5
+  resolution: "when-exit@npm:2.1.5"
+  checksum: 94f0ca73dcbaac51e61bcf178268e82bd5b29c3ed45fc154807893d803b220bb15e234cf18b5f392c88e87acf33f0b72dc27c265f8cfdf371121c30d49686966
   languageName: node
   linkType: hard
 
