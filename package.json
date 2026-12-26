@@ -33,6 +33,7 @@
     },
     "dependencies": {
         "@11ty/is-land": "^5.3.0",
+        "@netlify/blobs": "^11.1.15",
         "speedlify2-score": "^1.1.0"
     },
     "packageManager": "yarn@3.6.1"

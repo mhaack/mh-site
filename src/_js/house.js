@@ -1,11 +1,13 @@
 /* The house on the homepage: runs on the real sun over Leipzig, or on the slider. */
-import { clock, roofPower, sunElevation, sunTimes, wallClock } from './sun.js';
+import { clock, isFresh, roofPower, sunElevation, sunTimes, wallClock } from './sun.js';
 
 const hero = document.querySelector('.hero');
 const slider = document.getElementById('time');
 const live = document.getElementById('live');
 const output = document.getElementById('time-out');
 const status = document.getElementById('house-status');
+const note = hero.querySelector('.house-note');
+const source = document.getElementById('house-source');
 const rooms = [...hero.querySelectorAll('.room')];
 
 // elevation, sky top, sky bottom
@@ -69,9 +71,12 @@ const refreshDay = (now) => {
   hero.dataset.quarter = month === 12 || month < 3 ? 'winter' : month < 6 ? 'spring' : month < 9 ? 'summer' : 'autumn';
 };
 
-const render = (minutes) => {
+let reading; // measured output of the roof: { kw, time }
+
+// The text only names a measured output, never the estimate. The estimate just animates the drawing.
+const render = (minutes, measured) => {
   const elevation = sunElevation(day.midnight + minutes * 60000);
-  const kw = roofPower(elevation);
+  const kw = measured?.kw ?? roofPower(elevation);
   const up = elevation > -0.833;
   const [top, bottom] = skyAt(elevation);
   const progress = (minutes - day.rise) / (day.set - day.rise);
@@ -94,6 +99,7 @@ const render = (minutes) => {
   });
 
   const time = clock(minutes);
+  const showMeasured = measured && elevation >= 1;
   slider.value = Math.round(minutes);
   slider.setAttribute('aria-valuetext', time);
   output.textContent = time;
@@ -101,15 +107,31 @@ const render = (minutes) => {
     up && elevation < 1
       ? `The sun is on the horizon. The roof is ${progress < 0.5 ? 'about to start' : 'done for today'}.`
       : up
-        ? `The sun is ${Math.max(0, Math.round(elevation))}° up and sets at ${clock(day.set)}. With a clear sky, the roof makes about ${kw.toFixed(1)}\u00a0kW.`
+        ? `The sun is ${Math.max(0, Math.round(elevation))}° up and sets at ${clock(day.set)}.${showMeasured ? ` The roof makes ${kw.toFixed(1)}\u00a0kW.` : ''}`
         : `${asleep ? 'Everyone is asleep. ' : ''}The roof is off duty until sunrise at ${clock(day.rise)}. Battery and grid take over.`;
+  source.textContent = showMeasured ? `Measured on our roof at ${clock(wallClock(measured.time).minutes)}.` : '';
 };
 
 let following = true;
 const follow = () => {
   const now = Date.now();
   refreshDay(now);
-  if (following) render(wallClock(now).minutes);
+  const fresh = isFresh(reading, now);
+  if (following) render(wallClock(now).minutes, fresh ? reading : undefined);
+  // During the day there is a measured value or no line at all. The texts for the night need no value.
+  note.hidden = sunElevation(now) >= 1 && !fresh;
+};
+
+const loadReading = async () => {
+  if (document.hidden || sunElevation(Date.now()) < 0) return;
+  try {
+    const response = await fetch('/api/solar');
+    if (!response.ok) return;
+    reading = await response.json();
+    follow();
+  } catch {
+    // offline, or a local server without functions
+  }
 };
 
 slider.addEventListener('input', () => {
@@ -172,4 +194,10 @@ if (pan.scrollWidth > pan.clientWidth) pan.scrollLeft = pan.scrollWidth * 0.235;
 follow();
 hero.classList.add('is-ready');
 setInterval(follow, 30000);
-document.addEventListener('visibilitychange', () => document.hidden || follow());
+loadReading();
+setInterval(loadReading, 10 * 60000);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) return;
+  follow();
+  if (!isFresh(reading, Date.now())) loadReading();
+});
