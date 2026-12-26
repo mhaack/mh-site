@@ -107,7 +107,7 @@ const render = (minutes, measured) => {
     up && elevation < 1
       ? `The sun is on the horizon. The roof is ${progress < 0.5 ? 'about to start' : 'done for today'}.`
       : up
-        ? `The sun is ${Math.max(0, Math.round(elevation))}° up and sets at ${clock(day.set)}.${showMeasured ? ` The roof makes ${kw.toFixed(1)}\u00a0kW.` : ''}`
+        ? `The sun is ${Math.max(0, Math.round(elevation))}° up and sets at ${clock(day.set)}.${showMeasured ? ` At the moment the roof makes ${kw.toFixed(1)}\u00a0kW.` : ''}`
         : `${asleep ? 'Everyone is asleep. ' : ''}The roof is off duty until sunrise at ${clock(day.rise)}. Battery and grid take over.`;
   source.textContent = showMeasured ? `Measured on our roof at ${clock(wallClock(measured.time).minutes)}.` : '';
 };
@@ -169,7 +169,8 @@ const show = (spot) => {
   const box = spot.querySelector('span').getBoundingClientRect();
   const view = pan.getBoundingClientRect();
   const left = Math.min(0, box.left - view.left - 12) || Math.max(0, box.right - view.right + 12);
-  if (left) pan.scrollBy({ left, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  if (left)
+    pan.scrollBy({ left, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 };
 hero.addEventListener(
   'click',

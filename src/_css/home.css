@@ -556,7 +556,7 @@ body:has(.hero.is-dark) .site-head {
 }
 .house-note small {
   color: #c4d6db;
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
 }
 .caption {
   margin: 0;
@@ -596,8 +596,51 @@ body:has(.hero.is-dark) .site-head {
     margin: auto max(0.5rem, (100vw - 82rem) / 2) 0 auto;
     padding-top: 4rem;
   }
+  /* In the ground below the house, right of the water tank. The factors are shares of the drawing. */
+  .earth-bar {
+    padding-block: 1px 1rem;
+  }
   .earth-bar .wrap {
-    grid-template-columns: 1fr 1fr;
+    position: relative;
+    grid-template-columns: auto 1fr auto;
+    gap: 0 1rem;
+    width: calc(var(--house) * 0.696);
+    margin: calc(var(--house) * -0.091 + 0.25rem) calc(max(0.5rem, (100vw - 82rem) / 2) + var(--house) * 0.053) 0 auto;
+  }
+  /* Nothing to swipe here, the whole scene fits */
+  .caption {
+    display: none;
+  }
+  /* The ground sits lower with the slider in it, so the town moves down too */
+  .hero:has(.earth-bar) .skyline {
+    bottom: calc(5.6rem - var(--house) * 0.091);
+  }
+  .dial {
+    display: contents;
+  }
+  .dial label {
+    grid-area: 1 / 1;
+  }
+  .dial input {
+    grid-area: 1 / 2 / auto / -1;
+    width: 100%;
+  }
+  .dial button {
+    grid-area: 2 / 3;
+    align-self: start;
+  }
+  .house-note {
+    grid-area: 2 / 1 / auto / 3;
+    align-self: start;
+    min-height: 4.5rem;
+  }
+  .dial:has(button[hidden]) + .house-note {
+    grid-column-end: -1;
+  }
+  /* Keeps its space, so the house does not jump when the measured value arrives */
+  .house-note[hidden] {
+    display: block;
+    visibility: hidden;
   }
 }
 @media (max-width: 61.99rem) {
