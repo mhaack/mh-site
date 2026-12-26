@@ -31,9 +31,6 @@ const MAX_AGE = 45 * 60000;
 /** Is the measured output recent enough to show? */
 export const isFresh = (reading, now) => Number.isFinite(reading?.kw) && Math.abs(now - reading.time) < MAX_AGE;
 
-/** Older than 12 hours: the last value is from the day before, nothing came in today. */
-export const isOutdated = (reading, now) => Number.isFinite(reading?.kw) && now - reading.time > 12 * 3600000;
-
 /** Sunrise and sunset (refraction included) between two timestamps, null if there is none. */
 export const sunTimes = (from, to, place = LEIPZIG) => {
   const HORIZON = -0.833;

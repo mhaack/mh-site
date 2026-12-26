@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { handleSolar } from '../netlify/solar.js';
-import { isFresh, isOutdated } from '../src/_js/sun.js';
+import { isFresh } from '../src/_js/sun.js';
 
 const memoryStore = () => {
   const data = {};
@@ -40,7 +40,4 @@ test('solar: is empty before the first value, and old values do not count', asyn
   assert.equal(isFresh({}, 0), false);
   assert.equal(isFresh({ kw: 0, time: 0 }, 40 * 60000), true);
   assert.equal(isFresh({ kw: 1, time: 0 }, 50 * 60000), false);
-  assert.equal(isOutdated({ kw: 1, time: 0 }, 11 * 3600000), false);
-  assert.equal(isOutdated({ kw: 1, time: 0 }, 13 * 3600000), true);
-  assert.equal(isOutdated({}, 13 * 3600000), false);
 });

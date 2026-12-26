@@ -1,5 +1,5 @@
 /* The house on the homepage: runs on the real sun over Leipzig, or on the slider. */
-import { clock, isFresh, isOutdated, roofPower, sunElevation, sunTimes, wallClock } from './sun.js';
+import { clock, isFresh, roofPower, sunElevation, sunTimes, wallClock } from './sun.js';
 
 const hero = document.querySelector('.hero');
 const slider = document.getElementById('time');
@@ -8,7 +8,6 @@ const output = document.getElementById('time-out');
 const status = document.getElementById('house-status');
 const note = hero.querySelector('.house-note');
 const source = document.getElementById('house-source');
-const calculated = source.textContent;
 const rooms = [...hero.querySelectorAll('.room')];
 
 // elevation, sky top, sky bottom
@@ -74,7 +73,7 @@ const refreshDay = (now) => {
 
 let reading; // measured output of the roof: { kw, time }
 
-// The measured output only counts for now, the slider always shows the calculation
+// The text only names a measured output, never the estimate. The estimate just animates the drawing.
 const render = (minutes, measured) => {
   const elevation = sunElevation(day.midnight + minutes * 60000);
   const kw = measured?.kw ?? roofPower(elevation);
@@ -108,23 +107,21 @@ const render = (minutes, measured) => {
     up && elevation < 1
       ? `The sun is on the horizon. The roof is ${progress < 0.5 ? 'about to start' : 'done for today'}.`
       : up
-        ? `The sun is ${Math.max(0, Math.round(elevation))}° up and sets at ${clock(day.set)}. ${showMeasured ? 'The roof makes' : 'With a clear sky, the roof makes about'} ${kw.toFixed(1)}\u00a0kW.`
+        ? `The sun is ${Math.max(0, Math.round(elevation))}° up and sets at ${clock(day.set)}.${showMeasured ? ` The roof makes ${kw.toFixed(1)}\u00a0kW.` : ''}`
         : `${asleep ? 'Everyone is asleep. ' : ''}The roof is off duty until sunrise at ${clock(day.rise)}. Battery and grid take over.`;
-  source.textContent = showMeasured
-    ? `Measured on our roof at ${clock(wallClock(measured.time).minutes)}.`
-    : calculated;
+  source.textContent = showMeasured ? `Measured on our roof at ${clock(wallClock(measured.time).minutes)}.` : '';
 };
 
 let following = true;
 const follow = () => {
   const now = Date.now();
   refreshDay(now);
-  if (following) render(wallClock(now).minutes, isFresh(reading, now) ? reading : undefined);
-  // Only during the day: a gap of more than 12 hours is normal in winter nights
-  note.hidden = sunElevation(now) >= 0 && isOutdated(reading, now);
+  const fresh = isFresh(reading, now);
+  if (following) render(wallClock(now).minutes, fresh ? reading : undefined);
+  // During the day there is a measured value or no line at all. The texts for the night need no value.
+  note.hidden = sunElevation(now) >= 1 && !fresh;
 };
 
-// Without a measured value the house keeps running on the calculation
 const loadReading = async () => {
   if (document.hidden || sunElevation(Date.now()) < 0) return;
   try {
