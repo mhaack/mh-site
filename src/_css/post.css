@@ -42,7 +42,10 @@
   padding-block: clamp(1.5rem, 4vw, 3rem) clamp(1.5rem, 3vw, 2.5rem);
 }
 .post-head h1 {
-  max-width: 26ch;
+  text-wrap: wrap;
+}
+.post-head .lede {
+  max-width: 60rem;
 }
 .crumb {
   margin: 0 0 0.75rem;
