@@ -58,7 +58,7 @@ I'm still happy with UniFi. Sometimes a device just gives up.
 
 Last year, I wrote that there hadn't been a compelling reason to introduce Matter to our smart home because ZigBee is so stable and reliable. ZigBee still is. However, I wanted to try Matter anyway.
 
-I started in January with a SONOFF air quality monitor for my office. It uses Matter over Wi-Fi, so a Thread network wasn't necessary for this one. 
+I started in January with a SONOFF air quality monitor for my office. It uses Matter over Wi-Fi, so a Thread network wasn't necessary for this one.
 
 In February, I added Thread after doing some research. For this, I used a second USB stick and a SONOFF Dongle Lite MG21 together with the [OpenThread Border Router](https://www.home-assistant.io/integrations/otbr/) app (HA add-ons are now called apps). The ZigBee network remains on the old stick, meaning I didn't have to adjust any of the 40+ existing devices. The Apple TV in our living room acts as a border router on the same Thread network. The primary purpose for which we have it is for watching TV, but it's nice to have an extra Thread router as well.
 
