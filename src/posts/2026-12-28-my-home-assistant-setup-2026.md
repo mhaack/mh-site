@@ -101,13 +101,13 @@ The 3D printer is connected to one of the IKEA Matter plugs and can be switched 
 
 ## Robot Vacuums
 
-We now have two Roborock Saros 10R. The first one arrived in December 2025, shortly after my post last year, and was placed downstairs. It's a great device, but of course it can't go upstairs. Since we like things to be comfortable and want all floors to be cleaned, we needed a second one. We had good experiences with the first, so when there was a good deal in June, we bought the same model again. In Home Assistant, we just call them both "Robbie" as we like to name most of our appliances.
+We now have two Roborock Saros 10R. The first one arrived in December 2025, shortly after I posted about it last year, and it was placed downstairs. It's a great device, but of course it can't go upstairs. Since we like things to be comfortable and want all floors to be cleaned, we bought a second one. In Home Assistant, we call them both "Robbie", as we do with most of our other appliances.
 
 Both are in heavy use, mostly because of the cat hair. The one on the ground floor is on duty practically every day. In his first year, he has done around 420 cleaning runs and covered about 7,700 m². Robbie oben has done 57 runs so far.
 
 The [Roborock integration](https://www.home-assistant.io/integrations/roborock/) is part of Home Assistant. Besides the status and the maps, it also provides the routines from the Roborock app as buttons. For example, we have one for cleaning up after meals.
 
-I'm aware that two of them are pure luxury, and that we are in a privileged position to be able to afford them. However, I can definitely recommend them.
+I know that two of them are pure luxury, and that we are in a privileged position to be able to afford them. I can definitely recommend them.
 
 ## Cameras
 
