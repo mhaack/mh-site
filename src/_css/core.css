@@ -598,7 +598,7 @@ dialog::backdrop {
     scroll-behavior: smooth;
   }
 }
-::view-transition-group(*) {
+::view-transition-group(root) {
   animation-duration: 0.3s;
 }
 @media print {

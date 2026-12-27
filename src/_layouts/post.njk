@@ -1,7 +1,6 @@
 ---
 layout: default
 ---
-{%- set slug = page.url | replace("/", "") -%}
 {%- set sections = content | headings -%}
 {%- set stats = page | pageStats(analytics) | first -%}
 <div class="progress" aria-hidden="true"></div>
@@ -33,7 +32,7 @@ layout: default
   </figure>
   {%- elif images.feature %}
   <figure class="wrap hero-image">
-    <img src="{{ images.feature }}" alt="" loading="eager" decoding="sync" fetchpriority="high" sizes="(min-width: 80rem) 76rem, 100vw" style="view-transition-name:img-{{ slug }}">
+    <img src="{{ images.feature }}" alt="" loading="eager" decoding="sync" fetchpriority="high" sizes="(min-width: 80rem) 76rem, 100vw">
   </figure>
   {%- endif %}
   <div class="wrap post-grid">

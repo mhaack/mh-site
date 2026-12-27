@@ -12,7 +12,7 @@
   <li>
     <a href="{{ post.url }}">
       {%- if post.data.images.feature %}
-      <img src="{{ post.data.images.feature }}" alt="" loading="lazy" decoding="async" sizes="auto, (min-width: 60rem) {{ '50vw' if postteaser and loop.first else '25rem' }}, 100vw" style="view-transition-name:img-{{ post.url | replace('/', '') }}">
+      <img src="{{ post.data.images.feature }}" alt="" loading="lazy" decoding="async" sizes="auto, (min-width: 60rem) {{ '50vw' if postteaser and loop.first else '25rem' }}, 100vw">
       {%- endif %}
       <h3>{{ post.data.title }}</h3>
       <p>{{ post.data.description }}</p>
